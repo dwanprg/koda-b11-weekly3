@@ -568,4 +568,11 @@ body {
   .footer-top {
     grid-template-columns: 1fr;
   }
+
+  .input-hint {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: #4E5B5B;
+    margin-top: 2px;
+  }
 }
