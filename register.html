@@ -79,6 +79,43 @@
         </ul>
       </section>
 
+      <section class="panel-right">
+        <p class="form-eyebrow">NEW MEMBERSHIP</p>
+        <h2>Create your account</h2>
+        <p class="form-desc">It takes less than a minute. No credit card needed.</p>
+
+        <form action="#" class="login-form">
+          <div class="input-group">
+            <label for="fullname">Full name</label>
+            <input type="text" id="fullname" placeholder="e.g. Maya Putri" required>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="At least 6 characters" minlength="6" required>
+              <button type="button" class="toggle-password" aria-label="Show password">&#128065;</button>
+            </div>
+            <p class="input-hint">Use at least 6 characters.</p>
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm password</label>
+            <input type="password" id="confirm-password" placeholder="Repeat your password" minlength="6" required>
+          </div>
+
+          <button type="submit" class="btn-submit">Create account</button>
+        </form>
+
+        <p class="signup-prompt">
+          Already have an account? <a href="login.html">Log in instead</a>
+        </p>
+      </section>
     </main>
 
   </div>
