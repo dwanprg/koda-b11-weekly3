@@ -106,6 +106,24 @@ body {
   gap: 20px;
 }
 
+.panel-left-register {
+  height: 100%;
+  padding: 44px 44px 44px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel-left-register .ticket {
+  margin: auto 0;
+}
+
 .badge-welcome {
   width: fit-content;
   padding: 8px 14px;
@@ -158,6 +176,7 @@ body {
   border-radius: 18px;
   display: grid;
   grid-template-columns: 72% 28%;
+  box-shadow: 0 12px 28px #20282A38;
 }
 
 .ticket-left {
@@ -575,4 +594,5 @@ body {
     color: #4E5B5B;
     margin-top: 2px;
   }
+
 }
