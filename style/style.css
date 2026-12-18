@@ -77,3 +77,234 @@ body {
 .btn-back:hover {
   background-color: #2C3639F7;
 }
+
+/* main-card */
+.login-card {
+  position: relative;
+  height: 486px;
+  border-radius: 28px;
+  width: 1100px;
+  margin: 60px auto;
+  overflow: hidden;
+}
+
+.left-accent {
+  position: absolute;
+  background-color: #A27B5C;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  z-index: 3;
+}
+
+.panel-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  padding-left: 30px;
+  background-color: #3F4E4F;
+}
+
+.badge-welcome {
+  position: relative;
+  width: 135px;
+  height: 35px;
+  border: 1px solid #A27B5C70;
+  border-radius: 999px;
+  top: 40px;
+  left: 42px;
+  background-color: #A27B5C2E;
+}
+
+.badge-icon-img {
+  position: absolute;
+  left: 11px;
+  top: 30%;
+  width: 15px;
+  height: 15px;
+}
+
+.badge-text {
+  position: absolute;
+  width: 103px;
+  height: 16px;
+  left: 32px;
+  top: 30%;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #D9C8B5;
+}
+
+.panel-left h1 {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: 'Baloo 2', sans-serif;
+  color: #DCD7C9;
+  margin-left: 40px;
+  margin-top: 60px;
+}
+
+.panel-left .desc {
+  font-size: 14px;
+  color: #C1C4BC;
+  font-weight: 400;
+  font-family: 'Space Grotesk', sans-serif;
+  margin-left: 40px;
+}
+
+.ticket {
+  position: relative;
+  width: 350px;
+  height: 108px;
+  overflow: hidden;
+  margin: 24px 0 26px 40px;
+  border-radius: 18px;
+}
+
+.ticket-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72%;
+  height: 100%;
+  background-color: #DCD7C9;
+  padding: 18px 20px;
+}
+
+.ticket-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: #6F523A;
+  font-size: 10px;
+}
+
+.ticket-left h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #2C3639;
+  margin: 2px 0 4px 0;
+}
+
+.ticket-note {
+  position: relative;
+  padding-left: 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #4E5B5B;
+}
+
+.point-icon {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  width: 14px;
+  height: 14px;
+}
+
+.ticket-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28%;
+  height: 100%;
+  background-color: #D9C8B5;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.ticket-circle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 8px auto;
+  background-color: #2C3639;
+  border-radius: 50%;
+}
+
+.ticket-circle img {
+  margin: 10px;
+  width: 18px;
+  height: 18px;
+}
+
+.seat-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #4E5B5B;
+}
+
+.seat-number {
+  font-family: 'Cascadia Mono', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #4E5B5B;
+}
+
+.ticket-divider {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 72%;
+  border-left: 1.5px dashed #9B8E7E;
+  z-index: 2;
+}
+
+.notch {
+  position: absolute;
+  left: 69%;
+  width: 20px;
+  height: 20px;
+  background-color: #3F4E4F;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.notch-top {
+  top: -10px;
+}
+
+.notch-bottom {
+  bottom: -10px;
+}
+
+.features-list {
+  list-style: none;
+}
+
+.features-list li {
+  position: relative;
+  height: 28px;
+  margin-bottom: 10px;
+}
+
+.feat-icon {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 26px;
+  height: 26px;
+  padding-top: 5px;
+  text-align: center;
+  background-color: #DCD7C914;
+  border: 1px solid #DCD7C929;
+  border-radius: 18px;
+  font-size: 11px;
+  color: #D9C8B5;
+}
+
+.feat-text {
+  position: absolute;
+  left: 75px;
+  top: 5px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #C1C4BC;
+}
