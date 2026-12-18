@@ -1,1 +1,79 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  width: 100%;
+  background-color: #2C3639;
+}
+
+
+/* navbar */
+.navbar {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  border-bottom: 2px solid #DCD7C929;
+}
+
+.logo {
+  position: absolute;
+  left: 43px;
+  top: 16px;
+  width: 138px;
+  height: 40px;
+  text-decoration: none;
+}
+
+.logo-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #A27B5C;
+}
+
+.logo-box img {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 31px;
+  height: 31px;
+}
+
+.brand-name {
+  position: absolute;
+  width: 88px;
+  height: 27px;
+  top: 5px;
+  left: 50px;
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 36px;
+  color: #DCD7C9;
+  font-family: 'Baloo 2', sans-serif;
+}
+
+.btn-back {
+  position: absolute;
+  right: 40px;
+  top: 25%;
+  text-decoration: none;
+  color: #DCD7C9;
+  border: 1px solid #DCD7C947;
+  background-color: #DCD7C947;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+  padding: 9px 20px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.btn-back:hover {
+  background-color: #2C3639F7;
+}
