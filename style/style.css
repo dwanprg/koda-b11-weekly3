@@ -364,3 +364,126 @@ body {
     font-size: 24px;
   }
 }
+
+/* panel-right (form) */
+.panel-right {
+  background-color: #DCD7C9;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #2C3639;
+}
+
+.form-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #6F523A;
+  margin-bottom: 6px;
+}
+
+.panel-right h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #2C3639;
+  margin-bottom: 4px;
+}
+
+.form-desc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #4E5B5B;
+  margin-bottom: 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2C3639;
+}
+
+.input-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #2C363938;
+  background-color: #E9E5DC;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  color: #6F7B79;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #A27B5C;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 42px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #4E5B5B;
+  font-size: 15px;
+}
+
+.btn-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 999px;
+  background-color: #A27B5C;
+  color: #20282A;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #8F6A4D;
+  color: #DCD7C9;
+}
+
+.signup-prompt {
+  font-family: 'Space Grotesk', sans-serif;
+  text-align: center;
+  font-size: 13px;
+  color: #4E5B5B;
+  margin-top: 18px;
+}
+
+.signup-prompt a {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #8F6A4D;
+  font-weight: 700;
+  text-decoration: underline;
+}
