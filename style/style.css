@@ -139,9 +139,9 @@ body {
   gap: 8px;
 }
 
-.badge-icon-img {
-  width: 15px;
-  height: auto;
+.badge-icon {
+  font-size: 13px;
+  color: var(--sand);
 }
 
 .badge-text {
