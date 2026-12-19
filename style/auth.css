@@ -6,26 +6,16 @@
   min-height: 486px;
   margin: 48px auto;
   border-radius: 28px;
+  border-left: 8px solid var(--accent);
   display: grid;
   grid-template-columns: 1fr 1fr;
   background-color: var(--bg-panel);
 }
 
-.left-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 100%;
-  background-color: var(--accent);
-  border-radius: 28px 0 0 28px;
-  z-index: 3;
-}
-
 .panel-left {
-  padding: 40px 44px 40px 56px;
+  padding: 40px 44px 40px 48px;
   background-color: var(--bg-panel);
-  border-radius: 28px 0 0 28px;
+  border-radius: 20px 0 0 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -34,7 +24,7 @@
 
 .panel-left-register {
   height: 100%;
-  padding: 44px 44px 44px 56px;
+  padding: 44px 44px 44px 48px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -115,8 +105,8 @@
 }
 
 .point-icon {
-  width: 14px;
-  height: auto;
+  font-size: 12px;
+  color: var(--accent-dark);
   flex-shrink: 0;
 }
 
@@ -143,9 +133,9 @@
   align-items: center;
 }
 
-.ticket-circle img {
-  width: 18px;
-  height: auto;
+.ticket-circle i {
+  font-size: 15px;
+  color: var(--cream);
 }
 
 .seat-label {
@@ -364,14 +354,10 @@
     margin: 32px auto;
   }
 
-  .left-accent {
-    border-radius: 28px 0 0 0;
-  }
-
   .panel-left,
   .panel-left-register {
     padding: 36px 32px 36px 40px;
-    border-radius: 28px 28px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .panel-right {
@@ -386,15 +372,11 @@
     border-radius: 20px;
   }
 
-  .left-accent {
-    border-radius: 20px 0 0 0;
-  }
-
   .panel-left,
   .panel-left-register {
     padding: 28px 20px 28px 28px;
     gap: 16px;
-    border-radius: 20px 20px 0 0;
+    border-radius: 12px 12px 0 0;
   }
 
   .panel-left h1 {
