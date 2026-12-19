@@ -1,12 +1,11 @@
-/* Main Card */
+/* main card */
 .login-card {
   position: relative;
-  width: calc(100% - 32px);
-  max-width: var(--container-width);
+  width: 92%;
+  max-width: 1265px;
   min-height: 486px;
   margin: 48px auto;
-  border-radius: var(--radius-card);
-  overflow: hidden;
+  border-radius: 28px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   background-color: var(--bg-panel);
@@ -19,12 +18,14 @@
   width: 8px;
   height: 100%;
   background-color: var(--accent);
+  border-radius: 28px 0 0 28px;
   z-index: 3;
 }
 
 .panel-left {
   padding: 40px 44px 40px 56px;
   background-color: var(--bg-panel);
+  border-radius: 28px 0 0 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -64,17 +65,14 @@
   font-family: var(--font-body);
   line-height: 1.5;
   max-width: 100%;
-  white-space: normal;
-  word-wrap: break-word;
 }
 
-/* Ticket */
+/* ticket */
 .ticket {
   position: relative;
   width: 100%;
   max-width: 350px;
   min-height: 108px;
-  overflow: hidden;
   border-radius: 18px;
   display: grid;
   grid-template-columns: 72% 28%;
@@ -83,6 +81,7 @@
 
 .ticket-left {
   background-color: var(--cream);
+  border-radius: 18px 0 0 18px;
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -117,13 +116,13 @@
 
 .point-icon {
   width: 14px;
-  height: 14px;
+  height: auto;
   flex-shrink: 0;
-  object-fit: contain;
 }
 
 .ticket-right {
   background-color: var(--sand);
+  border-radius: 0 18px 18px 0;
   padding: 16px 10px;
   display: flex;
   flex-direction: column;
@@ -146,8 +145,7 @@
 
 .ticket-circle img {
   width: 18px;
-  height: 18px;
-  object-fit: contain;
+  height: auto;
 }
 
 .seat-label {
@@ -176,7 +174,7 @@
 .notch {
   position: absolute;
   left: 72%;
-  transform: translateX(-50%);
+  margin-left: -10px;
   width: 20px;
   height: 20px;
   background-color: var(--bg-panel);
@@ -192,7 +190,6 @@
   bottom: -10px;
 }
 
-/* Features List */
 .features-list {
   list-style: none;
   display: flex;
@@ -227,9 +224,10 @@
   color: var(--text-muted);
 }
 
-/* Panel Right (Form) */
+/* panel right */
 .panel-right {
   background-color: var(--cream);
+  border-radius: 0 28px 28px 0;
   padding: 48px 52px;
   display: flex;
   flex-direction: column;
@@ -289,7 +287,6 @@
   font-family: var(--font-body);
   font-size: 14px;
   color: var(--bg-dark);
-  outline: none;
 }
 
 .input-group input:focus {
@@ -332,7 +329,7 @@
   height: 46px;
   margin-top: 6px;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   background-color: var(--accent);
   color: var(--bg-footer);
   font-family: var(--font-body);
@@ -361,30 +358,43 @@
   text-decoration: underline;
 }
 
-/* Responsive Auth */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .login-card {
     grid-template-columns: 1fr;
     margin: 32px auto;
   }
 
+  .left-accent {
+    border-radius: 28px 0 0 0;
+  }
+
   .panel-left,
   .panel-left-register {
     padding: 36px 32px 36px 40px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .panel-right {
+    border-radius: 0 0 28px 28px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .login-card {
-    width: calc(100% - 24px);
+    width: 94%;
     margin: 20px auto;
     border-radius: 20px;
+  }
+
+  .left-accent {
+    border-radius: 20px 0 0 0;
   }
 
   .panel-left,
   .panel-left-register {
     padding: 28px 20px 28px 28px;
     gap: 16px;
+    border-radius: 20px 20px 0 0;
   }
 
   .panel-left h1 {
@@ -411,5 +421,6 @@
 
   .panel-right {
     padding: 32px 24px;
+    border-radius: 0 0 20px 20px;
   }
 }
