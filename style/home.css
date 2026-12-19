@@ -428,3 +428,70 @@
   background-color: var(--accent-hover);
   color: var(--cream);
 }
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 36px 0 48px;
+  }
+
+  .hero-left h1 {
+    font-size: 42px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-left h1 {
+    font-size: 34px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .stats-row {
+    flex-wrap: wrap;
+  }
+
+  .movies-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-stack {
+    max-width: 320px;
+    height: 290px;
+  }
+
+  .stack-left,
+  .stack-right {
+    width: 140px;
+  }
+
+  .stack-center {
+    width: 165px;
+    left: 78px;
+  }
+}
