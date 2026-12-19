@@ -1,5 +1,4 @@
 :root {
-  /* Colors */
   --bg-dark: #2C3639;
   --bg-panel: #3F4E4F;
   --bg-footer: #20282A;
@@ -12,16 +11,9 @@
   --accent: #A27B5C;
   --accent-hover: #8F6A4D;
   --accent-dark: #6F523A;
-
-  /* Fonts */
   --font-display: 'Baloo 2', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
   --font-mono: 'Cascadia Mono', monospace;
-
-  /* Layout & Radius */
-  --container-width: 1265px;
-  --radius-card: 28px;
-  --radius-pill: 999px;
 }
 
 * {
@@ -38,7 +30,7 @@ body {
   font-family: var(--font-body);
 }
 
-/* Navbar */
+/* navbar */
 .navbar {
   width: 100%;
   min-height: 72px;
@@ -70,8 +62,7 @@ body {
 
 .logo-box img {
   width: 28px;
-  height: 28px;
-  object-fit: contain;
+  height: auto;
 }
 
 .brand-name {
@@ -86,13 +77,13 @@ body {
   color: var(--cream);
   border: 1px solid #DCD7C947;
   background-color: #DCD7C947;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   font-weight: 600;
   font-size: 13px;
   text-align: center;
   padding: 9px 20px;
   font-family: var(--font-body);
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-back:hover {
@@ -111,12 +102,12 @@ body {
   font-size: 13px;
   font-weight: 600;
   color: var(--cream);
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-pill.active {
   padding: 8px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   background-color: #DCD7C924;
   border: 1px solid #DCD7C938;
 }
@@ -124,12 +115,12 @@ body {
 .btn-signup-nav {
   text-decoration: none;
   padding: 8px 18px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   background-color: var(--accent);
   color: var(--bg-footer);
   font-size: 13px;
   font-weight: 700;
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-signup-nav:hover {
@@ -137,12 +128,11 @@ body {
   color: var(--cream);
 }
 
-/* Badge (shared across Auth & Hero) */
 .badge-welcome {
-  width: fit-content;
+  align-self: flex-start;
   padding: 8px 14px;
   border: 1px solid #A27B5C70;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   background-color: #A27B5C2E;
   display: flex;
   align-items: center;
@@ -151,8 +141,7 @@ body {
 
 .badge-icon-img {
   width: 15px;
-  height: 15px;
-  object-fit: contain;
+  height: auto;
 }
 
 .badge-text {
@@ -163,7 +152,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* Footer */
+/* footer */
 .footer {
   width: 100%;
   background-color: var(--bg-footer);
@@ -172,7 +161,7 @@ body {
 }
 
 .footer-top {
-  max-width: var(--container-width);
+  max-width: 1265px;
   margin: 0 auto 36px;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -221,7 +210,7 @@ body {
 
 .footer-bottom {
   font-family: var(--font-body);
-  max-width: var(--container-width);
+  max-width: 1265px;
   margin: 0 auto;
   padding-top: 20px;
   border-top: 1px solid #DCD7C929;
@@ -229,7 +218,7 @@ body {
   color: var(--text-subtle);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .navbar {
     padding: 14px 20px;
   }
