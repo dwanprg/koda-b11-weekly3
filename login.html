@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style/style.css">
   <link rel="stylesheet" href="style/auth.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Space+Grotesk:wght@300..700&display=swap"
     rel="stylesheet">
 
-  <title>CinePop-Login Account</title>
+  <title>CinePop - Login Account</title>
 </head>
 
 <body>
@@ -27,33 +28,29 @@
         </div>
         <span class="brand-name">CinePop</span>
       </a>
-      <a href="index.html" class="btn-back">&larr;
-        Back to home
+      <a href="index.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i> Back to home
       </a>
     </header>
 
     <!-- login-card -->
     <main class="login-card">
-      <div class="left-accent"></div>
       <section class="panel-left">
         <div class="badge-welcome">
-          <img src="assets/icon/icon.png" alt="icon" class="badge-icon-img">
+          <i class="fa-solid fa-ticket badge-icon"></i>
           <span class="badge-text">WELCOME BACK</span>
         </div>
         <h1>Your seat is still warm.</h1>
-        <p class="desc">Log in to grab tickets, pick your favorite spot, and keep every show in
-          one place.</p>
+        <p class="desc">Log in to grab tickets, pick your favorite spot, and keep every show in one place.</p>
 
         <div class="ticket">
           <div class="ticket-left">
-            <p class="ticket-brand">
-              CINEPOP
-            </p>
+            <p class="ticket-brand">CINEPOP</p>
             <h2>Admit one</h2>
-            <p class="ticket-note"><img src="assets/icon/icon-point.png" alt="location" class="point-icon">Your next
-              show
-              is
-              waiting</p>
+            <p class="ticket-note">
+              <i class="fa-solid fa-location-dot point-icon"></i>
+              Your next show is waiting
+            </p>
           </div>
 
           <div class="ticket-divider"></div>
@@ -62,7 +59,7 @@
 
           <div class="ticket-right">
             <div class="ticket-circle">
-              <img src="assets/icon/icon.png" alt="cinepop icon">
+              <i class="fa-solid fa-ticket"></i>
             </div>
             <p class="seat-label">SEAT</p>
             <p class="seat-number">A1</p>
@@ -71,19 +68,20 @@
 
         <ul class="features-list">
           <li>
-            <span class="feat-icon">&#10003;</span>
+            <span class="feat-icon"><i class="fa-solid fa-check"></i></span>
             <span class="feat-text">Pick seats from a live seat map</span>
           </li>
           <li>
-            <span class="feat-icon">%</span>
+            <span class="feat-icon"><i class="fa-solid fa-percent"></i></span>
             <span class="feat-text">Apply promo codes at checkout</span>
           </li>
           <li>
-            <span class="feat-icon">&#127991;</span>
+            <span class="feat-icon"><i class="fa-solid fa-tag"></i></span>
             <span class="feat-text">Keep digital tickets handy</span>
           </li>
         </ul>
       </section>
+
       <section class="panel-right">
         <p class="form-eyebrow">MEMBER ACCESS</p>
         <h2>Log in</h2>
@@ -99,7 +97,9 @@
             <label for="password">Password</label>
             <div class="password-wrapper">
               <input type="password" id="password" placeholder="Your password" required>
-              <button type="button" class="toggle-password" aria-label="Show password">&#128065;</button>
+              <button type="button" class="toggle-password" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
             </div>
           </div>
 
