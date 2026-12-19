@@ -141,8 +141,8 @@
 }
 
 .star-bottom {
-  bottom: 36px;
-  right: 16px;
+  bottom: 16px;
+  right: -12px;
   color: var(--sand);
 }
 
@@ -191,7 +191,7 @@
 .stack-left {
   width: 185px;
   left: 0;
-  top: 40px;
+  top: 32px;
   z-index: 1;
 }
 
@@ -205,7 +205,7 @@
 .stack-right {
   width: 185px;
   right: 0;
-  top: 40px;
+  top: 32px;
   z-index: 2;
 }
 
