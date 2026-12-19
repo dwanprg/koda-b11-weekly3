@@ -7,7 +7,7 @@
   <link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style/style.css">
-  <link rel="stylesheet" href="style/home.css">
+  <link rel="stylesheet" href="style/public.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -32,7 +32,7 @@
         <a href="#now-showing" class="nav-pill active">
           <i class="fa-solid fa-film"></i> Now Showing
         </a>
-        <a href="#now-showing" class="nav-item">
+        <a href="movies.html" class="nav-item">
           <i class="fa-solid fa-magnifying-glass"></i> Search movies
         </a>
         <a href="login.html" class="nav-item">
@@ -56,12 +56,11 @@
           <h1>Big screen. Bigger popcorn.</h1>
           <p class="hero-desc">
             Pick tonight’s movie, choose your favorite seat from a live seat map, and walk in with a ticket that’s
-            already
-            in your pocket.
+            already in your pocket.
           </p>
 
           <div class="hero-actions">
-            <a href="#now-showing" class="btn-primary">
+            <a href="movies.html" class="btn-primary">
               <i class="fa-solid fa-compass"></i> Browse movies
             </a>
             <a href="#how-it-works" class="btn-secondary">
@@ -91,7 +90,7 @@
 
           <div class="poster-stack">
             <div class="stack-card stack-left">
-              <img src="assets/images/avengers.png" alt="Avengers: Doomsday">
+              <div class="stack-poster poster-avengers"></div>
               <div class="stack-info">
                 <p class="stack-title">Avengers: Doomsday</p>
                 <p class="stack-time"><i class="fa-regular fa-clock"></i> 2h 32m</p>
@@ -100,7 +99,7 @@
 
             <div class="stack-card stack-center">
               <span class="rating-pill">PG-13</span>
-              <img src="assets/images/dune.png" alt="Dune: Part Three">
+              <div class="stack-poster poster-dune"></div>
               <div class="stack-info">
                 <p class="stack-title">Dune: Part Three</p>
                 <p class="stack-time"><i class="fa-regular fa-clock"></i> 2h 31m</p>
@@ -108,7 +107,7 @@
             </div>
 
             <div class="stack-card stack-right">
-              <img src="assets/images/hail-mary.png" alt="Project Hail Mary">
+              <div class="stack-poster poster-hailmary"></div>
               <div class="stack-info">
                 <p class="stack-title">Project Hail Mary</p>
                 <p class="stack-time"><i class="fa-regular fa-clock"></i> 2h 37m</p>
@@ -157,7 +156,7 @@
             <h2 class="section-title">Now Showing</h2>
             <p class="section-sub">Fresh picks on the marquee. Tap a movie for details and showtimes.</p>
           </div>
-          <a href="#" class="btn-outline">
+          <a href="movies.html" class="btn-outline">
             <i class="fa-solid fa-grip"></i> Show all movies
           </a>
         </div>
@@ -165,8 +164,7 @@
         <div class="movies-grid">
           <!-- movie 1 -->
           <article class="movie-card">
-            <div class="movie-poster">
-              <img src="assets/images/avengers.png" alt="Avengers: Doomsday">
+            <div class="movie-poster poster-avengers">
               <p class="poster-next"><i class="fa-regular fa-calendar"></i> Next: Tue, 22 Dec</p>
             </div>
             <div class="movie-body">
@@ -179,24 +177,22 @@
               <p class="movie-duration"><i class="fa-regular fa-clock"></i> 2h 32m</p>
               <p class="movie-desc">
                 Beloved heroes from three distinct universes are set on a deadly collision course and face an
-                existential
-                threat.
+                existential threat.
               </p>
               <div class="movie-footer">
                 <div class="movie-price">
                   <span class="price-label">FROM</span>
                   <span class="price-val">Rp 40.000</span>
                 </div>
-                <a href="#" class="btn-ticket">Get tickets &rarr;</a>
+                <a href="movie-detail.html" class="btn-ticket">Get tickets &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- movie 2 -->
           <article class="movie-card">
-            <div class="movie-poster">
+            <div class="movie-poster poster-dune">
               <span class="rating-pill">PG-13</span>
-              <img src="assets/images/dune.png" alt="Dune: Part Three">
               <p class="poster-next"><i class="fa-regular fa-calendar"></i> Next: Tue, 22 Dec</p>
             </div>
             <div class="movie-body">
@@ -215,16 +211,14 @@
                   <span class="price-label">FROM</span>
                   <span class="price-val">Rp 40.000</span>
                 </div>
-                <a href="#" class="btn-ticket">Get tickets &rarr;</a>
+                <a href="movie-detail.html" class="btn-ticket">Get tickets &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- movie 3 -->
           <article class="movie-card">
-            <div class="movie-poster">
-              <img src="assets/images/spiderman.png" alt="Spider-Man: Brand New Day">
-            </div>
+            <div class="movie-poster poster-spiderman"></div>
             <div class="movie-body">
               <div class="genre-list">
                 <span class="genre-pill">Sci-Fi</span>
@@ -242,15 +236,14 @@
                   <span class="price-label">FROM</span>
                   <span class="price-val">-</span>
                 </div>
-                <a href="#" class="btn-ticket">Get tickets &rarr;</a>
+                <a href="movie-detail-empty.html" class="btn-ticket">Get tickets &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- movie 4 -->
           <article class="movie-card">
-            <div class="movie-poster">
-              <img src="assets/images/hail-mary.png" alt="Project Hail Mary">
+            <div class="movie-poster poster-hailmary">
               <p class="poster-next"><i class="fa-regular fa-calendar"></i> Next: Tue, 22 Dec</p>
             </div>
             <div class="movie-body">
@@ -270,13 +263,12 @@
                   <span class="price-label">FROM</span>
                   <span class="price-val">Rp 50.000</span>
                 </div>
-                <a href="#" class="btn-ticket">Get tickets &rarr;</a>
+                <a href="movie-detail.html" class="btn-ticket">Get tickets &rarr;</a>
               </div>
             </div>
           </article>
         </div>
       </section>
-
     </main>
 
     <!-- footer -->
@@ -297,7 +289,7 @@
             <h3>EXPLORE</h3>
             <ul>
               <li><a href="#now-showing">Now Showing</a></li>
-              <li><a href="#">Browse all movies</a></li>
+              <li><a href="movies.html">Browse all movies</a></li>
               <li><a href="login.html">Log in</a></li>
               <li><a href="register.html">Sign up</a></li>
             </ul>
@@ -305,8 +297,8 @@
           <div class="footer-col">
             <h3>BOX OFFICE</h3>
             <ul>
-              <li><a href="#">Admin panel</a></li>
-              <li><a href="#">Schedules</a></li>
+              <li><a href="admin/dashboard.html">Admin panel</a></li>
+              <li><a href="admin/showtimes.html">Schedules</a></li>
             </ul>
           </div>
         </div>
@@ -316,6 +308,7 @@
         <p>&copy; 2026 CinePop.</p>
       </div>
     </footer>
+
   </div>
 </body>
 
