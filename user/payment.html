@@ -77,6 +77,69 @@
               </a>
             </div>
 
+            <!-- payment method card -->
+            <div class="payment-card">
+              <div class="payment-header">
+                <h2 class="payment-title">Choose a payment method</h2>
+                <p class="payment-sub">Select how you want to pay for these seats.</p>
+              </div>
+
+              <div class="payment-grid">
+                <!-- card -->
+                <label class="payment-option selected">
+                  <input type="radio" name="payment-method" value="card" checked>
+                  <span class="payment-icon">
+                    <i class="fa-regular fa-credit-card"></i>
+                  </span>
+                  <div class="payment-text">
+                    <span class="payment-name">Card</span>
+                    <span class="payment-desc">Debit or credit card</span>
+                  </div>
+                  <i class="fa-regular fa-circle-check payment-check"></i>
+                </label>
+
+                <!-- bank transfer -->
+                <label class="payment-option">
+                  <input type="radio" name="payment-method" value="bank">
+                  <span class="payment-icon">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                  </span>
+                  <div class="payment-text">
+                    <span class="payment-name">Bank transfer</span>
+                    <span class="payment-desc">Transfer from your bank app</span>
+                  </div>
+                </label>
+
+                <!-- qris -->
+                <label class="payment-option">
+                  <input type="radio" name="payment-method" value="qris">
+                  <span class="payment-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                  </span>
+                  <div class="payment-text">
+                    <span class="payment-name">QRIS</span>
+                    <span class="payment-desc">Scan with any QRIS-enabled app</span>
+                  </div>
+                </label>
+
+                <!-- e-wallet -->
+                <label class="payment-option">
+                  <input type="radio" name="payment-method" value="ewallet">
+                  <span class="payment-icon">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                  </span>
+                  <div class="payment-text">
+                    <span class="payment-name">E-wallet</span>
+                    <span class="payment-desc">GoPay, OVO, DANA, or ShopeePay</span>
+                  </div>
+                </label>
+              </div>
+
+              <p class="payment-secure">
+                <i class="fa-solid fa-shield-halved"></i> Payment is secured
+              </p>
+            </div>
+
 
           </div>
         </div>
