@@ -631,3 +631,146 @@
   gap: 12px;
   margin-top: 8px;
 }
+
+/* showtimes */
+.showtimes-section {
+  width: 92%;
+  max-width: 1265px;
+  margin: 0 auto 56px;
+}
+
+.showtimes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.showtime-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.showtimes-box {
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.date-tab {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #2C363924;
+  background-color: var(--cream-light);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.date-tab.active {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  border-color: var(--bg-dark);
+}
+
+.tab-day {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tab-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.showtimes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.showtime-card {
+  text-decoration: none;
+  background-color: var(--cream-light);
+  border: 1px solid #2C363924;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--bg-dark);
+}
+
+.showtime-card:hover {
+  border-color: var(--accent);
+}
+
+.showtime-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.showtime-time {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.showtime-arrow {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+}
+
+.showtime-studio {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+}
+
+.showtime-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.showtime-price {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.seats-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--sand);
+  color: var(--text-dark-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.showtime-note {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
