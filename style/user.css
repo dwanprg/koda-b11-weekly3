@@ -1,1 +1,56 @@
+/* navbar user */
+.nav-user {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background-color: var(--bg-panel);
+  border: 1px solid #DCD7C929;
+  color: var(--cream);
+  flex-shrink: 0;
+}
 
+.nav-user:hover {
+  border-color: var(--accent);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.user-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.user-role {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.user-chevron {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
