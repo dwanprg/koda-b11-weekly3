@@ -497,7 +497,7 @@
   gap: 6px;
 }
 
-/* responsive booking page */
+/* responsive*/
 @media (max-width: 1024px) {
   .booking-layout {
     grid-template-columns: 1fr;
@@ -505,6 +505,22 @@
 }
 
 @media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .booking-section {
+    width: 94%;
+    margin: 20px auto 48px;
+  }
+
   .movie-summary-card {
     grid-template-columns: 72px 1fr;
     gap: 14px;
@@ -518,6 +534,55 @@
   .btn-back-movie {
     grid-column: 1 / -1;
     justify-self: flex-start;
+  }
+
+  .seat-map-card {
+    padding: 20px 14px;
+    gap: 18px;
+  }
+
+  .seat-legend {
+    gap: 12px;
+  }
+
+  .screen-wrap {
+    padding: 0 8px;
+  }
+
+  .seat-grid {
+    min-width: 340px;
+    gap: 8px;
+  }
+
+  .seat-row {
+    gap: 16px;
+  }
+
+  .row-label {
+    margin-right: -8px;
+  }
+
+  .seat-group {
+    gap: 6px;
+  }
+
+  .seat-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+    border-radius: 6px;
+  }
+
+  .order-card {
+    padding: 20px;
+  }
+
+  .promo-form {
+    flex-direction: column;
+  }
+
+  .btn-apply {
+    width: 100%;
   }
 }
 
