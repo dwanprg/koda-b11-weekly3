@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/user.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Space+Grotesk:wght@300..700&display=swap"
+    rel="stylesheet">
+  <title>CinePop - Select Seats (POPCORN10 Applied)</title>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- navbar -->
+    <header class="navbar">
+      <a href="../index.html" class="logo">
+        <div class="logo-box">
+          <img src="../assets/images/logo.png" alt="CinePop Logo">
+        </div>
+        <span class="brand-name">CinePop</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html#now-showing" class="nav-pill active">
+          <i class="fa-solid fa-film"></i> Now Showing
+        </a>
+        <a href="../movies.html" class="nav-item">
+          <i class="fa-solid fa-magnifying-glass"></i> Search movies
+        </a>
+        <a href="tickets.html" class="nav-item">
+          <i class="fa-solid fa-ticket"></i> My Tickets
+        </a>
+        <a href="profile.html" class="nav-user">
+          <span class="user-avatar">B</span>
+          <div class="user-meta">
+            <span class="user-name">Bruce</span>
+            <span class="user-role">CUSTOMER</span>
+          </div>
+          <i class="fa-solid fa-chevron-down user-chevron"></i>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="booking-section">
+        <div class="booking-layout">
+          <!-- left column -->
+          <div class="booking-main">
+            <!-- movie summary card -->
+            <div class="movie-summary-card">
+              <div class="summary-poster poster-avengers"></div>
+
+              <div class="summary-info">
+                <div class="summary-badges">
+                  <span class="summary-pill"><i class="fa-regular fa-calendar"></i> Tue, 22 Dec</span>
+                  <span class="summary-pill"><i class="fa-regular fa-clock"></i> 12:30</span>
+                  <span class="summary-pill">PG-13</span>
+                </div>
+                <h1 class="summary-title">Avengers: Doomsday</h1>
+                <p class="summary-meta">
+                  <span><i class="fa-solid fa-door-open"></i> Studio 2 - Velvet Room</span>
+                  <span><i class="fa-regular fa-clock"></i> 2h 32m</span>
+                  <span><i class="fa-solid fa-ticket"></i> Rp 40.000 / seat</span>
+                </p>
+              </div>
+
+              <a href="../movie-detail.html" class="btn-back-movie">
+                <i class="fa-solid fa-arrow-left"></i> Movie
+              </a>
+            </div>
+
+            <!-- seat map card -->
+            <div class="seat-map-card">
+              <div class="seat-legend">
+                <span class="legend-item">
+                  <span class="legend-box available"></span> Available
+                </span>
+                <span class="legend-item">
+                  <span class="legend-box selected"></span> Selected
+                </span>
+                <span class="legend-item">
+                  <span class="legend-box taken"></span> Taken
+                </span>
+                <span class="legend-item legend-limit">
+                  <i class="fa-solid fa-grip"></i> Max 8 seats
+                </span>
+              </div>
+
+              <div class="screen-wrap">
+                <div class="screen-bar">SCREEN</div>
+              </div>
+
+              <div class="seat-grid-wrap">
+                <div class="seat-grid">
+                  <!-- row A -->
+                  <div class="seat-row">
+                    <span class="row-label">A</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn">4</button>
+                      <button type="button" class="seat-btn taken" disabled><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn taken" disabled><i class="fa-solid fa-xmark"></i></button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+
+                  <!-- row B -->
+                  <div class="seat-row">
+                    <span class="row-label">B</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn">4</button>
+                      <button type="button" class="seat-btn">5</button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">6</button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+
+                  <!-- row C -->
+                  <div class="seat-row">
+                    <span class="row-label">C</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn">4</button>
+                      <button type="button" class="seat-btn">5</button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">6</button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+
+                  <!-- row D -->
+                  <div class="seat-row">
+                    <span class="row-label">D</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn selected">4</button>
+                      <button type="button" class="seat-btn selected">5</button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">6</button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+
+                  <!-- row E -->
+                  <div class="seat-row">
+                    <span class="row-label">E</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn">4</button>
+                      <button type="button" class="seat-btn">5</button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">6</button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+
+                  <!-- row F -->
+                  <div class="seat-row">
+                    <span class="row-label">F</span>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">1</button>
+                      <button type="button" class="seat-btn">2</button>
+                      <button type="button" class="seat-btn">3</button>
+                      <button type="button" class="seat-btn">4</button>
+                      <button type="button" class="seat-btn">5</button>
+                    </div>
+                    <div class="seat-group">
+                      <button type="button" class="seat-btn">6</button>
+                      <button type="button" class="seat-btn">7</button>
+                      <button type="button" class="seat-btn">8</button>
+                      <button type="button" class="seat-btn">9</button>
+                      <button type="button" class="seat-btn">10</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="seat-map-hint">2 of 8 seats selected. Prices are per seat.</p>
+            </div>
+          </div>
+
+          <!-- right column: order sidebar -->
+          <aside class="order-card">
+            <h2 class="order-title">
+              <i class="fa-solid fa-tag"></i> Your order
+            </h2>
+
+            <div class="selected-seats">
+              <span class="seat-tag">D4</span>
+              <span class="seat-tag">D5</span>
+            </div>
+
+            <div class="order-rows">
+              <div class="order-row">
+                <span>Seats (2 &times; Rp 40.000)</span>
+                <span class="order-val">Rp 80.000</span>
+              </div>
+              <div class="order-row">
+                <span>Promo discount</span>
+                <span class="order-val promo-discount">- Rp 8.000</span>
+              </div>
+            </div>
+
+            <div class="order-total">
+              <span>Total</span>
+              <span class="total-val">Rp 72.000</span>
+            </div>
+
+            <form action="#" class="promo-form">
+              <input type="text" class="promo-input" value="POPCORN10" placeholder="Promo code">
+              <button type="submit" class="btn-apply">Apply</button>
+            </form>
+
+            <div class="promo-suggestions">
+              <span class="promo-label">Try:</span>
+              <button type="button" class="promo-chip">
+                <i class="fa-solid fa-percent"></i> POPCORN10
+              </button>
+              <button type="button" class="promo-chip">
+                <i class="fa-solid fa-tag"></i> HEMAT15
+              </button>
+            </div>
+
+            <div class="promo-applied">
+              <p class="promo-applied-text">
+                <i class="fa-regular fa-circle-check"></i>
+                <strong>POPCORN10</strong> applied, saving Rp 8.000
+              </p>
+              <button type="button" class="promo-remove" aria-label="Remove promo">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <a href="payment.html" class="btn-continue">
+              <i class="fa-solid fa-ticket"></i> Continue to payment
+            </a>
+
+            <p class="order-note">
+              <i class="fa-solid fa-shield-halved"></i>
+              Payment comes next: choose a payment method on the payment page.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-box">
+              <img src="../assets/images/logo.png" alt="CinePop Logo">
+            </div>
+            <span class="brand-name">CinePop</span>
+          </a>
+          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h3>EXPLORE</h3>
+            <ul>
+              <li><a href="../index.html#now-showing">Now Showing</a></li>
+              <li><a href="../movies.html">Browse all movies</a></li>
+              <li><a href="tickets.html">My Tickets</a></li>
+              <li><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>BOX OFFICE</h3>
+            <ul>
+              <li><a href="../admin/dashboard.html">Admin panel</a></li>
+              <li><a href="../admin/showtimes.html">Schedules</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CinePop.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- toast notification -->
+  <div class="toast-success">
+    <i class="fa-regular fa-circle-check"></i>
+    <span>Promo <strong>POPCORN10</strong> applied. You save Rp 8.000.</span>
+  </div>
+</body>
+
+</html>
