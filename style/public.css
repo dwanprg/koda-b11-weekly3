@@ -161,6 +161,7 @@
 }
 
 .stack-poster {
+  position: relative;
   width: 100%;
   height: 270px;
   border-radius: 18px 18px 0 0;
