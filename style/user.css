@@ -470,6 +470,16 @@
   font-weight: 700;
   cursor: pointer;
   margin-top: 4px;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-continue:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  color: var(--cream);
 }
 
 .btn-continue:disabled {
@@ -509,4 +519,21 @@
     grid-column: 1 / -1;
     justify-self: flex-start;
   }
+}
+
+/* selected seats badge */
+.selected-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seat-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
 }
