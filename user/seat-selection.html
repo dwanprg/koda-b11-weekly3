@@ -219,10 +219,94 @@
               <p class="seat-map-hint">Tap a seat to pick it. Swipe or use arrow keys to move around the map.</p>
             </div>
           </div>
+          <!-- right column: order sidebar -->
+          <aside class="order-card">
+            <h2 class="order-title">
+              <i class="fa-solid fa-tag"></i> Your order
+            </h2>
 
+            <p class="order-empty">No seats picked yet</p>
+
+            <div class="order-rows">
+              <div class="order-row">
+                <span>Seats (0 &times; Rp 40.000)</span>
+                <span class="order-val">Rp 0</span>
+              </div>
+              <div class="order-row">
+                <span>Promo discount</span>
+                <span class="order-val">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="order-total">
+              <span>Total</span>
+              <span class="total-val">Rp 0</span>
+            </div>
+
+            <form action="#" class="promo-form">
+              <input type="text" class="promo-input" placeholder="Promo code">
+              <button type="submit" class="btn-apply">Apply</button>
+            </form>
+
+            <div class="promo-suggestions">
+              <span class="promo-label">Try:</span>
+              <button type="button" class="promo-chip">
+                <i class="fa-solid fa-percent"></i> POPCORN10
+              </button>
+              <button type="button" class="promo-chip">
+                <i class="fa-solid fa-tag"></i> HEMAT15
+              </button>
+            </div>
+
+            <button type="button" class="btn-continue" disabled>
+              Select seats to continue
+            </button>
+
+            <p class="order-note">
+              <i class="fa-solid fa-shield-halved"></i> Payment comes next: choose a payment method on the payment page.
+            </p>
+          </aside>
         </div>
       </section>
     </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-box">
+              <img src="../assets/images/logo.png" alt="CinePop Logo">
+            </div>
+            <span class="brand-name">CinePop</span>
+          </a>
+          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h3>EXPLORE</h3>
+            <ul>
+              <li><a href="../index.html#now-showing">Now Showing</a></li>
+              <li><a href="../movies.html">Browse all movies</a></li>
+              <li><a href="tickets.html">My Tickets</a></li>
+              <li><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>BOX OFFICE</h3>
+            <ul>
+              <li><a href="../admin/dashboard.html">Admin panel</a></li>
+              <li><a href="../admin/showtimes.html">Schedules</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CinePop.</p>
+      </div>
+    </footer>
   </div>
 </body>
 
