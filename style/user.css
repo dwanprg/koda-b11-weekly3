@@ -126,6 +126,12 @@
   gap: 5px;
 }
 
+.summary-pill:first-child {
+  background-color: var(--sand);
+  border: 1px solid var(--accent);
+  color: var(--bg-dark);
+}
+
 .summary-title {
   font-family: var(--font-display);
   font-size: 24px;
