@@ -45,6 +45,142 @@
     </header>
 
     <main>
+      <!-- page header -->
+      <section class="movies-page">
+        <div class="movies-page-header">
+          <div>
+            <div class="badge-welcome">
+              <i class="fa-solid fa-clapperboard badge-icon"></i>
+              <span class="badge-text">MOVIE FINDER</span>
+            </div>
+            <h1 class="movies-page-title">Browse all movies</h1>
+            <p class="section-sub">
+              Search every film in the catalog, combine filters, and sort the results. Pick a movie to see its
+              showtimes.
+            </p>
+          </div>
+          <a href="movies.html" class="btn-outline">
+            <i class="fa-solid fa-rotate-left"></i> Clear filters
+          </a>
+        </div>
+
+        <div class="movies-layout">
+          <!-- sidebar filters -->
+          <aside class="filters-card">
+            <div class="filters-header">
+              <div class="filters-title-wrap">
+                <span class="filters-icon"><i class="fa-solid fa-sliders"></i></span>
+                <h2>Filters</h2>
+              </div>
+              <button type="button" class="filters-collapse">Collapse &and;</button>
+            </div>
+            <p class="filters-note">All active movies are included. Hidden movies never appear.</p>
+
+            <form action="#" class="filters-form">
+              <div class="filter-group">
+                <label for="search">Search movies</label>
+                <div class="filter-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="search" class="filter-input" placeholder="Title, genre, or rating">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label for="age-rating">Age rating</label>
+                <select id="age-rating" class="filter-select">
+                  <option value="all">All ratings</option>
+                  <option value="g">G</option>
+                  <option value="pg">PG</option>
+                  <option value="pg-13">PG-13</option>
+                  <option value="r">R</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="runtime">Runtime</label>
+                <select id="runtime" class="filter-select">
+                  <option value="any">Any runtime</option>
+                  <option value="short">Under 2 hours</option>
+                  <option value="medium">2 - 2.5 hours</option>
+                  <option value="long">Over 2.5 hours</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="availability">Availability</label>
+                <select id="availability" class="filter-select">
+                  <option value="any">Any availability</option>
+                  <option value="showing">With showtimes</option>
+                  <option value="upcoming">No showtimes yet</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="max-price">Max price</label>
+                <select id="max-price" class="filter-select">
+                  <option value="any">Any price</option>
+                  <option value="40000">Up to Rp 40.000</option>
+                  <option value="50000">Up to Rp 50.000</option>
+                  <option value="60000">Up to Rp 60.000</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="sort-by">Sort by</label>
+                <select id="sort-by" class="filter-select">
+                  <option value="featured">Featured</option>
+                  <option value="title-asc">Title (A-Z)</option>
+                  <option value="price-low">Lowest price</option>
+                  <option value="duration">Runtime</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label>Genres</label>
+                <div class="filter-genres">
+                  <button type="button" class="filter-genre-pill active">
+                    <i class="fa-solid fa-layer-group"></i> All genres
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-bolt"></i> Action
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-regular fa-face-laugh"></i> Comedy
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-globe"></i> Sci-Fi
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-masks-theater"></i> Drama
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-ghost"></i> Horror
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-regular fa-star"></i> Animation
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-compass"></i> Adventure
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-regular fa-heart"></i> Romance
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-bolt-lightning"></i> Thriller
+                  </button>
+                  <button type="button" class="filter-genre-pill">
+                    <i class="fa-solid fa-shield-halved"></i> Crime
+                  </button>
+                </div>
+                <p class="filter-hint">
+                  Select one or more genres. Results include movies that match any selected genre.
+                </p>
+              </div>
+            </form>
+          </aside>
+
+        </div>
+      </section>
     </main>
 
   </div>
