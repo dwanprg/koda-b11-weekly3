@@ -8,7 +8,7 @@ membuat program booking cinema menggunakan html dan styling css.
 - [x] `index.html` — Homepage (Hero, Three taps to showtime, Now Showing)
 - [ ] `movies.html` — Daftar semua film (All Movies)
 - [x] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime)
-- [ ] `movie-detail-empty.html` — Detail film tanpa jadwal tayang (Without Showtime)
+- [x] `movie-detail-empty.html` — Detail film tanpa jadwal tayang (Without Showtime)
 
 ### Auth
 - [x] `login.html` — Halaman Login
