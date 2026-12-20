@@ -1119,3 +1119,94 @@
   color: var(--text-dark-muted);
   margin-top: 2px;
 }
+
+/* background poster movies */
+.poster-odyssey {
+  background-image: url('../assets/images/odys.png');
+}
+
+.poster-wildwood {
+  background-image: url('../assets/images/wild.png');
+}
+
+/* movies grid & pagination */
+.movies-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.movies-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--bg-panel);
+  background-color: var(--bg-footer);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-btn:hover {
+  border-color: var(--accent);
+}
+
+.page-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-footer);
+  font-weight: 700;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-dots {
+  color: var(--text-subtle);
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+/* responsive movies page */
+@media (max-width: 1024px) {
+  .movies-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .movies-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .movies-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .movies-page-title {
+    font-size: 32px;
+  }
+
+  .movies-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
