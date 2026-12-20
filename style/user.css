@@ -711,6 +711,51 @@
   background-color: var(--sand);
 }
 
+/* payment confirmed page */
+.confirmed-section {
+  width: 92%;
+  max-width: 580px;
+  margin: 40px auto 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.confirmed-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.confirmed-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.confirmed-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.confirmed-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 /* responsive*/
 @media (max-width: 1024px) {
   .booking-layout {
