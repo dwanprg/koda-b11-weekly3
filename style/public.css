@@ -773,4 +773,6 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--text-subtle);
 }
