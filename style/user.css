@@ -1739,6 +1739,39 @@
   color: var(--cream);
 }
 
+.form-input-readonly {
+  background-color: var(--sand);
+  color: var(--text-dark-muted);
+  cursor: not-allowed;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap .form-input {
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-dark-muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.password-toggle:hover {
+  color: var(--bg-dark);
+}
+
 
 /* responsive*/
 @media (max-width: 1024px) {
@@ -1748,6 +1781,10 @@
 
   .tickets-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1866,6 +1903,20 @@
   }
 
   .ti-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-title {
+    font-size: 30px;
+  }
+
+  .photo-upload-box {
     flex-direction: column;
     align-items: flex-start;
   }
