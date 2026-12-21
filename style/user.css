@@ -1085,10 +1085,158 @@
   color: var(--text-muted);
 }
 
+/* tickets grid & card */
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ticket-item {
+  border-radius: 18px;
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px #20282A38;
+}
+
+.ti-header {
+  background-color: var(--bg-panel);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ti-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+}
+
+.ti-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.ti-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bg-dark);
+  line-height: 1.2;
+}
+
+.ti-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ti-meta-row {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ti-meta-row i {
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ti-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--text-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ti-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ti-price-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-dark-muted);
+}
+
+.ti-price-val {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.ti-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-ti-view {
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sand);
+  background-color: var(--cream-light);
+  color: var(--bg-dark);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-ti-view:hover {
+  background-color: var(--sand);
+}
+
+.btn-ti-cancel {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: none;
+  background-color: #9C523E;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-ti-cancel:hover {
+  background-color: #824231;
+}
+
 /* responsive*/
 @media (max-width: 1024px) {
   .booking-layout {
     grid-template-columns: 1fr;
+  }
+
+  .tickets-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1200,5 +1348,14 @@
 
   .tickets-title {
     font-size: 30px;
+  }
+
+  .tickets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ti-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
