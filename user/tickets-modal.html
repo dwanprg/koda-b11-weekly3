@@ -293,6 +293,103 @@
         <p>&copy; 2026 CinePop.</p>
       </div>
     </footer>
+
+    <!-- ticket-modal -->
+
+    <div class="modal-backdrop">
+      <div class="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="modal-ticket-title">
+        <!-- modal header -->
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-ticket-title">
+            <i class="fa-solid fa-tag"></i> Your Ticket
+          </h2>
+          <a href="tickets.html" class="modal-close" aria-label="Close Modal">
+            <i class="fa-solid fa-xmark"></i>
+          </a>
+
+        </div>
+        <!-- modal body -->
+        <div class=" modal-body">
+          <article class="digital-ticket">
+            <!-- ticket top -->
+            <div class="dt-header">
+              <div class="dt-movie">
+                <h2 class="dt-title">Avengers: Doomsday</h2>
+                <p class="dt-meta">TUE, 22 DEC &middot; 12:30</p>
+              </div>
+              <span class="dt-badge">
+                <i class="fa-regular fa-circle-check"></i> Confirmed
+              </span>
+            </div>
+
+            <!-- divider & notch -->
+            <div class="dt-divider-wrap">
+              <span class="dt-notch dt-notch-left"></span>
+              <div class="dt-divider"></div>
+              <span class="dt-notch dt-notch-right"></span>
+            </div>
+
+            <!-- ticket body -->
+            <div class="dt-body">
+              <div class="dt-code-group">
+                <span class="dt-label"><i class="fa-solid fa-tag"></i> BOOKING CODE</span>
+                <p class="dt-code">CP-DNKMN9</p>
+              </div>
+
+              <div class="dt-grid">
+                <div class="dt-field">
+                  <span class="dt-label"><i class="fa-regular fa-calendar"></i> DATE</span>
+                  <p class="dt-val">Tuesday, 22 December 2026</p>
+                </div>
+                <div class="dt-field">
+                  <span class="dt-label"><i class="fa-regular fa-clock"></i> SHOWTIME</span>
+                  <p class="dt-val">12:30</p>
+                </div>
+                <div class="dt-field">
+                  <span class="dt-label"><i class="fa-solid fa-door-open"></i> STUDIO</span>
+                  <p class="dt-val">Studio 2 - Velvet Room</p>
+                </div>
+                <div class="dt-field">
+                  <span class="dt-label"><i class="fa-regular fa-credit-card"></i> TOTAL PAID</span>
+                  <p class="dt-val dt-mono">Rp 72.000</p>
+                </div>
+                <div class="dt-field dt-full">
+                  <span class="dt-label"><i class="fa-regular fa-credit-card"></i> PAYMENT METHOD</span>
+                  <p class="dt-val">Card</p>
+                </div>
+                <div class="dt-field dt-full">
+                  <span class="dt-label"><i class="fa-solid fa-grip"></i> SEATS</span>
+                  <div class="selected-seats">
+                    <span class="seat-tag">D4</span>
+                    <span class="seat-tag">D5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dt-summary">
+                <p class="dt-breakdown">
+                  2 seats &times; Rp 40.000 &middot; <span class="dt-promo">POPCORN10 - Rp 8.000</span>
+                </p>
+                <span class="dt-total">Rp 72.000</span>
+              </div>
+
+              <!-- CSS barcode -->
+              <div class="dt-barcode-wrap">
+                <div class="dt-barcode" aria-label="Ticket barcode"></div>
+                <p class="dt-hint">Show this code at the door and arrive 10 minutes before showtime.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- modal footer -->
+          <div class="modal-footer">
+            <a href="tickets.html" class="btn-modal-close">Close</a>
+            <button type="button" class="btn-modal-print"><i class="fa-solid fa-print"></i>Print Ticket</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 </body>
 
