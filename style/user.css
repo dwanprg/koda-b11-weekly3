@@ -1402,6 +1402,150 @@
   color: var(--cream);
 }
 
+/* profile page */
+.profile-section {
+  width: 92%;
+  max-width: 1265px;
+  margin: 36px auto 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.profile-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.profile-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.btn-back-movies {
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: var(--bg-panel);
+  border: 1px solid #DCD7C938;
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-back-movies:hover {
+  border-color: var(--accent);
+}
+
+/* profile layout */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* profile sidebar summary */
+.profile-summary-card {
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.profile-avatar-lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bg-dark);
+}
+
+.profile-email {
+  font-size: 13px;
+  color: var(--text-dark-muted);
+}
+
+.profile-role-badge {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--sand);
+  color: var(--bg-dark);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-since {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #2C36391F;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+
+.profile-since-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-dark-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-since-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
 /* responsive*/
 @media (max-width: 1024px) {
   .booking-layout {
