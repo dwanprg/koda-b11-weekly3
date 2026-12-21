@@ -85,7 +85,52 @@
               <p class="profile-since-val">Thu, 17 Dec 2026</p>
             </div>
           </aside>
+          <div class="profile-cards">
+            <!-- card 1: personal info -->
+            <section class="profile-card">
+              <div class="profile-card-header">
+                <h2 class="profile-card-title">
+                  <i class="fa-regular fa-user"></i> Personal info
+                </h2>
+                <p class="profile-card-sub">Your name, phone number, and profile photo.</p>
+              </div>
 
+              <!-- profile photo box -->
+              <div class="photo-upload-box">
+                <div class="photo-avatar-sm">B</div>
+                <div class="photo-upload-content">
+                  <p class="photo-title">Profile photo</p>
+                  <p class="photo-desc">PNG, JPG, or WebP up to 5 MB. Your photo is cropped to a square.</p>
+                  <div class="photo-actions">
+                    <button type="button" class="btn-photo-upload">
+                      <i class="fa-solid fa-upload"></i> Upload photo
+                    </button>
+                    <button type="button" class="btn-photo-remove">
+                      <i class="fa-regular fa-trash-can"></i> Remove photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form class="profile-form" action="#" method="post">
+                <div class="form-group">
+                  <label class="form-label" for="full-name">Full name</label>
+                  <input type="text" id="full-name" class="form-input" value="Bruce" placeholder="Enter your full name">
+                  <p class="form-hint">Between 2 and 80 characters.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone-number">Phone number (optional)</label>
+                  <input type="tel" id="phone-number" class="form-input" placeholder="e.g. +62 812-3456-7890">
+                  <p class="form-hint">Digits, spaces, + and - are allowed. Leave empty to remove it.</p>
+                </div>
+
+                <button type="submit" class="btn-profile-save">
+                  <i class="fa-regular fa-floppy-disk"></i> Save personal info
+                </button>
+              </form>
+            </section>
+          </div>
         </div>
       </section>
     </main>
