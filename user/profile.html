@@ -130,12 +130,134 @@
                 </button>
               </form>
             </section>
+
+            <!-- card 2: email address -->
+            <section class="profile-card">
+              <div class="profile-card-header">
+                <h2 class="profile-card-title">
+                  <i class="fa-regular fa-envelope"></i> Email address
+                </h2>
+                <p class="profile-card-sub">Change the email address you use to sign in.</p>
+              </div>
+
+              <form class="profile-form" action="#" method="post">
+                <div class="form-group">
+                  <label class="form-label" for="current-email">Current email</label>
+                  <input type="email" id="current-email" class="form-input form-input-readonly"
+                    value="bruce@cinepop.net" readonly>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="new-email">New email address</label>
+                  <input type="email" id="new-email" class="form-input" placeholder="you@example.com">
+                  <p class="form-hint">You will use this email to sign in from now on.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email-password">Current password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="email-password" class="form-input" placeholder="Your current password">
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-profile-save">
+                  <i class="fa-regular fa-envelope"></i> Update email
+                </button>
+              </form>
+            </section>
+
+            <!-- card 3: password -->
+            <section class="profile-card">
+              <div class="profile-card-header">
+                <h2 class="profile-card-title">
+                  <i class="fa-solid fa-lock"></i> Password
+                </h2>
+                <p class="profile-card-sub">Choose a new password for your account.</p>
+              </div>
+
+              <form class="profile-form" action="#" method="post">
+                <div class="form-group">
+                  <label class="form-label" for="current-password">Current password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="current-password" class="form-input" placeholder="Your current password">
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="new-password">New password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="new-password" class="form-input" placeholder="At least 6 characters">
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                  <p class="form-hint">Use at least 6 characters.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="confirm-password">Confirm new password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="confirm-password" class="form-input"
+                      placeholder="Repeat your new password">
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-profile-save">
+                  <i class="fa-regular fa-floppy-disk"></i> Update password
+                </button>
+              </form>
+            </section>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-box">
+              <img src="../assets/images/logo.png" alt="CinePop Logo">
+            </div>
+            <span class="brand-name">CinePop</span>
+          </a>
+          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
+        </div>
 
+        <div class="footer-links">
+          <div class="footer-col">
+            <h3>EXPLORE</h3>
+            <ul>
+              <li><a href="../index.html#now-showing">Now Showing</a></li>
+              <li><a href="../movies.html">Browse all movies</a></li>
+              <li><a href="tickets.html">My Tickets</a></li>
+              <li><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>BOX OFFICE</h3>
+            <ul>
+              <li><a href="../admin/dashboard.html">Admin panel</a></li>
+              <li><a href="../admin/showtimes.html">Schedules</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CinePop.</p>
+      </div>
+    </footer>
   </div>
 </body>
 
