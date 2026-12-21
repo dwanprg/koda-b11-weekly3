@@ -103,8 +103,6 @@
   color: var(--cream);
 }
 
-
-
 /* booking layout */
 .booking-section {
   width: 92%;
@@ -1277,6 +1275,131 @@
 
 .btn-ti-cancel:hover {
   background-color: #824231;
+}
+
+/* ticket modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 20px;
+  background-color: #20282ACC;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.ticket-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  border-radius: 22px;
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  box-shadow: 0 20px 48px #20282A4D;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #2C363929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bg-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--sand);
+  color: var(--bg-dark);
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background-color: var(--cream-light);
+}
+
+.modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.modal-body .digital-ticket {
+  border-radius: 16px;
+  box-shadow: 0 12px 24px #20282A42;
+
+}
+
+.modal-body .dt-notch {
+  background-color: var(--cream);
+}
+
+.modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid #2C363929;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background-color: var(--cream-light);
+  gap: 10px;
+  border-radius: 0 0 22px 22px;
+}
+
+.btn-modal-close {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--sand);
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-modal-close:hover {
+  background-color: var(--sand);
+}
+
+.btn-modal-print {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-modal-print:hover {
+  background-color: var(--accent-hover);
+  color: var(--cream);
 }
 
 /* responsive*/
