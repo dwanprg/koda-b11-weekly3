@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/user.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Space+Grotesk:wght@300..700&display=swap"
+    rel="stylesheet">
+  <title>CinePop - My Tickets (View Tickets)</title>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- navbar -->
+    <header class="navbar">
+      <a href="../index.html" class="logo">
+        <div class="logo-box">
+          <img src="../assets/images/logo.png" alt="CinePop Logo">
+        </div>
+        <span class="brand-name">CinePop</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html#now-showing" class="nav-item">
+          <i class="fa-solid fa-film"></i> Now Showing
+        </a>
+        <a href="../movies.html" class="nav-item">
+          <i class="fa-solid fa-magnifying-glass"></i> Search movies
+        </a>
+        <a href="tickets.html" class="nav-pill active">
+          <i class="fa-solid fa-ticket"></i> My Tickets
+        </a>
+        <a href="profile.html" class="nav-user">
+          <span class="user-avatar">B</span>
+          <div class="user-meta">
+            <span class="user-name">Bruce</span>
+            <span class="user-role">CUSTOMER</span>
+          </div>
+          <i class="fa-solid fa-chevron-down user-chevron"></i>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="tickets-section">
+        <!-- header -->
+        <div class="tickets-header">
+          <div class="tickets-header-left">
+            <div class="badge-welcome">
+              <i class="fa-solid fa-tag badge-icon"></i>
+              <span class="badge-text">MY TICKETS</span>
+            </div>
+            <h1 class="tickets-title">My Tickets</h1>
+            <p class="tickets-sub">Every booking you have made: view the ticket, print it, or cancel an upcoming show.
+            </p>
+          </div>
+
+          <div class="ticket-filters" role="group" aria-label="Filter tickets">
+            <button type="button" class="filter-tab active">All</button>
+            <button type="button" class="filter-tab">Confirmed</button>
+            <button type="button" class="filter-tab">Cancelled</button>
+          </div>
+        </div>
+
+        <p class="tickets-stats">4 bookings &middot; 4 confirmed &middot; 0 cancelled &middot; Rp 362.000 spent</p>
+
+        <!-- tickets grid -->
+        <div class="tickets-grid">
+          <!-- ticket 1 -->
+          <article class="ticket-item">
+            <div class="ti-header">
+              <span class="ti-code">CP-DNKMN9</span>
+              <span class="dt-badge">
+                <i class="fa-regular fa-circle-check"></i> Confirmed
+              </span>
+            </div>
+
+            <div class="ti-body">
+              <h2 class="ti-title">Avengers: Doomsday</h2>
+
+              <div class="ti-meta">
+                <p class="ti-meta-row">
+                  <i class="fa-regular fa-calendar"></i> Tue, 22 Dec 2026 &middot; 12:30
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-door-open"></i> Studio 2 - Velvet Room
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-percent"></i> Promo POPCORN10 &middot; saved Rp 8.000
+                </p>
+              </div>
+
+              <div class="selected-seats">
+                <span class="seat-tag">D4</span>
+                <span class="seat-tag">D5</span>
+              </div>
+
+              <div class="ti-footer">
+                <div class="ti-price">
+                  <span class="ti-price-label">TOTAL PAID</span>
+                  <span class="ti-price-val">Rp 72.000</span>
+                </div>
+                <div class="ti-actions">
+                  <a href="payment-confirmed.html" class="btn-ti-view">
+                    <i class="fa-solid fa-tag"></i> View ticket
+                  </a>
+                  <button type="button" class="btn-ti-cancel">
+                    <i class="fa-regular fa-circle-xmark"></i> Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ticket 2 -->
+          <article class="ticket-item">
+            <div class="ti-header">
+              <span class="ti-code">CP-86EWNG</span>
+              <span class="dt-badge">
+                <i class="fa-regular fa-circle-check"></i> Confirmed
+              </span>
+            </div>
+
+            <div class="ti-body">
+              <h2 class="ti-title">Project Hail Mary</h2>
+
+              <div class="ti-meta">
+                <p class="ti-meta-row">
+                  <i class="fa-regular fa-calendar"></i> Tue, 22 Dec 2026 &middot; 19:30
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-door-open"></i> Studio 2 - Velvet Room
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-percent"></i> Promo POPCORN10 &middot; saved Rp 10.000
+                </p>
+              </div>
+
+              <div class="selected-seats">
+                <span class="seat-tag">E7</span>
+                <span class="seat-tag">E8</span>
+              </div>
+
+              <div class="ti-footer">
+                <div class="ti-price">
+                  <span class="ti-price-label">TOTAL PAID</span>
+                  <span class="ti-price-val">Rp 90.000</span>
+                </div>
+                <div class="ti-actions">
+                  <a href="payment-confirmed.html" class="btn-ti-view">
+                    <i class="fa-solid fa-tag"></i> View ticket
+                  </a>
+                  <button type="button" class="btn-ti-cancel">
+                    <i class="fa-regular fa-circle-xmark"></i> Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ticket 3 -->
+          <article class="ticket-item">
+            <div class="ti-header">
+              <span class="ti-code">CP-69V36P</span>
+              <span class="dt-badge">
+                <i class="fa-regular fa-circle-check"></i> Confirmed
+              </span>
+            </div>
+
+            <div class="ti-body">
+              <h2 class="ti-title">Dune: Part Three</h2>
+
+              <div class="ti-meta">
+                <p class="ti-meta-row">
+                  <i class="fa-regular fa-calendar"></i> Tue, 22 Dec 2026 &middot; 16:00
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-door-open"></i> Studio 2 - Velvet Room
+                </p>
+              </div>
+
+              <div class="selected-seats">
+                <span class="seat-tag">B4</span>
+                <span class="seat-tag">B5</span>
+                <span class="seat-tag">C4</span>
+              </div>
+
+              <div class="ti-footer">
+                <div class="ti-price">
+                  <span class="ti-price-label">TOTAL PAID</span>
+                  <span class="ti-price-val">Rp 120.000</span>
+                </div>
+                <div class="ti-actions">
+                  <a href="payment-confirmed.html" class="btn-ti-view">
+                    <i class="fa-solid fa-tag"></i> View ticket
+                  </a>
+                  <button type="button" class="btn-ti-cancel">
+                    <i class="fa-regular fa-circle-xmark"></i> Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ticket 4 -->
+          <article class="ticket-item">
+            <div class="ti-header">
+              <span class="ti-code">CP-KDZPUK</span>
+              <span class="dt-badge">
+                <i class="fa-regular fa-circle-check"></i> Confirmed
+              </span>
+            </div>
+
+            <div class="ti-body">
+              <h2 class="ti-title">Avengers: Doomsday</h2>
+
+              <div class="ti-meta">
+                <p class="ti-meta-row">
+                  <i class="fa-regular fa-calendar"></i> Tue, 22 Dec 2026 &middot; 12:30
+                </p>
+                <p class="ti-meta-row">
+                  <i class="fa-solid fa-door-open"></i> Studio 2 - Velvet Room
+                </p>
+              </div>
+
+              <div class="selected-seats">
+                <span class="seat-tag">A5</span>
+                <span class="seat-tag">A6</span>
+              </div>
+
+              <div class="ti-footer">
+                <div class="ti-price">
+                  <span class="ti-price-label">TOTAL PAID</span>
+                  <span class="ti-price-val">Rp 80.000</span>
+                </div>
+                <div class="ti-actions">
+                  <a href="payment-confirmed.html" class="btn-ti-view">
+                    <i class="fa-solid fa-tag"></i> View ticket
+                  </a>
+                  <button type="button" class="btn-ti-cancel">
+                    <i class="fa-regular fa-circle-xmark"></i> Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <div class="logo-box">
+              <img src="../assets/images/logo.png" alt="CinePop Logo">
+            </div>
+            <span class="brand-name">CinePop</span>
+          </a>
+          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h3>EXPLORE</h3>
+            <ul>
+              <li><a href="../index.html#now-showing">Now Showing</a></li>
+              <li><a href="../movies.html">Browse all movies</a></li>
+              <li><a href="tickets.html">My Tickets</a></li>
+              <li><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>BOX OFFICE</h3>
+            <ul>
+              <li><a href="../admin/dashboard.html">Admin panel</a></li>
+              <li><a href="../admin/showtimes.html">Schedules</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CinePop.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
