@@ -49,3 +49,121 @@
   color: var(--text-muted);
   margin-left: 2px;
 }
+
+/* admin layout */
+.admin-layout {
+  width: 92%;
+  max-width: 1265px;
+  margin: 28px auto 72px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* sidebar */
+.admin-sidebar {
+  background-color: var(--bg-panel);
+  border: 1px solid #DCD7C924;
+  border-radius: 20px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-brand {
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.sidebar-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-link {
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-link:hover {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+}
+
+.sidebar-link.active {
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-weight: 700;
+}
+
+.sidebar-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-link-left i {
+  width: 16px;
+  text-align: center;
+}
+
+.sidebar-badge {
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #DCD7C91F;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sidebar-footer {
+  padding: 12px 10px 0;
+  border-top: 1px solid #DCD7C924;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-footer i {
+  color: var(--sand);
+  font-size: 10px;
+}
+
+/* main content */
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
