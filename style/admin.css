@@ -284,3 +284,242 @@
   gap: 6px;
   margin-top: 2px;
 }
+
+/* poster backgrounds */
+.poster-avengers {
+  background-image: url('../assets/images/avengers.png');
+}
+
+.poster-dune {
+  background-image: url('../assets/images/dune.png');
+}
+
+.poster-hailmary {
+  background-image: url('../assets/images/hail-mary.png');
+}
+
+.poster-wildwood {
+  background-image: url('../assets/images/wild.png');
+}
+
+.poster-recep {
+  background-image: url('../assets/images/recep.png');
+}
+
+.poster-steps {
+  background-image: url('../assets/images/steps.png');
+}
+
+.poster-badday {
+  background-image: url('../assets/images/badday.png');
+}
+
+.poster-kabul {
+  background-image: url('../assets/images/kabul.png');
+}
+
+.poster-proxies {
+  background-image: url('../assets/images/proxies.png');
+}
+
+/* middle dashboard grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-card {
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bg-dark);
+  line-height: 1.15;
+}
+
+.admin-card-sub {
+  font-size: 12px;
+  color: var(--text-dark-muted);
+  margin-top: 2px;
+}
+
+.admin-card-link {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+
+.admin-card-link:hover {
+  text-decoration: underline;
+}
+
+/* tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+.admin-table th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-dark-muted);
+  padding: 0 10px 10px 0;
+  border-bottom: 1px solid #2C36391F;
+}
+
+.admin-table td {
+  padding: 12px 10px 12px 0;
+  border-bottom: 1px solid #2C363914;
+  font-size: 12px;
+  color: var(--bg-dark);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.movie-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-poster {
+  width: 32px;
+  height: 46px;
+  border-radius: 6px;
+  background-color: var(--bg-footer);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.cell-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.cell-sub {
+  font-size: 11px;
+  color: var(--text-dark-muted);
+}
+
+.cell-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+/* occupancy progress bar */
+.occupancy-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.occupancy-bar {
+  width: 72px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--sand);
+}
+
+.occupancy-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent);
+}
+
+.occupancy-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dark-muted);
+}
+
+/* top movies list */
+.top-movies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-movie-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: var(--cream-light);
+  border: 1px solid var(--sand);
+}
+
+.rank-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.top-poster {
+  width: 36px;
+  height: 52px;
+  border-radius: 8px;
+  background-color: var(--bg-footer);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.top-movie-info {
+  flex: 1;
+}
+
+.top-movie-rev {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  flex-shrink: 0;
+}
