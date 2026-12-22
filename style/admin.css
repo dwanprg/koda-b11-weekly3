@@ -751,6 +751,66 @@
   color: var(--text-dark-muted);
 }
 
+/* more on the marquee */
+.marquee-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.marquee-card {
+  text-decoration: none;
+  background-color: var(--bg-panel);
+  border: 1px solid #DCD7C924;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream);
+}
+
+.marquee-card:hover {
+  border-color: var(--accent);
+}
+
+.marquee-poster {
+  width: 56px;
+  height: 82px;
+  border-radius: 10px;
+  background-color: var(--bg-footer);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.marquee-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.marquee-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.marquee-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.marquee-link {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
 /* responsive */
 @media (max-width: 1024px) {
   .admin-layout {
@@ -764,6 +824,20 @@
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
+
+  .marquee-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-poster {
+    max-width: 240px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -773,6 +847,12 @@
   }
 
   .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .marquee-grid {
     grid-template-columns: 1fr;
   }
 }
