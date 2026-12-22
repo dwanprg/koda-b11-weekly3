@@ -21,7 +21,7 @@ membuat program booking cinema menggunakan html dan styling css.
 - [x] `user/profile.html` — Profil pengguna & dropdown navbar
 
 ### Admin
-- [ ] `admin/dashboard.html` — Dashboard admin
+- [x] `admin/dashboard.html` — Dashboard admin
 - [ ] `admin/movies.html` — Daftar film admin
 - [ ] `admin/movies-manage.html` — Tambah/edit film
 - [ ] `admin/movie-created.html` — Detail film yang baru dibuat
