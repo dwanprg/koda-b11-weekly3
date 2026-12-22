@@ -561,6 +561,132 @@
   gap: 40px;
 }
 
+/* movie detail hero */
+.detail-hero {
+  background-color: var(--bg-panel);
+  border: 1px solid #DCD7C924;
+  border-radius: 24px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.detail-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  background-color: var(--bg-footer);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  border: 1px solid #DCD7C924;
+}
+
+.detail-rating-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.detail-back {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.detail-back:hover {
+  color: var(--cream);
+}
+
+.detail-genre-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #DCD7C91A;
+  border: 1px solid #DCD7C92E;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.detail-genre-badge i {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1.05;
+}
+
+.detail-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--bg-dark);
+  border: 1px solid #DCD7C924;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.detail-synopsis {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 580px;
+}
+
+.btn-detail-browse {
+  margin-top: 6px;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-detail-browse:hover {
+  background-color: var(--accent-hover);
+  color: var(--cream);
+}
+
 /* responsive */
 @media (max-width: 1024px) {
   .admin-layout {
