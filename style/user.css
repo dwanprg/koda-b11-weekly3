@@ -810,13 +810,13 @@
   border-radius: 20px;
   background-color: var(--cream);
   color: var(--bg-dark);
-  overflow: hidden;
   box-shadow: 0 14px 32px #20282A4D;
 }
 
 .dt-header {
   background-color: var(--bg-panel);
   padding: 20px 24px;
+  border-radius: 20px 20px 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
