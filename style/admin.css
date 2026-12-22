@@ -540,6 +540,27 @@
   color: var(--bg-dark);
 }
 
+.poster-jumbo {
+  background-image: url('../assets/images/jumbo.png');
+}
+
+.poster-batman {
+  background-image: url('../assets/images/batman.png');
+}
+
+.poster-hexed {
+  background-image: url('../assets/images/hexed.png');
+}
+
+.detail-main {
+  width: 92%;
+  max-width: 1265px;
+  margin: 28px auto 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 /* responsive */
 @media (max-width: 1024px) {
   .admin-layout {
