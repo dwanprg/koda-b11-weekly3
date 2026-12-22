@@ -97,6 +97,86 @@
         </div>
       </aside>
 
+      <!-- main content -->
+      <main class="admin-main">
+        <!-- header -->
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Users</h1>
+            <p class="admin-page-sub">Accounts registered in this browser. Passwords are stored as hashes and are never
+              shown
+              here.</p>
+          </div>
+        </div>
+
+        <!-- all accounts table -->
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h2 class="admin-card-title">All accounts</h2>
+              <p class="admin-card-sub">2 accounts &middot; 1 customer &middot; 1 admin</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>USER</th>
+                  <th>ROLE</th>
+                  <th>JOINED</th>
+                  <th>BOOKINGS</th>
+                  <th>CONFIRMED SPEND</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="movie-cell">
+                      <span class="table-avatar admin">A</span>
+                      <div>
+                        <p class="cell-title">Administrator <span class="you-label">(you)</span></p>
+                        <p class="cell-sub">admin@cinepop.net</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="role-badge admin">
+                      <i class="fa-solid fa-shield-halved"></i> Admin
+                    </span>
+                  </td>
+                  <td class="cell-title">Thu, 17 Dec 2026</td>
+                  <td class="cell-sub">No bookings yet</td>
+                  <td class="cell-mono">Rp 0</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="movie-cell">
+                      <span class="table-avatar customer">B</span>
+                      <div>
+                        <p class="cell-title">Bruce</p>
+                        <p class="cell-sub">bruce@cinepop.net</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="role-badge customer">
+                      <i class="fa-regular fa-user"></i> Customer
+                    </span>
+                  </td>
+                  <td class="cell-title">Thu, 17 Dec 2026</td>
+                  <td>
+                    <p class="cell-title">4 bookings</p>
+                    <p class="cell-sub">4 confirmed &middot; 9 seats</p>
+                  </td>
+                  <td class="cell-mono">Rp 362.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
 
   </div>
