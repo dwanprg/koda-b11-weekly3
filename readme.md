@@ -30,7 +30,7 @@ membuat program booking cinema menggunakan html dan styling css.
 - [ ] `admin/showtimes.html` — Kelola jadwal tayang
 - [ ] `admin/promos.html` — Kelola kode promo
 - [ ] `admin/bookings.html` — Daftar pemesanan (List Booking)
-- [ ] `admin/users.html` — Daftar pengguna (List Users)
+- [x] `admin/users.html` — Daftar pengguna (List Users)
 
 ---
 
