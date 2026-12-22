@@ -24,7 +24,7 @@ membuat program booking cinema menggunakan html dan styling css.
 - [x] `admin/dashboard.html` — Dashboard admin
 - [ ] `admin/movies.html` — Daftar film admin
 - [ ] `admin/movies-manage.html` — Tambah/edit film
-- [ ] `admin/movie-created.html` — Detail film yang baru dibuat
+- [x] `admin/movie-created.html` — Detail film yang baru dibuat
 - [ ] `admin/categories.html` — Kelola kategori film
 - [ ] `admin/studios.html` — Kelola studio bioskop
 - [ ] `admin/showtimes.html` — Kelola jadwal tayang
