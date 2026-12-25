@@ -1,20 +1,3 @@
-/*background poster */
-.poster-avengers {
-  background-image: url('../assets/images/avengers.png');
-}
-
-.poster-dune {
-  background-image: url('../assets/images/dune.png');
-}
-
-.poster-spiderman {
-  background-image: url('../assets/images/spiderman.png');
-}
-
-.poster-hailmary {
-  background-image: url('../assets/images/hail-mary.png');
-}
-
 /* hero */
 .hero {
   width: 92%;
@@ -55,17 +38,22 @@
   margin-top: 4px;
 }
 
-.btn-primary {
+.btn-primary,
+.btn-secondary,
+.btn-outline {
   text-decoration: none;
-  padding: 12px 22px;
   border-radius: 999px;
-  background-color: var(--accent);
-  color: var(--bg-footer);
-  font-size: 14px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.btn-primary {
+  padding: 12px 22px;
+  background-color: var(--accent);
+  color: var(--bg-footer);
+  font-size: 14px;
 }
 
 .btn-primary:hover {
@@ -74,20 +62,27 @@
 }
 
 .btn-secondary {
-  text-decoration: none;
   padding: 12px 22px;
-  border-radius: 999px;
   background-color: var(--cream);
   color: var(--bg-dark);
   font-size: 14px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .btn-secondary:hover {
   background-color: var(--sand);
+}
+
+.btn-outline {
+  padding: 9px 18px;
+  border: 1px solid var(--border-light-strong);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-panel);
 }
 
 .stats-row {
@@ -98,7 +93,7 @@
 
 .stat-box {
   background-color: var(--bg-panel);
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
   border-radius: 14px;
   padding: 12px 18px;
   min-width: 130px;
@@ -157,7 +152,7 @@
   position: absolute;
   border-radius: 18px;
   background-color: var(--bg-footer);
-  box-shadow: 0 14px 32px #20282A66;
+  box-shadow: 0 14px 32px var(--shadow-color);
 }
 
 .stack-poster {
@@ -301,24 +296,6 @@
   margin-bottom: 24px;
 }
 
-.btn-outline {
-  text-decoration: none;
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1px solid #DCD7C947;
-  color: var(--cream);
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.btn-outline:hover {
-  background-color: var(--bg-panel);
-}
-
 .movies-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -330,7 +307,7 @@
   border-radius: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 24px #20282A38;
+  box-shadow: 0 10px 24px var(--shadow-color);
 }
 
 .movie-poster {
@@ -349,7 +326,7 @@
   left: 10px;
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: #20282AD9;
+  background-color: var(--bg-overlay);
   color: var(--cream);
   font-size: 10px;
   font-weight: 600;
@@ -372,7 +349,7 @@
 .genre-pill {
   padding: 3px 10px;
   border-radius: 999px;
-  background-color: #D9C8B5;
+  background-color: var(--sand);
   color: var(--bg-dark);
   font-size: 10px;
   font-weight: 700;
@@ -407,7 +384,7 @@
 .movie-footer {
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid #2C363924;
+  border-top: 1px solid var(--border-dark);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -448,79 +425,6 @@
   color: var(--cream);
 }
 
-/* responsive */
-
-@media (max-width: 768px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 36px 0 48px;
-  }
-
-  .hero-left h1 {
-    font-size: 42px;
-  }
-
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .movies-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .hero-left h1 {
-    font-size: 34px;
-  }
-
-  .hero-actions {
-    flex-wrap: wrap;
-  }
-
-  .stats-row {
-    flex-wrap: wrap;
-  }
-
-  .movies-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .movies-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .poster-stack {
-    max-width: 320px;
-    height: 290px;
-  }
-
-  .stack-left,
-  .stack-right {
-    width: 140px;
-  }
-
-  .stack-center {
-    width: 165px;
-    left: 78px;
-  }
-
-  .stack-poster {
-    height: 210px;
-  }
-}
-
 /* detail hero */
 .detail-section {
   width: 92%;
@@ -548,7 +452,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  box-shadow: 0 12px 28px #20282A55;
+  box-shadow: 0 12px 28px var(--shadow-color);
 }
 
 .detail-info {
@@ -572,7 +476,8 @@
   color: var(--cream);
 }
 
-.detail-genres {
+.detail-genres,
+.detail-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -597,12 +502,6 @@
   font-weight: 800;
   line-height: 1.1;
   color: var(--cream);
-}
-
-.detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .meta-pill {
@@ -672,7 +571,7 @@
 .date-tab {
   padding: 10px 16px;
   border-radius: 12px;
-  border: 1px solid #2C363924;
+  border: 1px solid var(--border-dark);
   background-color: var(--cream-light);
   color: var(--bg-dark);
   font-family: var(--font-body);
@@ -708,7 +607,7 @@
 .showtime-card {
   text-decoration: none;
   background-color: var(--cream-light);
-  border: 1px solid #2C363924;
+  border: 1px solid var(--border-dark);
   border-radius: 14px;
   padding: 16px;
   display: flex;
@@ -734,11 +633,7 @@
   color: var(--bg-dark);
 }
 
-.showtime-arrow {
-  font-size: 12px;
-  color: var(--text-dark-muted);
-}
-
+.showtime-arrow,
 .showtime-studio {
   font-size: 12px;
   color: var(--text-dark-muted);
@@ -775,23 +670,6 @@
   gap: 6px;
   padding-top: 16px;
   border-top: 1px dashed var(--text-subtle);
-}
-
-/* background poster movie-detail */
-.poster-infinitywar {
-  background-image: url('../assets/images/a3.png');
-}
-
-.poster-theavengers {
-  background-image: url('../assets/images/a2.png');
-}
-
-.poster-f4 {
-  background-image: url('../assets/images/f4.png');
-}
-
-.poster-endgame {
-  background-image: url('../assets/images/a1.png');
 }
 
 /* more on the marquee */
@@ -858,40 +736,6 @@
   font-weight: 700;
   color: var(--sand);
   margin-top: 2px;
-}
-
-/* responsive movie-detail */
-@media (max-width: 768px) {
-  .detail-card {
-    grid-template-columns: 1fr;
-    padding: 24px;
-  }
-
-  .detail-poster {
-    max-width: 280px;
-    height: 390px;
-  }
-
-  .showtimes-grid,
-  .marquee-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .detail-title {
-    font-size: 32px;
-  }
-
-  .showtimes-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .showtimes-grid,
-  .marquee-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* showtimes empty state */
@@ -1120,15 +964,6 @@
   margin-top: 2px;
 }
 
-/* background poster movies */
-.poster-odyssey {
-  background-image: url('../assets/images/odys.png');
-}
-
-.poster-wildwood {
-  background-image: url('../assets/images/wild.png');
-}
-
 /* movies grid & pagination */
 .movies-content {
   display: flex;
@@ -1185,7 +1020,7 @@
   padding: 0 4px;
 }
 
-/* responsive movies page */
+/* responsive */
 @media (max-width: 1024px) {
   .movies-layout {
     grid-template-columns: 1fr;
@@ -1196,17 +1031,89 @@
   }
 }
 
+@media (max-width: 768px) {
+
+  .hero,
+  .detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero-left h1 {
+    font-size: 42px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movies-grid,
+  .showtimes-grid,
+  .marquee-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-card {
+    padding: 24px;
+  }
+
+  .detail-poster {
+    max-width: 280px;
+    height: 390px;
+  }
+}
+
 @media (max-width: 640px) {
+
+  .navbar,
+  .movies-header,
+  .showtimes-header,
   .movies-page-header {
     flex-direction: column;
     align-items: flex-start;
   }
 
+  .nav-links,
+  .hero-actions,
+  .stats-row {
+    flex-wrap: wrap;
+  }
+
+  .hero-left h1 {
+    font-size: 34px;
+  }
+
+  .detail-title,
   .movies-page-title {
     font-size: 32px;
   }
 
-  .movies-grid-3 {
+  .movies-grid,
+  .movies-grid-3,
+  .showtimes-grid,
+  .marquee-grid {
     grid-template-columns: 1fr;
+  }
+
+  .poster-stack {
+    max-width: 320px;
+    height: 290px;
+  }
+
+  .stack-left,
+  .stack-right {
+    width: 140px;
+  }
+
+  .stack-center {
+    width: 165px;
+    left: 78px;
+  }
+
+  .stack-poster {
+    height: 210px;
   }
 }

@@ -6,7 +6,7 @@
   padding: 5px 12px 5px 6px;
   border-radius: 999px;
   background-color: var(--bg-panel);
-  border: 1px solid #DCD7C929;
+  border: 1px solid var(--border-light);
   color: var(--cream);
   flex-shrink: 0;
 }
@@ -64,7 +64,7 @@
 /* sidebar */
 .admin-sidebar {
   background-color: var(--bg-panel);
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
   border-radius: 20px;
   padding: 20px 14px;
   display: flex;
@@ -138,7 +138,7 @@
   min-width: 24px;
   padding: 2px 8px;
   border-radius: 999px;
-  background-color: #DCD7C91F;
+  background-color: var(--bg-glass);
   color: var(--cream);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -148,7 +148,7 @@
 
 .sidebar-footer {
   padding: 12px 10px 0;
-  border-top: 1px solid #DCD7C924;
+  border-top: 1px solid var(--border-light);
   font-size: 11px;
   color: var(--text-muted);
   display: inline-flex;
@@ -200,7 +200,7 @@
   text-decoration: none;
   padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid #DCD7C938;
+  border: 1px solid var(--border-light-strong);
   background-color: var(--bg-panel);
   color: var(--cream);
   font-size: 12px;
@@ -285,43 +285,6 @@
   margin-top: 2px;
 }
 
-/* poster backgrounds */
-.poster-avengers {
-  background-image: url('../assets/images/avengers.png');
-}
-
-.poster-dune {
-  background-image: url('../assets/images/dune.png');
-}
-
-.poster-hailmary {
-  background-image: url('../assets/images/hail-mary.png');
-}
-
-.poster-wildwood {
-  background-image: url('../assets/images/wild.png');
-}
-
-.poster-recep {
-  background-image: url('../assets/images/recep.png');
-}
-
-.poster-steps {
-  background-image: url('../assets/images/steps.png');
-}
-
-.poster-badday {
-  background-image: url('../assets/images/badday.png');
-}
-
-.poster-kabul {
-  background-image: url('../assets/images/kabul.png');
-}
-
-.poster-proxies {
-  background-image: url('../assets/images/proxies.png');
-}
-
 /* middle dashboard grid */
 .dashboard-grid {
   display: grid;
@@ -391,12 +354,12 @@
   letter-spacing: 0.6px;
   color: var(--text-dark-muted);
   padding: 0 10px 10px 0;
-  border-bottom: 1px solid #2C36391F;
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .admin-table td {
   padding: 12px 10px 12px 0;
-  border-bottom: 1px solid #2C363914;
+  border-bottom: 1px solid var(--border-dark);
   font-size: 12px;
   color: var(--bg-dark);
   vertical-align: middle;
@@ -536,22 +499,11 @@
 }
 
 .status-badge.confirmed {
-  background-color: #D2DBD2;
+  background-color: var(--status-success-bg);
   color: var(--bg-dark);
 }
 
-.poster-jumbo {
-  background-image: url('../assets/images/jumbo.png');
-}
-
-.poster-batman {
-  background-image: url('../assets/images/batman.png');
-}
-
-.poster-hexed {
-  background-image: url('../assets/images/hexed.png');
-}
-
+/* admin movie detail */
 .detail-main {
   width: 92%;
   max-width: 1265px;
@@ -561,10 +513,9 @@
   gap: 40px;
 }
 
-/* movie detail hero */
 .detail-hero {
   background-color: var(--bg-panel);
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
   border-radius: 24px;
   padding: 28px;
   display: grid;
@@ -582,7 +533,7 @@
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
 }
 
 .detail-rating-badge {
@@ -622,8 +573,8 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
-  background-color: #DCD7C91A;
-  border: 1px solid #DCD7C92E;
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-light-strong);
   color: var(--cream);
   font-size: 11px;
   font-weight: 600;
@@ -655,7 +606,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   background-color: var(--bg-dark);
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
@@ -761,7 +712,7 @@
 .marquee-card {
   text-decoration: none;
   background-color: var(--bg-panel);
-  border: 1px solid #DCD7C924;
+  border: 1px solid var(--border-light);
   border-radius: 16px;
   padding: 12px;
   display: flex;
@@ -862,18 +813,13 @@
 
 /* responsive */
 @media (max-width: 1024px) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .admin-layout,
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
+  .stats-grid,
   .marquee-grid {
     grid-template-columns: repeat(2, 1fr);
   }

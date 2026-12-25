@@ -2,15 +2,36 @@
   --bg-dark: #2C3639;
   --bg-panel: #3F4E4F;
   --bg-footer: #20282A;
+  --bg-overlay: #20282AD9;
+  --bg-backdrop: #20282ACC;
+  --bg-back-hover: #2C3639F7;
+  --bg-glass: #DCD7C91F;
   --cream: #DCD7C9;
   --cream-light: #E9E5DC;
   --sand: #D9C8B5;
+  --sand-hover: #CFC9B8;
+  --white: #FFFFFF;
+
   --text-muted: #C1C4BC;
   --text-subtle: #9DA5A0;
   --text-dark-muted: #4E5B5B;
+  --text-placeholder: #6F7B79;
+
   --accent: #A27B5C;
   --accent-hover: #8F6A4D;
   --accent-dark: #6F523A;
+  --accent-bg: #A27B5C2E;
+  --accent-border: #A27B5C70;
+  --status-success-bg: #D2DBD2;
+  --danger: #9C523E;
+  --danger-hover: #824231;
+
+  --border-light: #DCD7C929;
+  --border-light-strong: #DCD7C947;
+  --border-dark: #2C363924;
+  --border-dashed: #9B8E7E;
+  --shadow-color: #20282A4D;
+
   --font-display: 'Baloo 2', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
   --font-mono: 'Cascadia Mono', monospace;
@@ -30,12 +51,89 @@ body {
   font-family: var(--font-body);
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* poster */
+.poster-avengers {
+  background-image: url('../assets/images/avengers.png');
+}
+
+.poster-dune {
+  background-image: url('../assets/images/dune.png');
+}
+
+.poster-spiderman {
+  background-image: url('../assets/images/spiderman.png');
+}
+
+.poster-hailmary {
+  background-image: url('../assets/images/hail-mary.png');
+}
+
+.poster-odyssey {
+  background-image: url('../assets/images/odys.png');
+}
+
+.poster-wildwood {
+  background-image: url('../assets/images/wild.png');
+}
+
+.poster-recep {
+  background-image: url('../assets/images/recep.png');
+}
+
+.poster-steps {
+  background-image: url('../assets/images/steps.png');
+}
+
+.poster-badday {
+  background-image: url('../assets/images/badday.png');
+}
+
+.poster-kabul {
+  background-image: url('../assets/images/kabul.png');
+}
+
+.poster-proxies {
+  background-image: url('../assets/images/proxies.png');
+}
+
+.poster-jumbo {
+  background-image: url('../assets/images/jumbo.png');
+}
+
+.poster-batman {
+  background-image: url('../assets/images/batman.png');
+}
+
+.poster-hexed {
+  background-image: url('../assets/images/hexed.png');
+}
+
+.poster-infinitywar {
+  background-image: url('../assets/images/a3.png');
+}
+
+.poster-theavengers {
+  background-image: url('../assets/images/a2.png');
+}
+
+.poster-f4 {
+  background-image: url('../assets/images/f4.png');
+}
+
+.poster-endgame {
+  background-image: url('../assets/images/a1.png');
+}
+
 /* navbar */
 .navbar {
   width: 100%;
   min-height: 72px;
   padding: 16px 40px;
-  border-bottom: 2px solid #DCD7C929;
+  border-bottom: 2px solid var(--border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -75,8 +173,8 @@ body {
 .btn-back {
   text-decoration: none;
   color: var(--cream);
-  border: 1px solid #DCD7C947;
-  background-color: #DCD7C947;
+  border: 1px solid var(--border-light-strong);
+  background-color: var(--border-light-strong);
   border-radius: 999px;
   font-weight: 600;
   font-size: 13px;
@@ -87,7 +185,7 @@ body {
 }
 
 .btn-back:hover {
-  background-color: #2C3639F7;
+  background-color: var(--bg-back-hover);
 }
 
 .nav-links {
@@ -108,8 +206,8 @@ body {
 .nav-pill.active {
   padding: 8px 14px;
   border-radius: 999px;
-  background-color: #DCD7C924;
-  border: 1px solid #DCD7C938;
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-light-strong);
 }
 
 .btn-signup-nav {
@@ -131,9 +229,9 @@ body {
 .badge-welcome {
   align-self: flex-start;
   padding: 8px 14px;
-  border: 1px solid #A27B5C70;
+  border: 1px solid var(--accent-border);
   border-radius: 999px;
-  background-color: #A27B5C2E;
+  background-color: var(--accent-bg);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -157,7 +255,7 @@ body {
   width: 100%;
   background-color: var(--bg-footer);
   padding: 48px 40px 28px;
-  border-top: 1px solid #DCD7C929;
+  border-top: 1px solid var(--border-light);
 }
 
 .footer-top {
@@ -205,7 +303,7 @@ body {
 }
 
 .footer-col a:hover {
-  color: #ffffff;
+  color: var(--white);
 }
 
 .footer-bottom {
@@ -213,7 +311,7 @@ body {
   max-width: 1265px;
   margin: 0 auto;
   padding-top: 20px;
-  border-top: 1px solid #DCD7C929;
+  border-top: 1px solid var(--border-light);
   font-size: 12px;
   color: var(--text-subtle);
 }
