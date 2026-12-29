@@ -68,13 +68,21 @@ loginForm.addEventListener("submit", (e) => {
 
   if (!isValid) return
 
-  const userLogin = {
-    email,
-    password
+  const users = JSON.parse(localStorage.getItem("users")) || []
+  const foundUser = users.find(
+    (user) => user.email === email.toLowerCase() && user.password === password
+  )
+
+  if (!foundUser) {
+    showError(passwordInput, "Invalid email or password.")
+    return
   }
 
-  localStorage.setItem("userLogin", JSON.stringify(userLogin))
+  localStorage.setItem("currentUser", JSON.stringify({
+    fullname: foundUser.fullname,
+    email: foundUser.email
+  }))
 
-  alert("Login berhasil!")
+  alert(`Welcome back, ${foundUser.fullname}!`)
   window.location.href = "index.html"
 })
