@@ -348,6 +348,16 @@
   text-decoration: underline;
 }
 
+.error-text {
+  color: crimson;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.input-error {
+  border-color: crimson !important;
+}
+
 @media (max-width: 768px) {
   .login-card {
     grid-template-columns: 1fr;
