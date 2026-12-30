@@ -66,39 +66,19 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500)
 }
 
-// ubah Date ke format YYYY-MM-DD
-function toDateStr(dateObj) {
-  const y = dateObj.getFullYear()
-  const m = String(dateObj.getMonth() + 1).padStart(2, "0")
-  const d = String(dateObj.getDate()).padStart(2, "0")
-  return `${y}-${m}-${d}`
-}
-
-// label hari relatif
+// format hari relatif dengan Moment.js
 function formatDayLabel(dateStr) {
   if (!dateStr) return "-"
-  const today = new Date()
-  const tmr = new Date()
-  tmr.setDate(tmr.getDate() + 1)
-
-  if (dateStr === toDateStr(today)) return "Today"
-  if (dateStr === toDateStr(tmr)) return "Tomorrow"
-  return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-  })
+  const target = moment(dateStr, "YYYY-MM-DD")
+  if (target.isSame(moment(), "day")) return "Today"
+  if (target.isSame(moment().add(1, "day"), "day")) return "Tomorrow"
+  return target.format("ddd, D MMM")
 }
 
-// format tanggal lengkap
+// format tanggal lengkap dengan Moment.js
 function formatFullDate(dateStr) {
   if (!dateStr) return "-"
-  return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  })
+  return moment(dateStr, "YYYY-MM-DD").format("ddd, D MMM YYYY")
 }
 
 // format menit ke jam & menit
@@ -109,11 +89,11 @@ function formatDuration(mins) {
   return h > 0 ? `${h}h ${r}m` : `${r}m`
 }
 
-// hitung rentang waktu mulai & selesai (timestamp)
+// hitung rentang waktu mulai & selesai dengan Moment.js
 function getSlotRange(dateStr, timeStr, durationMins) {
-  const start = new Date(`${dateStr}T${timeStr || "00:00"}:00`).getTime()
-  const dur = (Number(durationMins) || 120) * 60 * 1000
-  return { start, end: start + dur }
+  const start = moment(`${dateStr} ${timeStr || "00:00"}`, "YYYY-MM-DD HH:mm")
+  const end = start.clone().add(Number(durationMins) || 120, "minutes")
+  return { start: start.valueOf(), end: end.valueOf() }
 }
 
 // ambil URL poster dengan fallback
@@ -164,12 +144,11 @@ function updateSidebarBadges() {
 
 // isi dropdown filter & modal form
 function populateOptions() {
-  filterMovieEl.textContent = ""
   const allMoviesOpt = el("option", "", "All movies")
   allMoviesOpt.value = ""
-  filterMovieEl.append(allMoviesOpt)
+  filterMovieEl.replaceChildren(allMoviesOpt)
+  inputMovie.replaceChildren()
 
-  inputMovie.textContent = ""
   movies.forEach((m) => {
     const optF = el("option", "", m.title || "Untitled")
     optF.value = String(m.id)
@@ -180,12 +159,11 @@ function populateOptions() {
     inputMovie.append(optM)
   })
 
-  filterStudioEl.textContent = ""
   const allStudiosOpt = el("option", "", "All studios")
   allStudiosOpt.value = ""
-  filterStudioEl.append(allStudiosOpt)
+  filterStudioEl.replaceChildren(allStudiosOpt)
+  inputStudio.replaceChildren()
 
-  inputStudio.textContent = ""
   studios.forEach((s) => {
     const optF = el("option", "", s.name || `Studio ${s.id}`)
     optF.value = String(s.id)
@@ -197,25 +175,22 @@ function populateOptions() {
   })
 }
 
-// validasi bentrok jadwal di studio yang sama
+// validasi bentrok jadwal di studio yang sama (membaca via FormData)
 function checkOverlap() {
-  const movieId = inputMovie.value
-  const studioId = inputStudio.value
-  const dateStr = inputDate.value
-  const timeStr = inputTime.value
+  const { movieId, studioId, date, time } = Object.fromEntries(new FormData(showtimeForm))
 
-  if (!movieId || !studioId || !dateStr || !timeStr) {
+  if (!movieId || !studioId || !date || !time) {
     overlapAlert.classList.add("hidden")
     btnSaveShowtime.disabled = false
     return false
   }
 
-  const newSlot = getSlotRange(dateStr, timeStr, getMovieDuration(movieId))
+  const newSlot = getSlotRange(date, time, getMovieDuration(movieId))
 
   const conflict = showtimes.find((st) => {
     if (editingId !== null && String(st.id) === String(editingId)) return false
     if (String(st.studioId) !== String(studioId)) return false
-    if (st.date !== dateStr) return false
+    if (st.date !== date) return false
 
     const existing = getSlotRange(st.date, st.time, getMovieDuration(st.movieId, st.duration))
     return newSlot.start < existing.end && newSlot.end > existing.start
@@ -243,7 +218,7 @@ function getFilteredShowtimes() {
   const studioFilter = filterStudioEl.value
   const periodFilter = filterPeriodEl.value
   const dateFilter = filterDateEl.value
-  const now = Date.now()
+  const now = moment().valueOf()
 
   return showtimes
     .filter((st) => {
@@ -261,7 +236,7 @@ function getFilteredShowtimes() {
 
 // render tombol pagination
 function renderPagination(totalItems) {
-  paginationEl.textContent = ""
+  paginationEl.replaceChildren()
   const totalPages = Math.max(1, Math.ceil(totalItems / PER_PAGE))
   if (totalPages <= 1) return
 
@@ -309,7 +284,7 @@ function renderTable() {
   const startIdx = (currentPage - 1) * PER_PAGE
   const pageItems = filtered.slice(startIdx, startIdx + PER_PAGE)
 
-  showtimesBody.textContent = ""
+  showtimesBody.replaceChildren()
 
   if (pageItems.length === 0) {
     const tr = el("tr")
@@ -397,19 +372,17 @@ function renderTable() {
 // buka modal tambah / edit
 function openFormModal(item = null) {
   editingId = item ? item.id : null
-  modalTitle.textContent = ""
-  modalTitle.append(el("i", "fa-regular fa-calendar"), item ? " Edit showtime" : " Add showtime")
-  btnSaveShowtime.textContent = ""
-  btnSaveShowtime.append(el("i", "fa-regular fa-floppy-disk"), item ? " Save changes" : " Add showtime")
+  modalTitle.replaceChildren(el("i", "fa-regular fa-calendar"), item ? " Edit showtime" : " Add showtime")
+  btnSaveShowtime.replaceChildren(el("i", "fa-regular fa-floppy-disk"), item ? " Save changes" : " Add showtime")
 
   if (item) {
     inputMovie.value = String(item.movieId)
     inputStudio.value = String(item.studioId)
-    inputDate.value = item.date || toDateStr(new Date())
+    inputDate.value = item.date || moment().format("YYYY-MM-DD")
     inputTime.value = item.time || "14:00"
     inputPrice.value = item.price || 50000
   } else {
-    inputDate.value = toDateStr(new Date())
+    inputDate.value = moment().format("YYYY-MM-DD")
     inputTime.value = "14:00"
     inputPrice.value = 50000
   }
@@ -437,25 +410,26 @@ function closeDeleteModal() {
   deletingId = null
 }
 
-// simpan data baru atau hasil edit
+// simpan data baru atau hasil edit dengan FormData
 showtimeForm.addEventListener("submit", (e) => {
   e.preventDefault()
   if (checkOverlap()) return
 
-  const movie = movies.find((m) => String(m.id) === String(inputMovie.value))
-  const studio = studios.find((s) => String(s.id) === String(inputStudio.value))
+  const data = Object.fromEntries(new FormData(showtimeForm))
+  const movie = movies.find((m) => String(m.id) === String(data.movieId))
+  const studio = studios.find((s) => String(s.id) === String(data.studioId))
 
   const payload = {
-    movieId: Number(inputMovie.value) || inputMovie.value,
+    movieId: Number(data.movieId) || data.movieId,
     movieTitle: movie?.title || "Untitled",
     posterPath: movie?.posterPath || movie?.poster_path || movie?.poster || "",
     duration: Number(movie?.duration || movie?.runtime) || 120,
-    studioId: Number(inputStudio.value) || inputStudio.value,
-    studioName: studio?.name || `Studio ${inputStudio.value}`,
+    studioId: Number(data.studioId) || data.studioId,
+    studioName: studio?.name || `Studio ${data.studioId}`,
     totalSeats: studio?.capacity || 60,
-    date: inputDate.value,
-    time: inputTime.value,
-    price: Number(inputPrice.value) || 50000,
+    date: data.date,
+    time: data.time,
+    price: Number(data.price) || 50000,
   }
 
   if (editingId !== null) {
