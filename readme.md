@@ -226,11 +226,11 @@ CinePop/
 - [x] `user/profile.html` — Profil pengguna & dropdown navbar
 
 ### Admin
-- [ ] `admin/dashboard.html` — Dashboard admin
-- [ ] `admin/movies.html` — Daftar film admin
+- [x] `admin/dashboard.html` — Dashboard admin
+- [x] `admin/movies.html` — Daftar film admin
 - [ ] `admin/movies-manage.html` — Tambah/edit film
 - [ ] `admin/movie-created.html` — Detail film yang baru dibuat
-- [ ] `admin/categories.html` — Kelola kategori film
+- [x] `admin/categories.html` — Kelola kategori film
 - [ ] `admin/studios.html` — Kelola studio bioskop
 - [ ] `admin/showtimes.html` — Kelola jadwal tayang
 - [ ] `admin/promos.html` — Kelola kode promo
