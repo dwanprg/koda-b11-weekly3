@@ -60,7 +60,7 @@ function createMovieCard(movie, genreMap, showtimes) {
 
   // arahkan ke detail kosong kalau belum ada jadwal
   const link = el("a", "btn-ticket", "Get tickets →")
-  link.href = `${info.hasShowtime ? "movie-detail.html" : "movie-detail-empty.html"}?id=${movie.id}`
+  link.href = `movie-detail.html?id=${movie.id}`
 
   footer.append(priceWrap, link)
   body.append(genreList, el("h3", "movie-title", movie.title), release, desc, footer)
