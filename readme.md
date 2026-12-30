@@ -216,8 +216,8 @@ CinePop/
 - [x] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime) dan tanpa jadwal tayang (Without Showtime)
 
 ### Auth
-- [ ] `login.html` — Halaman Login
-- [ ] `register.html` — Halaman Register
+- [x] `login.html` — Halaman Login
+- [x] `register.html` — Halaman Register
 
 ### User
 - [ ] `user/seat-selection.html` — Pilih kursi & kode promo
