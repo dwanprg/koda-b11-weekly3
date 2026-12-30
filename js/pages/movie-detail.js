@@ -145,7 +145,7 @@ function renderShowtimes(movieShowtimes, studios) {
 
       const card = el("a", "showtime-card")
       // sesuaikan path halaman pilih kursi kalau sudah dibuat
-      card.href = user ? `user/seats.html?showtimeId=${s.id}` : "login.html"
+      card.href = user ? `user/seat-selection.html?showtimeId=${s.id}` : "login.html"
 
       const top = el("div", "showtime-card-top")
       top.append(el("span", "showtime-time", s.time), el("i", "fa-solid fa-arrow-right showtime-arrow"))
