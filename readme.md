@@ -133,8 +133,7 @@ END
 CinePop/
 ├── index.html                  # Public: Homepage
 ├── movies.html                 # Public: All movies
-├── movie-detail.html           # Public: Detail With Showtime
-├── movie-detail-empty.html     # Public: Detail Without Showtime
+├── movie-detail.html           # Public: Detail With Showtime and Without Showtime
 │
 ├── login.html                  # Auth: Login
 ├── register.html               # Auth: Register
@@ -212,10 +211,9 @@ CinePop/
 ## Fitur & Daftar Halaman
 
 ### Public
-- [ ] `index.html` — Homepage (Hero, Three taps to showtime, Now Showing)
-- [ ] `movies.html` — Daftar semua film (All Movies)
-- [ ] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime)
-- [ ] `movie-detail-empty.html` — Detail film tanpa jadwal tayang (Without Showtime)
+- [x] `index.html` — Homepage (Hero, Three taps to showtime, Now Showing)
+- [x] `movies.html` — Daftar semua film (All Movies)
+- [x] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime) dan tanpa jadwal tayang (Without Showtime)
 
 ### Auth
 - [ ] `login.html` — Halaman Login
