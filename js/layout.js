@@ -1,4 +1,5 @@
 const currentUser = getCurrentUser()
+// ambil nama file dari url, default index.html
 const pageName = window.location.pathname.split("/").pop() || "index.html"
 
 function createLogo() {
@@ -29,6 +30,7 @@ function renderNavbar() {
   navbar.textContent = ""
   navbar.append(createLogo())
 
+  // di halaman login/register cuma tampil tombol back
   if (pageName === "login.html" || pageName === "register.html") {
     const backBtn = el("a", "btn-back")
     backBtn.href = "index.html"
@@ -103,6 +105,7 @@ function renderFooter() {
     { label: "Now Showing", href: "index.html#now-showing" },
     { label: "Browse all movies", href: "movies.html" },
   ]
+  // sembunyikan login/signup kalau sudah login
   if (!currentUser) {
     exploreItems.push({ label: "Log in", href: "login.html" })
     exploreItems.push({ label: "Sign up", href: "register.html" })

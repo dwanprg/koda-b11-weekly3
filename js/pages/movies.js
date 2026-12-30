@@ -11,6 +11,7 @@ const availabilitySelect = document.querySelector("#availability")
 const maxPriceSelect = document.querySelector("#max-price")
 const sortBySelect = document.querySelector("#sort-by")
 
+// samakan label tombol dengan nama genre dari tmdb
 const GENRE_ALIAS = { "sci-fi": "science fiction" }
 
 let currentPage = 1
@@ -20,9 +21,11 @@ let selectedGenres = []
 let genreMap = {}
 let genreNameToId = {}
 let rawMovies = []
+// simpan cache detail biar nggak fetch ulang film yang sama
 let detailCache = {}
 let searchTimer = null
 
+// ambil certification US (G, PG, PG-13, R)
 function getAgeRating(detail) {
   const results = detail?.release_dates?.results || []
   const us = results.find((item) => item.iso_3166_1 === "US")
@@ -30,6 +33,7 @@ function getAgeRating(detail) {
   return cert ? cert.toLowerCase() : ""
 }
 
+// gabungkan runtime & age rating dari endpoint detail ke list film
 async function attachDetails(movies) {
   return Promise.all(
     movies.map(async (movie) => {
@@ -92,6 +96,7 @@ function applyFiltersAndRender() {
 function renderPagination() {
   if (!pagination) return
   pagination.textContent = ""
+  // batas maksimal halaman dari api tmdb = 500
   const maxShow = Math.min(totalPages, 500)
   if (maxShow <= 1) return
 
@@ -141,6 +146,7 @@ async function initMoviesPage() {
     collapseBtn.textContent = isHidden ? "Collapse ∧" : "Expand ∨"
   })
 
+  // jeda 400ms biar nggak fetch tiap kali ngetik 1 huruf
   searchInput?.addEventListener("input", () => {
     clearTimeout(searchTimer)
     searchTimer = setTimeout(() => {
@@ -169,6 +175,7 @@ async function initMoviesPage() {
     console.error(err)
   }
 
+  // toggle pilih/hapus genre
   genreButtons.forEach((btn) => {
     const label = btn.textContent.trim().toLowerCase()
     btn.addEventListener("click", () => {

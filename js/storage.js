@@ -1,3 +1,4 @@
+// nama key yang disimpan di localStorage
 const STORAGE_KEYS = {
   movies: "cinepop_movies",
   studios: "cinepop_studios",
@@ -6,7 +7,7 @@ const STORAGE_KEYS = {
   users: "cinepop_users",
   bookings: "cinepop_bookings",
   currentUser: "cinepop_current_user",
-};
+}
 
 // data dummy awal saat pertama dibuka
 const SEED_DATA = {
@@ -55,39 +56,40 @@ const SEED_DATA = {
     { id: 2, name: "User Demo", email: "user@cinepop.com", password: "user123", role: "user" },
   ],
   bookings: [],
-};
+}
 
+// ambil & simpan array/object ke localStorage
 function getData(key) {
-  const raw = localStorage.getItem(key);
-  return raw ? JSON.parse(raw) : [];
+  const raw = localStorage.getItem(key)
+  return raw ? JSON.parse(raw) : []
 }
 
 function saveData(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+  localStorage.setItem(key, JSON.stringify(value))
 }
 
 // isi localStorage jika key-nya kosong
 function initStorage() {
-  if (!localStorage.getItem(STORAGE_KEYS.movies)) saveData(STORAGE_KEYS.movies, SEED_DATA.movies);
-  if (!localStorage.getItem(STORAGE_KEYS.studios)) saveData(STORAGE_KEYS.studios, SEED_DATA.studios);
-  if (!localStorage.getItem(STORAGE_KEYS.showtimes)) saveData(STORAGE_KEYS.showtimes, SEED_DATA.showtimes);
-  if (!localStorage.getItem(STORAGE_KEYS.promos)) saveData(STORAGE_KEYS.promos, SEED_DATA.promos);
-  if (!localStorage.getItem(STORAGE_KEYS.users)) saveData(STORAGE_KEYS.users, SEED_DATA.users);
-  if (!localStorage.getItem(STORAGE_KEYS.bookings)) saveData(STORAGE_KEYS.bookings, SEED_DATA.bookings);
+  if (!localStorage.getItem(STORAGE_KEYS.movies)) saveData(STORAGE_KEYS.movies, SEED_DATA.movies)
+  if (!localStorage.getItem(STORAGE_KEYS.studios)) saveData(STORAGE_KEYS.studios, SEED_DATA.studios)
+  if (!localStorage.getItem(STORAGE_KEYS.showtimes)) saveData(STORAGE_KEYS.showtimes, SEED_DATA.showtimes)
+  if (!localStorage.getItem(STORAGE_KEYS.promos)) saveData(STORAGE_KEYS.promos, SEED_DATA.promos)
+  if (!localStorage.getItem(STORAGE_KEYS.users)) saveData(STORAGE_KEYS.users, SEED_DATA.users)
+  if (!localStorage.getItem(STORAGE_KEYS.bookings)) saveData(STORAGE_KEYS.bookings, SEED_DATA.bookings)
 }
 
 // cek user yang login
 function getCurrentUser() {
-  const raw = localStorage.getItem(STORAGE_KEYS.currentUser);
-  return raw ? JSON.parse(raw) : null;
+  const raw = localStorage.getItem(STORAGE_KEYS.currentUser)
+  return raw ? JSON.parse(raw) : null
 }
 
 function setCurrentUser(user) {
-  saveData(STORAGE_KEYS.currentUser, user);
+  saveData(STORAGE_KEYS.currentUser, user)
 }
 
 function logout() {
-  localStorage.removeItem(STORAGE_KEYS.currentUser);
+  localStorage.removeItem(STORAGE_KEYS.currentUser)
 }
 
-initStorage();
+initStorage()
