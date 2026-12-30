@@ -1,7 +1,5 @@
 const currentUser = getCurrentUser()
-// ambil nama file dari url, default index.html
 const pageName = window.location.pathname.split("/").pop() || "index.html"
-// deteksi apakah sedang di dalam subfolder user/ atau admin/
 const inSubfolder =
   window.location.pathname.includes("/user/") ||
   window.location.pathname.includes("/admin/")
@@ -28,14 +26,16 @@ function createNavLink(href, iconClass, text, isActive) {
   return a
 }
 
-// badge profil user sesuai desain (.nav-user)
+// badge profil user + dropdown menu
 function createUserBadge(user) {
   const name = user.fullname || user.name || "User"
   const initial = name.charAt(0).toUpperCase()
   const role = (user.role || "customer").toUpperCase()
 
-  const a = el("a", "nav-user")
-  a.href = `${base}user/profile.html`
+  const menu = el("div", "user-menu")
+
+  const btn = el("button", "nav-user")
+  btn.type = "button"
 
   const meta = el("div", "user-meta")
   meta.append(
@@ -43,12 +43,42 @@ function createUserBadge(user) {
     el("span", "user-role", role)
   )
 
-  a.append(
+  btn.append(
     el("span", "user-avatar", initial),
     meta,
     el("i", "fa-solid fa-chevron-down user-chevron")
   )
-  return a
+
+  const dropdown = el("div", "user-dropdown hidden")
+
+  const profileLink = el("a", "user-dropdown-item")
+  profileLink.href = `${base}user/profile.html`
+  profileLink.append(el("i", "fa-solid fa-user"), " Profile")
+
+  const logoutLink = el("a", "user-dropdown-item")
+  logoutLink.href = "#"
+  logoutLink.append(el("i", "fa-solid fa-right-from-bracket"), " Log out")
+  logoutLink.addEventListener("click", (e) => {
+    e.preventDefault()
+    localStorage.removeItem(STORAGE_KEYS.currentUser)
+    window.location.href = `${base}index.html`
+  })
+
+  dropdown.append(profileLink, logoutLink)
+  menu.append(btn, dropdown)
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation()
+    dropdown.classList.toggle("hidden")
+  })
+
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target)) {
+      dropdown.classList.add("hidden")
+    }
+  })
+
+  return menu
 }
 
 function renderNavbar() {
