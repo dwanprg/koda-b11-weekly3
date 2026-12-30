@@ -20,34 +20,7 @@
   <div class="container">
 
     <!-- navbar -->
-    <header class="navbar">
-      <a href="../index.html" class="logo">
-        <div class="logo-box">
-          <img src="../assets/images/logo.png" alt="CinePop Logo">
-        </div>
-        <span class="brand-name">CinePop</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="../index.html#now-showing" class="nav-pill active">
-          <i class="fa-solid fa-film"></i> Now Showing
-        </a>
-        <a href="../movies.html" class="nav-item">
-          <i class="fa-solid fa-magnifying-glass"></i> Search movies
-        </a>
-        <a href="tickets.html" class="nav-item">
-          <i class="fa-solid fa-ticket"></i> My Tickets
-        </a>
-        <a href="profile.html" class="nav-user">
-          <span class="user-avatar">B</span>
-          <div class="user-meta">
-            <span class="user-name">Bruce</span>
-            <span class="user-role">CUSTOMER</span>
-          </div>
-          <i class="fa-solid fa-chevron-down user-chevron"></i>
-        </a>
-      </nav>
-    </header>
+    <header class="navbar"></header>
 
     <main>
       <section class="booking-section">
@@ -219,6 +192,7 @@
               <p class="seat-map-hint">Tap a seat to pick it. Swipe or use arrow keys to move around the map.</p>
             </div>
           </div>
+
           <!-- right column: order sidebar -->
           <aside class="order-card">
             <h2 class="order-title">
@@ -271,43 +245,15 @@
     </main>
 
     <!-- footer -->
-    <footer class="footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../index.html" class="logo">
-            <div class="logo-box">
-              <img src="../assets/images/logo.png" alt="CinePop Logo">
-            </div>
-            <span class="brand-name">CinePop</span>
-          </a>
-          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
-        </div>
-
-        <div class="footer-links">
-          <div class="footer-col">
-            <h3>EXPLORE</h3>
-            <ul>
-              <li><a href="../index.html#now-showing">Now Showing</a></li>
-              <li><a href="../movies.html">Browse all movies</a></li>
-              <li><a href="tickets.html">My Tickets</a></li>
-              <li><a href="profile.html">Profile</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>BOX OFFICE</h3>
-            <ul>
-              <li><a href="../admin/dashboard.html">Admin panel</a></li>
-              <li><a href="../admin/showtimes.html">Schedules</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 CinePop.</p>
-      </div>
-    </footer>
+    <footer class="footer"></footer>
   </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/seat-selection.js"></script>
 </body>
 
 </html>
