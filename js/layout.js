@@ -1,41 +1,27 @@
 const currentUser = getCurrentUser()
-// ambil nama file dari url, default index.html jika dibuka dari root
 const pageName = window.location.pathname.split("/").pop() || "index.html"
 
 function createLogo() {
-  const link = document.createElement("a")
-  link.className = "logo"
+  const link = el("a", "logo")
   link.href = "index.html"
 
-  const box = document.createElement("div")
-  box.className = "logo-box"
-
-  const img = document.createElement("img")
+  const box = el("div", "logo-box")
+  const img = el("img")
   img.src = "assets/images/logo.png"
   img.alt = "CinePop Logo"
   box.append(img)
 
-  const brand = document.createElement("span")
-  brand.className = "brand-name"
-  brand.textContent = "CinePop"
-
-  link.append(box, brand)
+  link.append(box, el("span", "brand-name", "CinePop"))
   return link
 }
 
 function createNavLink(href, iconClass, text, isActive) {
-  const a = document.createElement("a")
+  const a = el("a", isActive ? "nav-pill active" : "nav-item")
   a.href = href
-  a.className = isActive ? "nav-pill active" : "nav-item"
-
-  const icon = document.createElement("i")
-  icon.className = iconClass
-
-  a.append(icon, ` ${text}`)
+  a.append(el("i", iconClass), ` ${text}`)
   return a
 }
 
-// navbar
 function renderNavbar() {
   const navbar = document.querySelector(".navbar")
   if (!navbar) return
@@ -43,59 +29,41 @@ function renderNavbar() {
   navbar.textContent = ""
   navbar.append(createLogo())
 
-  // halaman login & register pakai tombol back
   if (pageName === "login.html" || pageName === "register.html") {
-    const backBtn = document.createElement("a")
-    backBtn.className = "btn-back"
+    const backBtn = el("a", "btn-back")
     backBtn.href = "index.html"
-
-    const icon = document.createElement("i")
-    icon.className = "fa-solid fa-arrow-left"
-    backBtn.append(icon, " Back to home")
+    backBtn.append(el("i", "fa-solid fa-arrow-left"), " Back to home")
     navbar.append(backBtn)
     return
   }
 
-  // menu utama untuk index & movies, pill aktif ikut pageName
-  const nav = document.createElement("nav")
-  nav.className = "nav-links"
-
+  const nav = el("nav", "nav-links")
   nav.append(
     createNavLink("index.html#now-showing", "fa-solid fa-film", "Now Showing", pageName === "index.html"),
     createNavLink("movies.html", "fa-solid fa-magnifying-glass", "Search movies", pageName === "movies.html")
   )
 
   if (currentUser) {
-    // sudah login
     const name = currentUser.fullname || currentUser.name
     nav.append(
       createNavLink("user/tickets.html", "fa-solid fa-ticket", "My Tickets", false),
       createNavLink("user/profile.html", "fa-regular fa-user", name, false)
     )
 
-    const logoutBtn = document.createElement("button")
+    const logoutBtn = el("button", "btn-signup-nav")
     logoutBtn.type = "button"
-    logoutBtn.className = "btn-signup-nav"
-
-    const icon = document.createElement("i")
-    icon.className = "fa-solid fa-right-from-bracket"
-    logoutBtn.append(icon, " Log out")
+    logoutBtn.append(el("i", "fa-solid fa-right-from-bracket"), " Log out")
     logoutBtn.addEventListener("click", () => {
       logout()
       window.location.href = "index.html"
     })
     nav.append(logoutBtn)
   } else {
-    // belum login
     nav.append(createNavLink("login.html", "fa-solid fa-right-to-bracket", "Log in", false))
 
-    const registerLink = document.createElement("a")
+    const registerLink = el("a", "btn-signup-nav")
     registerLink.href = "register.html"
-    registerLink.className = "btn-signup-nav"
-
-    const icon = document.createElement("i")
-    icon.className = "fa-solid fa-user-plus"
-    registerLink.append(icon, " Sign up")
+    registerLink.append(el("i", "fa-solid fa-user-plus"), " Sign up")
     nav.append(registerLink)
   }
 
@@ -103,52 +71,38 @@ function renderNavbar() {
 }
 
 function createFooterCol(title, items) {
-  const col = document.createElement("div")
-  col.className = "footer-col"
+  const col = el("div", "footer-col")
+  const ul = el("ul")
 
-  const h3 = document.createElement("h3")
-  h3.textContent = title
-
-  const ul = document.createElement("ul")
-
-  for (let i = 0; i < items.length; i++) {
-    const li = document.createElement("li")
-    const a = document.createElement("a")
-    a.href = items[i].href
-    a.textContent = items[i].label
+  items.forEach(({ label, href }) => {
+    const li = el("li")
+    const a = el("a", "", label)
+    a.href = href
     li.append(a)
     ul.append(li)
-  }
+  })
 
-  col.append(h3, ul)
+  col.append(el("h3", "", title), ul)
   return col
 }
 
-// footer
 function renderFooter() {
   const footer = document.querySelector(".footer")
   if (!footer) return
 
   footer.textContent = ""
 
-  const top = document.createElement("div")
-  top.className = "footer-top"
-
-  const brand = document.createElement("div")
-  brand.className = "footer-brand"
-
-  const desc = document.createElement("p")
-  desc.textContent = "Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket."
-  brand.append(createLogo(), desc)
-
-  const links = document.createElement("div")
-  links.className = "footer-links"
+  const top = el("div", "footer-top")
+  const brand = el("div", "footer-brand")
+  brand.append(
+    createLogo(),
+    el("p", "", "Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.")
+  )
 
   const exploreItems = [
     { label: "Now Showing", href: "index.html#now-showing" },
-    { label: "Browse all movies", href: "movies.html" }
+    { label: "Browse all movies", href: "movies.html" },
   ]
-
   if (!currentUser) {
     exploreItems.push({ label: "Log in", href: "login.html" })
     exploreItems.push({ label: "Sign up", href: "register.html" })
@@ -156,9 +110,10 @@ function renderFooter() {
 
   const boxOfficeItems = [
     { label: "Admin panel", href: "admin/dashboard.html" },
-    { label: "Schedules", href: "admin/showtimes.html" }
+    { label: "Schedules", href: "admin/showtimes.html" },
   ]
 
+  const links = el("div", "footer-links")
   links.append(
     createFooterCol("EXPLORE", exploreItems),
     createFooterCol("BOX OFFICE", boxOfficeItems)
@@ -166,12 +121,8 @@ function renderFooter() {
 
   top.append(brand, links)
 
-  const bottom = document.createElement("div")
-  bottom.className = "footer-bottom"
-
-  const copy = document.createElement("p")
-  copy.textContent = `© ${new Date().getFullYear()} CinePop.`
-  bottom.append(copy)
+  const bottom = el("div", "footer-bottom")
+  bottom.append(el("p", "", `© ${new Date().getFullYear()} CinePop.`))
 
   footer.append(top, bottom)
 }

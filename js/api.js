@@ -1,37 +1,22 @@
-// ambil daftar film yang lagi tayang
-async function fetchMoviesNowPlaying(page = 1) {
-  const url = `${API_CONFIG.baseUrl}/movie/now_playing?api_key=${API_CONFIG.apiKey}&language=id-ID&page=${page}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Failed to retrieve movie data");
-  return res.json();
+async function fetchTmdb(endpoint, errorMsg) {
+  const sep = endpoint.includes("?") ? "&" : "?"
+  const url = `${API_CONFIG.baseUrl}${endpoint}${sep}api_key=${API_CONFIG.apiKey}&language=id-ID`
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(errorMsg)
+  return res.json()
 }
 
-// cari film dari kata kunci
-async function searchMovies(query, page = 1) {
-  const url = `${API_CONFIG.baseUrl}/search/movie?api_key=${API_CONFIG.apiKey}&language=id-ID&query=${encodeURIComponent(query)}&page=${page}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Failed to find the movie");
-  return res.json();
-}
+const fetchMoviesNowPlaying = (page = 1) =>
+  fetchTmdb(`/movie/now_playing?page=${page}`, "Failed to retrieve movie data")
 
-// detail satu film berdasarkan id tmdb
-async function fetchMovieDetail(movieId) {
-  const url = `${API_CONFIG.baseUrl}/movie/${movieId}?api_key=${API_CONFIG.apiKey}&language=id-ID`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Failed to retrieve movie details");
-  return res.json();
-}
+const searchMovies = (query, page = 1) =>
+  fetchTmdb(`/search/movie?query=${encodeURIComponent(query)}&page=${page}`, "Failed to find the movie")
 
-// list genre buat filter/kategori
-async function fetchGenres() {
-  const url = `${API_CONFIG.baseUrl}/genre/movie/list?api_key=${API_CONFIG.apiKey}&language=id-ID`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Failed to capture the genre");
-  return res.json();
-}
+const fetchMovieDetail = (movieId) =>
+  fetchTmdb(`/movie/${movieId}`, "Failed to retrieve movie details")
 
-// fallback kalau film nggak punya poster
-function getPosterUrl(path) {
-  if (!path) return "assets/images/no-poster.jpeg";
-  return `${API_CONFIG.imageUrl}${path}`;
-}
+const fetchGenres = () =>
+  fetchTmdb("/genre/movie/list", "Failed to capture the genre")
+
+const getPosterUrl = (path) =>
+  path ? `${API_CONFIG.imageUrl}${path}` : "assets/images/no-poster.jpeg"
