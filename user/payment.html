@@ -20,34 +20,7 @@
   <div class="container">
 
     <!-- navbar -->
-    <header class="navbar">
-      <a href="../index.html" class="logo">
-        <div class="logo-box">
-          <img src="../assets/images/logo.png" alt="CinePop Logo">
-        </div>
-        <span class="brand-name">CinePop</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="../index.html#now-showing" class="nav-pill active">
-          <i class="fa-solid fa-film"></i> Now Showing
-        </a>
-        <a href="../movies.html" class="nav-item">
-          <i class="fa-solid fa-magnifying-glass"></i> Search movies
-        </a>
-        <a href="tickets.html" class="nav-item">
-          <i class="fa-solid fa-ticket"></i> My Tickets
-        </a>
-        <a href="profile.html" class="nav-user">
-          <span class="user-avatar">B</span>
-          <div class="user-meta">
-            <span class="user-name">Bruce</span>
-            <span class="user-role">CUSTOMER</span>
-          </div>
-          <i class="fa-solid fa-chevron-down user-chevron"></i>
-        </a>
-      </nav>
-    </header>
+    <header class="navbar"></header>
 
     <main>
       <section class="booking-section">
@@ -55,7 +28,6 @@
           <!-- left column -->
           <div class="booking-main">
             <!-- movie summary card -->
-
             <div class="movie-summary-card">
               <div class="summary-poster poster-avengers"></div>
 
@@ -141,43 +113,38 @@
               </p>
             </div>
           </div>
+
           <!-- order sidebar -->
           <aside class="order-card">
             <h2 class="order-title">
               <i class="fa-solid fa-tag"></i> Your order
             </h2>
 
-            <div class="selected-seats">
-              <span class="seat-tag">D4</span>
-              <span class="seat-tag">D5</span>
-            </div>
+            <div class="selected-seats"></div>
 
             <div class="order-rows">
               <div class="order-row">
-                <span>Seats (2 &times; Rp 40.000)</span>
-                <span class="order-val">Rp 80.000</span>
+                <span>Seats (0 &times; Rp 0)</span>
+                <span class="order-val">Rp 0</span>
               </div>
               <div class="order-row">
                 <span>Promo discount</span>
-                <span class="order-val promo-discount">- Rp 8.000</span>
+                <span class="order-val">Rp 0</span>
               </div>
             </div>
 
             <div class="order-total">
               <span>Total</span>
-              <span class="total-val">Rp 72.000</span>
+              <span class="total-val">Rp 0</span>
             </div>
 
-            <div class="promo-applied">
-              <p class="promo-applied-text">
-                <i class="fa-regular fa-circle-check"></i>
-                <strong>POPCORN10</strong> applied, saving Rp 8.000
-              </p>
+            <div class="promo-applied" style="display: none;">
+              <p class="promo-applied-text"></p>
             </div>
 
-            <a href="payment-confirmed.html" class="btn-continue">
+            <button type="button" class="btn-continue">
               <i class="fa-regular fa-credit-card"></i> Confirm payment
-            </a>
+            </button>
 
             <a href="seat-selection.html" class="btn-back-seats">
               <i class="fa-solid fa-arrow-left"></i> Back to seats
@@ -188,43 +155,15 @@
     </main>
 
     <!-- footer -->
-    <footer class="footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../index.html" class="logo">
-            <div class="logo-box">
-              <img src="../assets/images/logo.png" alt="CinePop Logo">
-            </div>
-            <span class="brand-name">CinePop</span>
-          </a>
-          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
-        </div>
-
-        <div class="footer-links">
-          <div class="footer-col">
-            <h3>EXPLORE</h3>
-            <ul>
-              <li><a href="../index.html#now-showing">Now Showing</a></li>
-              <li><a href="../movies.html">Browse all movies</a></li>
-              <li><a href="tickets.html">My Tickets</a></li>
-              <li><a href="profile.html">Profile</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>BOX OFFICE</h3>
-            <ul>
-              <li><a href="../admin/dashboard.html">Admin panel</a></li>
-              <li><a href="../admin/showtimes.html">Schedules</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 CinePop.</p>
-      </div>
-    </footer>
+    <footer class="footer"></footer>
   </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/payment.js"></script>
 </body>
 
 </html>
