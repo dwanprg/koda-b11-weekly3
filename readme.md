@@ -33,7 +33,7 @@ Admin:
 ### User
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Mulai] --> B[Cari film]
     B --> C{Ada jadwal?}
     C -- Tidak --> D[movie-detail-empty.html]
@@ -220,7 +220,7 @@ CinePop/
 - [x] `register.html` — Halaman Register
 
 ### User
-- [ ] `user/seat-selection.html` — Pilih kursi & kode promo
+- [x] `user/seat-selection.html` — Pilih kursi & kode promo
 - [ ] `user/payment.html` — Alur pembayaran (Payment Flow)
 - [ ] `user/tickets.html` — Tiket yang dimiliki (Owned Tickets)
 - [ ] `user/profile.html` — Profil pengguna & dropdown navbar
