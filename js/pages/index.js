@@ -2,10 +2,6 @@ const moviesGrid = document.querySelector(".movies-grid")
 const posterStack = document.querySelector(".poster-stack")
 const statNums = document.querySelectorAll(".stat-num")
 
-function formatRupiah(num) {
-  return "Rp " + num.toLocaleString("id-ID")
-}
-
 // ambil jadwal terdekat dan harga termurah untuk 1 film
 function getMovieShowtimeInfo(movieId, showtimes) {
   const list = showtimes.filter((item) => item.movieId === movieId)
