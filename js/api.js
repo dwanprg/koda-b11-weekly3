@@ -32,6 +32,6 @@ async function fetchGenres() {
 
 // fallback kalau film nggak punya poster
 function getPosterUrl(path) {
-  if (!path) return "assets/images/no-poster.png";
+  if (!path) return "assets/images/no-poster.jpeg";
   return `${API_CONFIG.imageUrl}${path}`;
 }
