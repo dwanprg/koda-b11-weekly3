@@ -20,7 +20,7 @@ const SEED_DATA = {
   showtimes: [
     {
       id: 1,
-      movieId: 1,
+      movieId: 1003596,
       studioId: 1,
       date: "2026-12-31",
       time: "14:00",
