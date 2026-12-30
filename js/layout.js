@@ -1,7 +1,7 @@
-const currentUser = JSON.parse(localStorage.getItem("currentUser"))
+const currentUser = getCurrentUser()
+// ambil nama file dari url, default index.html jika dibuka dari root
 const pageName = window.location.pathname.split("/").pop() || "index.html"
 
-// navbar
 function createLogo() {
   const link = document.createElement("a")
   link.className = "logo"
@@ -23,6 +23,19 @@ function createLogo() {
   return link
 }
 
+function createNavLink(href, iconClass, text, isActive) {
+  const a = document.createElement("a")
+  a.href = href
+  a.className = isActive ? "nav-pill active" : "nav-item"
+
+  const icon = document.createElement("i")
+  icon.className = iconClass
+
+  a.append(icon, ` ${text}`)
+  return a
+}
+
+// navbar
 function renderNavbar() {
   const navbar = document.querySelector(".navbar")
   if (!navbar) return
@@ -30,6 +43,7 @@ function renderNavbar() {
   navbar.textContent = ""
   navbar.append(createLogo())
 
+  // halaman login & register pakai tombol back
   if (pageName === "login.html" || pageName === "register.html") {
     const backBtn = document.createElement("a")
     backBtn.className = "btn-back"
@@ -42,42 +56,52 @@ function renderNavbar() {
     return
   }
 
-  const navRight = document.createElement("div")
-  navRight.className = "nav-actions"
+  // menu utama untuk index & movies, pill aktif ikut pageName
+  const nav = document.createElement("nav")
+  nav.className = "nav-links"
+
+  nav.append(
+    createNavLink("index.html#now-showing", "fa-solid fa-film", "Now Showing", pageName === "index.html"),
+    createNavLink("movies.html", "fa-solid fa-magnifying-glass", "Search movies", pageName === "movies.html")
+  )
 
   if (currentUser) {
-    const greeting = document.createElement("span")
-    greeting.className = "nav-user"
-    greeting.textContent = `Hi, ${currentUser.fullname}`
+    // sudah login
+    const name = currentUser.fullname || currentUser.name
+    nav.append(
+      createNavLink("user/tickets.html", "fa-solid fa-ticket", "My Tickets", false),
+      createNavLink("user/profile.html", "fa-regular fa-user", name, false)
+    )
 
     const logoutBtn = document.createElement("button")
     logoutBtn.type = "button"
-    logoutBtn.className = "btn-back"
-    logoutBtn.textContent = "Log out"
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("currentUser")
-      window.location.href = "login.html"
-    })
+    logoutBtn.className = "btn-signup-nav"
 
-    navRight.append(greeting, logoutBtn)
+    const icon = document.createElement("i")
+    icon.className = "fa-solid fa-right-from-bracket"
+    logoutBtn.append(icon, " Log out")
+    logoutBtn.addEventListener("click", () => {
+      logout()
+      window.location.href = "index.html"
+    })
+    nav.append(logoutBtn)
   } else {
-    const loginLink = document.createElement("a")
-    loginLink.className = "btn-back"
-    loginLink.href = "login.html"
-    loginLink.textContent = "Log in"
+    // belum login
+    nav.append(createNavLink("login.html", "fa-solid fa-right-to-bracket", "Log in", false))
 
     const registerLink = document.createElement("a")
-    registerLink.className = "btn-back"
     registerLink.href = "register.html"
-    registerLink.textContent = "Sign up"
+    registerLink.className = "btn-signup-nav"
 
-    navRight.append(loginLink, registerLink)
+    const icon = document.createElement("i")
+    icon.className = "fa-solid fa-user-plus"
+    registerLink.append(icon, " Sign up")
+    nav.append(registerLink)
   }
 
-  navbar.append(navRight)
+  navbar.append(nav)
 }
 
-//footer
 function createFooterCol(title, items) {
   const col = document.createElement("div")
   col.className = "footer-col"
@@ -100,6 +124,7 @@ function createFooterCol(title, items) {
   return col
 }
 
+// footer
 function renderFooter() {
   const footer = document.querySelector(".footer")
   if (!footer) return
