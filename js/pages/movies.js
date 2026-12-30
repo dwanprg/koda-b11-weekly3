@@ -11,11 +11,13 @@ const availabilitySelect = document.querySelector("#availability")
 const maxPriceSelect = document.querySelector("#max-price")
 const sortBySelect = document.querySelector("#sort-by")
 
+// 6 film per halaman, ambil 3 halaman dari api (±60 film)
+const PER_PAGE = 6
+const API_PAGES_TO_LOAD = 3
 // samakan label tombol dengan nama genre dari tmdb
 const GENRE_ALIAS = { "sci-fi": "science fiction" }
 
 let currentPage = 1
-let totalPages = 1
 let currentQuery = ""
 let selectedGenres = []
 let genreMap = {}
@@ -53,8 +55,8 @@ async function attachDetails(movies) {
   )
 }
 
-function applyFiltersAndRender() {
-  if (!moviesGrid) return
+// saring & urutkan daftar film sesuai filter aktif
+function getFilteredMovies() {
   const showtimes = getData(STORAGE_KEYS.showtimes)
   const ageRating = ageRatingSelect?.value || "all"
   const runtime = runtimeSelect?.value || "any"
@@ -88,17 +90,19 @@ function applyFiltersAndRender() {
   }
   if (sortBy === "duration") filtered.sort((a, b) => (b.runtime || 0) - (a.runtime || 0))
 
-  moviesGrid.textContent = ""
-  if (!filtered.length) return moviesGrid.append(el("p", "", "No movies match your filters."))
-  filtered.forEach((movie) => moviesGrid.append(createMovieCard(movie, genreMap, showtimes)))
+  return { filtered, showtimes }
 }
 
-function renderPagination() {
+function renderPagination(totalPages) {
   if (!pagination) return
   pagination.textContent = ""
-  // batas maksimal halaman dari api tmdb = 500
-  const maxShow = Math.min(totalPages, 500)
-  if (maxShow <= 1) return
+  if (totalPages <= 1) return
+
+  const goToPage = (page) => {
+    currentPage = page
+    applyFiltersAndRender()
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
 
   const makeArrow = (iconClass, target, disabled, label) => {
     const btn = el("button", "page-btn")
@@ -106,32 +110,82 @@ function renderPagination() {
     btn.disabled = disabled
     btn.setAttribute("aria-label", label)
     btn.append(el("i", iconClass))
-    btn.addEventListener("click", () => {
-      loadMovies(target)
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    })
+    btn.addEventListener("click", () => goToPage(target))
     return btn
   }
 
-  pagination.append(
-    makeArrow("fa-solid fa-chevron-left", currentPage - 1, currentPage <= 1, "Previous page"),
-    el("span", "page-dots", `${currentPage} / ${maxShow}`),
-    makeArrow("fa-solid fa-chevron-right", currentPage + 1, currentPage >= maxShow, "Next page")
-  )
+  pagination.append(makeArrow("fa-solid fa-chevron-left", currentPage - 1, currentPage <= 1, "Previous page"))
+
+  // tampilkan max 4 tombol dan otomatis bergeser saat angka mendekati ujung
+  const groupSize = 4
+  let startPage = Math.max(1, currentPage - 1)
+  let endPage = Math.min(totalPages, startPage + groupSize - 1)
+
+  // kalau sudah mentok di halaman akhir, geser mundur biar tetap 4 tombol
+  if (endPage - startPage + 1 < groupSize) {
+    startPage = Math.max(1, endPage - groupSize + 1)
+  }
+
+  for (let i = startPage; i <= endPage; i++) {
+    const btn = el("button", i === currentPage ? "page-btn active" : "page-btn", String(i))
+    btn.type = "button"
+    btn.addEventListener("click", () => goToPage(i))
+    pagination.append(btn)
+  }
+
+  pagination.append(makeArrow("fa-solid fa-chevron-right", currentPage + 1, currentPage >= totalPages, "Next page"))
 }
 
-async function loadMovies(page = 1) {
+// resetPage dipakai saat filter/sort/genre berubah biar balik ke hal 1
+function applyFiltersAndRender(resetPage = false) {
   if (!moviesGrid) return
-  currentPage = page
+  if (resetPage) currentPage = 1
+
+  const { filtered, showtimes } = getFilteredMovies()
+  const totalPages = Math.ceil(filtered.length / PER_PAGE)
+
+  // potong 6 film sesuai halaman aktif
+  const start = (currentPage - 1) * PER_PAGE
+  const pageItems = filtered.slice(start, start + PER_PAGE)
+
+  moviesGrid.textContent = ""
+  if (!pageItems.length) {
+    moviesGrid.append(el("p", "", "No movies match your filters."))
+    renderPagination(0)
+    return
+  }
+
+  pageItems.forEach((movie) => moviesGrid.append(createMovieCard(movie, genreMap, showtimes)))
+  renderPagination(totalPages)
+}
+
+async function loadMovies() {
+  if (!moviesGrid) return
   moviesGrid.textContent = ""
   moviesGrid.append(el("p", "", "Loading movies..."))
 
   try {
-    const res = currentQuery ? await searchMovies(currentQuery, page) : await fetchMoviesNowPlaying(page)
-    rawMovies = await attachDetails(res.results || [])
-    totalPages = res.total_pages || 1
-    applyFiltersAndRender()
-    renderPagination()
+    // ambil beberapa halaman api sekaligus biar pagination lebih banyak
+    const requests = []
+    for (let p = 1; p <= API_PAGES_TO_LOAD; p++) {
+      requests.push(currentQuery ? searchMovies(currentQuery, p) : fetchMoviesNowPlaying(p))
+    }
+    const responses = await Promise.all(requests)
+
+    // gabungkan semua hasil dan buang film yang id-nya dobel
+    const seen = new Set()
+    const combined = []
+    responses.forEach((res) => {
+      ; (res.results || []).forEach((movie) => {
+        if (!seen.has(movie.id)) {
+          seen.add(movie.id)
+          combined.push(movie)
+        }
+      })
+    })
+
+    rawMovies = await attachDetails(combined)
+    applyFiltersAndRender(true)
   } catch (err) {
     console.error(err)
     moviesGrid.textContent = ""
@@ -151,18 +205,18 @@ async function initMoviesPage() {
     clearTimeout(searchTimer)
     searchTimer = setTimeout(() => {
       currentQuery = searchInput.value.trim()
-      loadMovies(1)
+      loadMovies()
     }, 400)
   })
 
   filtersForm?.addEventListener("submit", (e) => {
     e.preventDefault()
     currentQuery = searchInput?.value.trim() || ""
-    loadMovies(1)
+    loadMovies()
   })
 
     ;[ageRatingSelect, runtimeSelect, availabilitySelect, maxPriceSelect, sortBySelect].forEach((sel) => {
-      sel?.addEventListener("change", applyFiltersAndRender)
+      sel?.addEventListener("change", () => applyFiltersAndRender(true))
     })
 
   try {
@@ -193,11 +247,11 @@ async function initMoviesPage() {
         const bId = genreNameToId[GENRE_ALIAS[bLabel] || bLabel]
         b.classList.toggle("active", bLabel === "all genres" ? !selectedGenres.length : selectedGenres.includes(bId))
       })
-      applyFiltersAndRender()
+      applyFiltersAndRender(true)
     })
   })
 
-  loadMovies(1)
+  loadMovies()
 }
 
 initMoviesPage()
