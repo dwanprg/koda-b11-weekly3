@@ -1,14 +1,19 @@
 const currentUser = getCurrentUser()
 // ambil nama file dari url, default index.html
 const pageName = window.location.pathname.split("/").pop() || "index.html"
+// deteksi apakah sedang di dalam subfolder user/ atau admin/
+const inSubfolder =
+  window.location.pathname.includes("/user/") ||
+  window.location.pathname.includes("/admin/")
+const base = inSubfolder ? "../" : ""
 
 function createLogo() {
   const link = el("a", "logo")
-  link.href = "index.html"
+  link.href = `${base}index.html`
 
   const box = el("div", "logo-box")
   const img = el("img")
-  img.src = "assets/images/logo.png"
+  img.src = `${base}assets/images/logo.png`
   img.alt = "CinePop Logo"
   box.append(img)
 
@@ -23,6 +28,29 @@ function createNavLink(href, iconClass, text, isActive) {
   return a
 }
 
+// badge profil user sesuai desain (.nav-user)
+function createUserBadge(user) {
+  const name = user.fullname || user.name || "User"
+  const initial = name.charAt(0).toUpperCase()
+  const role = (user.role || "customer").toUpperCase()
+
+  const a = el("a", "nav-user")
+  a.href = `${base}user/profile.html`
+
+  const meta = el("div", "user-meta")
+  meta.append(
+    el("span", "user-name", name),
+    el("span", "user-role", role)
+  )
+
+  a.append(
+    el("span", "user-avatar", initial),
+    meta,
+    el("i", "fa-solid fa-chevron-down user-chevron")
+  )
+  return a
+}
+
 function renderNavbar() {
   const navbar = document.querySelector(".navbar")
   if (!navbar) return
@@ -33,38 +61,31 @@ function renderNavbar() {
   // di halaman login/register cuma tampil tombol back
   if (pageName === "login.html" || pageName === "register.html") {
     const backBtn = el("a", "btn-back")
-    backBtn.href = "index.html"
+    backBtn.href = `${base}index.html`
     backBtn.append(el("i", "fa-solid fa-arrow-left"), " Back to home")
     navbar.append(backBtn)
     return
   }
 
   const nav = el("nav", "nav-links")
+  const isNowShowingActive =
+    pageName === "index.html" || pageName === "seat-selection.html"
+
   nav.append(
-    createNavLink("index.html#now-showing", "fa-solid fa-film", "Now Showing", pageName === "index.html"),
-    createNavLink("movies.html", "fa-solid fa-magnifying-glass", "Search movies", pageName === "movies.html")
+    createNavLink(`${base}index.html#now-showing`, "fa-solid fa-film", "Now Showing", isNowShowingActive),
+    createNavLink(`${base}movies.html`, "fa-solid fa-magnifying-glass", "Search movies", pageName === "movies.html")
   )
 
   if (currentUser) {
-    const name = currentUser.fullname || currentUser.name
     nav.append(
-      createNavLink("user/tickets.html", "fa-solid fa-ticket", "My Tickets", false),
-      createNavLink("user/profile.html", "fa-regular fa-user", name, false)
+      createNavLink(`${base}user/tickets.html`, "fa-solid fa-ticket", "My Tickets", pageName === "tickets.html"),
+      createUserBadge(currentUser)
     )
-
-    const logoutBtn = el("button", "btn-signup-nav")
-    logoutBtn.type = "button"
-    logoutBtn.append(el("i", "fa-solid fa-right-from-bracket"), " Log out")
-    logoutBtn.addEventListener("click", () => {
-      logout()
-      window.location.href = "index.html"
-    })
-    nav.append(logoutBtn)
   } else {
-    nav.append(createNavLink("login.html", "fa-solid fa-right-to-bracket", "Log in", false))
+    nav.append(createNavLink(`${base}login.html`, "fa-solid fa-right-to-bracket", "Log in", false))
 
     const registerLink = el("a", "btn-signup-nav")
-    registerLink.href = "register.html"
+    registerLink.href = `${base}register.html`
     registerLink.append(el("i", "fa-solid fa-user-plus"), " Sign up")
     nav.append(registerLink)
   }
@@ -102,18 +123,20 @@ function renderFooter() {
   )
 
   const exploreItems = [
-    { label: "Now Showing", href: "index.html#now-showing" },
-    { label: "Browse all movies", href: "movies.html" },
+    { label: "Now Showing", href: `${base}index.html#now-showing` },
+    { label: "Browse all movies", href: `${base}movies.html` },
   ]
-  // sembunyikan login/signup kalau sudah login
-  if (!currentUser) {
-    exploreItems.push({ label: "Log in", href: "login.html" })
-    exploreItems.push({ label: "Sign up", href: "register.html" })
+  if (currentUser) {
+    exploreItems.push({ label: "My Tickets", href: `${base}user/tickets.html` })
+    exploreItems.push({ label: "Profile", href: `${base}user/profile.html` })
+  } else {
+    exploreItems.push({ label: "Log in", href: `${base}login.html` })
+    exploreItems.push({ label: "Sign up", href: `${base}register.html` })
   }
 
   const boxOfficeItems = [
-    { label: "Admin panel", href: "admin/dashboard.html" },
-    { label: "Schedules", href: "admin/showtimes.html" },
+    { label: "Admin panel", href: `${base}admin/dashboard.html` },
+    { label: "Schedules", href: `${base}admin/showtimes.html` },
   ]
 
   const links = el("div", "footer-links")
