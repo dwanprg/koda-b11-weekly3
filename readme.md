@@ -1,6 +1,6 @@
 # Weekly 3 - CinePop
 
-Web booking tiket bioskop.
+Web booking tiket bioskop berbasis **Vanilla HTML5, CSS3, dan JavaScript** yang terintegrasi dengan **TMDb API**.
   - User untuk cari film, cek jadwal, pilih kursi, bayar, sampai lihat tiket.
   - Admin untuk kelola film, kategori, studio, jadwal, promo, data booking, dan user.
 
@@ -157,19 +157,55 @@ CinePop/
 │   ├── bookings.html           # Admin: Bookings - List Booking
 │   └── users.html              # Admin: Users - List Users
 │
-├── style/
+├── css/
 │   ├── style.css               # Global: reset, :root, navbar, footer
 │   ├── auth.css                # Khusus login.html & register.html
 │   ├── public.css              # Khusus index, movies, movie-detail
 │   ├── user.css                # Khusus seat-selection, payment, tickets, profile
 │   └── admin.css               # Khusus sidebar, topbar, kartu & tabel admin
 │
+├── js/
+│   ├── config.js               # Konfigurasi API TMDb (diabaikan oleh git)
+│   ├── storage.js              # Helper localStorage & seed data
+│   ├── api.js                  # Semua fungsi fetch TMDb
+│   ├── utils.js                # Helper bersama (el, formatRupiah, getShowtimeInfo, createMovieCard)
+│   ├── layout.js               # Render navbar & footer dinamis
+│   └── pages/                  # Logika khusus per halaman
+│       ├── index.js
+│       ├── movies.js
+│       ├── movie-detail.js
+│       ├── auth.js
+│       ├── user.js
+│       └── admin.js
+│
 ├── assets/
-│   ├── images/                 # logo.png & poster film
+│   ├── images/                 # logo.png, no-poster.jpeg, poster film
 │   └── icon/                   # icon-user.png
 │
+├── .gitignore
 └── README.md
 ```
+
+---
+
+## Cara Menjalankan Proyek
+
+1. **Buat file konfigurasi API (`js/config.js`)**
+   File ini diabaikan oleh `.gitignore` demi keamanan API key:
+   ```javascript
+   const API_CONFIG = {
+     baseUrl: "https://api.themoviedb.org/3",
+     apiKey: "YOUR_TMDB_API_KEY",
+     imageUrl: "https://image.tmdb.org/t/p/w500",
+   };
+   ```
+
+2. **Jalankan dengan Live Server**
+   Buka proyek di VS Code dan jalankan `index.html` menggunakan ekstensi **Live Server**.
+
+3. **Akun Demo** (otomatis dibuat oleh `js/storage.js`):
+   - **Admin**: `admin@cinepop.com` / `admin123`
+   - **User**: `user@cinepop.com` / `user123`
 
 ---
 
@@ -202,4 +238,3 @@ CinePop/
 - [ ] `admin/promos.html` — Kelola kode promo
 - [ ] `admin/bookings.html` — Daftar pemesanan (List Booking)
 - [ ] `admin/users.html` — Daftar pengguna (List Users)
-
