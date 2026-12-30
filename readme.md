@@ -221,9 +221,9 @@ CinePop/
 
 ### User
 - [x] `user/seat-selection.html` — Pilih kursi & kode promo
-- [ ] `user/payment.html` — Alur pembayaran (Payment Flow)
-- [ ] `user/tickets.html` — Tiket yang dimiliki (Owned Tickets)
-- [ ] `user/profile.html` — Profil pengguna & dropdown navbar
+- [x] `user/payment.html` — Alur pembayaran (Payment Flow)
+- [x] `user/tickets.html` — Tiket yang dimiliki (Owned Tickets)
+- [x] `user/profile.html` — Profil pengguna & dropdown navbar
 
 ### Admin
 - [ ] `admin/dashboard.html` — Dashboard admin
