@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies — CinePop Admin</title>
+
+  <!-- icon & font -->
+  <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cascadia+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- variabel :root, navbar, dan footer -->
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- Tailwind CDN + config terpisah -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+</head>
+
+<body class="bg-dark text-cream font-body min-h-screen flex flex-col">
+  <!-- navbar diisi oleh layout.js -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- layout utama admin -->
+  <div
+    class="w-[92%] max-w-[1265px] mx-auto mt-7 mb-[72px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-6 items-start flex-1">
+    <!-- sidebar -->
+    <aside class="bg-panel border border-border-light rounded-[20px] px-3.5 py-5 flex flex-col gap-[18px]">
+      <div class="px-2.5 flex flex-col gap-0.5">
+        <span class="text-[10px] font-bold tracking-[0.8px] text-muted">BOX OFFICE</span>
+        <span class="font-display text-xl font-extrabold text-cream">CinePop</span>
+      </div>
+
+      <nav class="sidebar-nav flex flex-col gap-1">
+        <a href="dashboard.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-gauge w-4 text-center"></i>
+            Dashboard</span>
+        </a>
+        <a href="movies.html"
+          class="sidebar-link active flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-bold bg-accent text-footer transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-film w-4 text-center"></i> Movies</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-footer font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="categories.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-layer-group w-4 text-center"></i>
+            Categories</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="studios.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-door-open w-4 text-center"></i>
+            Studios</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="showtimes.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-regular fa-calendar w-4 text-center"></i>
+            Schedules</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="promos.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-percent w-4 text-center"></i>
+            Promos</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="bookings.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-ticket w-4 text-center"></i>
+            Bookings</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="users.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i> Users</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+      </nav>
+
+      <div class="pt-3 px-2.5 border-t border-border-light text-[11px] text-muted inline-flex items-center gap-2">
+        <i class="fa-solid fa-circle-dot text-sand text-[10px]"></i>
+        <span>Signed in as admin</span>
+      </div>
+    </aside>
+
+    <!-- konten utama -->
+    <main class="flex flex-col gap-5 min-w-0">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+        <div>
+          <h1 class="font-display text-[34px] font-extrabold text-cream leading-[1.1]">Movies</h1>
+          <p class="text-[13px] text-muted mt-1">
+            Add films to the marquee, edit their details, or hide them from customers.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="btnSyncTmdb"
+            class="px-4 py-2.5 rounded-full border border-border-light bg-panel text-cream text-xs font-bold inline-flex items-center gap-2 hover:bg-dark transition">
+            <i class="fa-solid fa-arrows-rotate"></i> Sync TMDb
+          </button>
+          <button type="button" id="btnAddMovie"
+            class="px-[18px] py-2.5 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream transition">
+            <i class="fa-solid fa-plus"></i> Add movie
+          </button>
+        </div>
+      </div>
+
+      <!-- card tabel katalog -->
+      <section class="bg-cream text-dark rounded-[20px] p-5 flex flex-col gap-4 min-w-0">
+        <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-3">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-dark">All movies</h2>
+            <p id="catalogCount" class="text-xs text-dark-muted">0 titles in the catalog</p>
+          </div>
+          <input type="search" id="searchMovie" placeholder="Search title..."
+            class="w-full sm:w-[220px] h-[36px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs placeholder:text-placeholder focus:outline-none focus:border-accent" />
+        </div>
+
+        <!-- tabel film -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-border-dark text-left text-[10px] font-bold tracking-[0.6px] text-dark-muted">
+                <th class="pb-2.5 pr-3">MOVIE</th>
+                <th class="pb-2.5 pr-3">CATEGORIES</th>
+                <th class="pb-2.5 pr-3">SHOWTIMES</th>
+                <th class="pb-2.5">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="moviesBody"></tbody>
+          </table>
+        </div>
+
+        <!-- pagination -->
+        <div id="pagination" class="flex justify-center items-center gap-2 pt-1.5"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- modal tambah / edit film -->
+  <div id="movieModal" class="hidden fixed inset-0 p-5 bg-backdrop flex justify-center items-center z-[100]">
+    <div class="w-full max-w-[540px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 id="modalTitle" class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-solid fa-film"></i> Add movie
+        </h2>
+        <button type="button" id="btnCloseModal" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="movieForm" class="px-[22px] py-5 flex flex-col gap-3.5 max-h-[80vh] overflow-y-auto">
+        <div class="flex flex-col gap-1.5">
+          <label for="inputTitle" class="text-[11px] font-bold text-dark">Title</label>
+          <input type="text" id="inputTitle" name="title"
+            class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+            required />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputRating" class="text-[11px] font-bold text-dark">Age rating</label>
+            <select id="inputRating" name="rating"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent">
+              <option value="G">G</option>
+              <option value="PG">PG</option>
+              <option value="PG-13" selected>PG-13</option>
+              <option value="R">R</option>
+              <option value="NR">NR</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputDuration" class="text-[11px] font-bold text-dark">Duration (minutes)</label>
+            <input type="number" id="inputDuration" name="duration" min="30" max="400" value="120"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="inputCategories" class="text-[11px] font-bold text-dark">Categories (comma separated)</label>
+          <input type="text" id="inputCategories" name="categories" placeholder="Action, Sci-Fi, Thriller"
+            class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="inputPoster" class="text-[11px] font-bold text-dark">Poster URL or TMDb path</label>
+          <input type="text" id="inputPoster" name="posterPath" placeholder="https://... or /abc123.jpg"
+            class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="inputSynopsis" class="text-[11px] font-bold text-dark">Synopsis</label>
+          <textarea id="inputSynopsis" name="overview" rows="3"
+            class="w-full p-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 mt-1">
+          <button type="button" id="btnCancelModal"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="submit" id="btnSaveMovie"
+            class="px-[18px] py-2 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream transition">
+            <i class="fa-regular fa-floppy-disk"></i> Save movie
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal konfirmasi hapus -->
+  <div id="deleteModal" class="hidden fixed inset-0 p-5 bg-backdrop flex justify-center items-center z-[100]">
+    <div class="w-full max-w-[440px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-regular fa-trash-can"></i> Delete movie?
+        </h2>
+        <button type="button" id="btnCloseDelete" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="px-[22px] py-5 flex flex-col gap-3.5">
+        <p id="deleteDesc" class="text-xs leading-relaxed text-dark-muted"></p>
+        <div class="flex justify-end gap-2.5 mt-1">
+          <button type="button" id="btnCancelDelete"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="button" id="btnConfirmDelete"
+            class="px-[18px] py-2 rounded-full bg-danger text-cream text-xs font-bold hover:bg-danger-hover transition">
+            Delete movie
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast notifikasi -->
+  <div id="adminToast"
+    class="hidden fixed right-6 bottom-6 px-[18px] py-3 rounded-xl bg-cream-light border border-sand text-dark text-xs font-semibold shadow-cinepop inline-flex items-center gap-2 z-[120]">
+    <i class="fa-regular fa-circle-check text-panel"></i>
+    <span id="adminToastText"></span>
+  </div>
+
+  <!-- footer diisi oleh layout.js -->
+  <footer class="footer" id="footer"></footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- library: Axios & Moment.js -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+  <script src="../js/pages/admin-movies.js"></script>
+</body>
+
+</html>
