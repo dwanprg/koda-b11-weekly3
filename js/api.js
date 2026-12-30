@@ -13,7 +13,7 @@ const searchMovies = (query, page = 1) =>
   fetchTmdb(`/search/movie?query=${encodeURIComponent(query)}&page=${page}`, "Failed to find the movie")
 
 const fetchMovieDetail = (movieId) =>
-  fetchTmdb(`/movie/${movieId}`, "Failed to retrieve movie details")
+  fetchTmdb(`/movie/${movieId}?append_to_response=release_dates`, "Failed to retrieve movie details")
 
 const fetchGenres = () =>
   fetchTmdb("/genre/movie/list", "Failed to capture the genre")

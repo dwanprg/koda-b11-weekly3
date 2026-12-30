@@ -5,6 +5,8 @@ const filtersForm = document.querySelector(".filters-form")
 const collapseBtn = document.querySelector(".filters-collapse")
 
 const searchInput = document.querySelector("#search")
+const ageRatingSelect = document.querySelector("#age-rating")
+const runtimeSelect = document.querySelector("#runtime")
 const availabilitySelect = document.querySelector("#availability")
 const maxPriceSelect = document.querySelector("#max-price")
 const sortBySelect = document.querySelector("#sort-by")
@@ -18,11 +20,40 @@ let selectedGenres = []
 let genreMap = {}
 let genreNameToId = {}
 let rawMovies = []
+let detailCache = {}
 let searchTimer = null
+
+function getAgeRating(detail) {
+  const results = detail?.release_dates?.results || []
+  const us = results.find((item) => item.iso_3166_1 === "US")
+  const cert = us?.release_dates?.find((r) => r.certification)?.certification
+  return cert ? cert.toLowerCase() : ""
+}
+
+async function attachDetails(movies) {
+  return Promise.all(
+    movies.map(async (movie) => {
+      if (!detailCache[movie.id]) {
+        try {
+          const detail = await fetchMovieDetail(movie.id)
+          detailCache[movie.id] = {
+            runtime: detail.runtime || 0,
+            ageRating: getAgeRating(detail),
+          }
+        } catch {
+          detailCache[movie.id] = { runtime: 0, ageRating: "" }
+        }
+      }
+      return { ...movie, ...detailCache[movie.id] }
+    })
+  )
+}
 
 function applyFiltersAndRender() {
   if (!moviesGrid) return
   const showtimes = getData(STORAGE_KEYS.showtimes)
+  const ageRating = ageRatingSelect?.value || "all"
+  const runtime = runtimeSelect?.value || "any"
   const availability = availabilitySelect?.value || "any"
   const maxPrice = maxPriceSelect?.value || "any"
   const sortBy = sortBySelect?.value || "featured"
@@ -33,6 +64,10 @@ function applyFiltersAndRender() {
     const ids = movie.genre_ids || []
 
     if (selectedGenres.length && !selectedGenres.some((g) => ids.includes(g))) return false
+    if (ageRating !== "all" && movie.ageRating !== ageRating) return false
+    if (runtime === "short" && (!movie.runtime || movie.runtime >= 120)) return false
+    if (runtime === "medium" && (movie.runtime < 120 || movie.runtime > 150)) return false
+    if (runtime === "long" && movie.runtime <= 150) return false
     if (availability === "showing" && !info.hasShowtime) return false
     if (availability === "upcoming" && info.hasShowtime) return false
     if (maxPrice !== "any" && price > Number(maxPrice)) return false
@@ -47,6 +82,7 @@ function applyFiltersAndRender() {
         (getShowtimeInfo(b.id, showtimes).minPrice || DEFAULT_PRICE)
     )
   }
+  if (sortBy === "duration") filtered.sort((a, b) => (b.runtime || 0) - (a.runtime || 0))
 
   moviesGrid.textContent = ""
   if (!filtered.length) return moviesGrid.append(el("p", "", "No movies match your filters."))
@@ -87,7 +123,7 @@ async function loadMovies(page = 1) {
 
   try {
     const res = currentQuery ? await searchMovies(currentQuery, page) : await fetchMoviesNowPlaying(page)
-    rawMovies = res.results || []
+    rawMovies = await attachDetails(res.results || [])
     totalPages = res.total_pages || 1
     applyFiltersAndRender()
     renderPagination()
@@ -119,7 +155,7 @@ async function initMoviesPage() {
     loadMovies(1)
   })
 
-    ;[availabilitySelect, maxPriceSelect, sortBySelect].forEach((sel) => {
+    ;[ageRatingSelect, runtimeSelect, availabilitySelect, maxPriceSelect, sortBySelect].forEach((sel) => {
       sel?.addEventListener("change", applyFiltersAndRender)
     })
 
