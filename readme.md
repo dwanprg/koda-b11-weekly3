@@ -1,36 +1,129 @@
-## WEEKLY 3
+# Weekly 3 - CinePop
 
-membuat program booking cinema menggunakan html dan styling css.
+Web booking tiket bioskop.
+  - User untuk cari film, cek jadwal, pilih kursi, bayar, sampai lihat tiket.
+  - Admin untuk kelola film, kategori, studio, jadwal, promo, data booking, dan user.
 
-## Fitur & Daftar Halaman
+Pembagian halaman:
+- **Public**: halaman depan untuk cari film, lihat daftar film, dan cek detail/jadwal (`index.html`, `movies.html`, `movie-detail.html`, `movie-detail-empty.html`)
+- **Auth**: halaman masuk dan daftar akun (`login.html`, `register.html`)
+- **User**: alur booking dari pilih kursi, kode promo, bayar, lihat tiket, sampai profil (`user/seat-selection.html`, `user/payment.html`, `user/tickets.html`, `user/profile.html`)
+- **Admin**: dashboard sebagai pintu masuk (`admin/dashboard.html`), lalu modul katalog (`movies`, `movies-manage`, `movie-created`, `categories`) dan modul operasional (`studios`, `showtimes`, `promos`, `bookings`, `users`)
 
-### Public
-- [x] `index.html` — Homepage (Hero, Three taps to showtime, Now Showing)
-- [x] `movies.html` — Daftar semua film (All Movies)
-- [x] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime)
-- [x] `movie-detail-empty.html` — Detail film tanpa jadwal tayang (Without Showtime)
+---
 
-### Auth
-- [x] `login.html` — Halaman Login
-- [x] `register.html` — Halaman Register
+## Alur Pemesanan
+
+User:
+1. Buka `index.html` atau `movies.html`, lalu pilih film
+2. Cek detail dan jadwal di `movie-detail.html` (kalau belum ada jadwal, arahkan ke `movie-detail-empty.html`)
+3. Kalau belum login, masuk atau daftar dulu lewat `login.html` / `register.html`
+4. Pilih kursi dan masukkan kode promo (opsional) di `user/seat-selection.html`
+5. Pilih metode bayar dan konfirmasi di `user/payment.html`
+6. Tiket terbit dan tampil di `user/tickets.html`
+
+Admin:
+1. Buka `admin/dashboard.html`
+2. Pilih modul katalog (`movies`, `movies-manage`, `movie-created`, `categories`) atau operasional (`studios`, `showtimes`, `promos`, `bookings`, `users`)
+
+---
+
+## Flowchart
 
 ### User
-- [x] `user/seat-selection.html` — Pilih kursi & kode promo
-- [x] `user/payment.html` — Alur pembayaran (Payment Flow)
-- [x] `user/tickets.html` — Tiket yang dimiliki (Owned Tickets)
-- [x] `user/profile.html` — Profil pengguna & dropdown navbar
+
+```mermaid
+flowchart TD
+    A[Mulai] --> B[Cari film]
+    B --> C{Ada jadwal?}
+    C -- Tidak --> D[movie-detail-empty.html]
+    D --> B
+    C -- Ya --> E[movie-detail.html]
+    E --> F{Sudah login?}
+    F -- Belum --> G[login / register]
+    G --> H[Pilih kursi & promo]
+    F -- Sudah --> H
+    H --> I[Pilih metode bayar]
+    I --> J{Konfirmasi?}
+    J -- Belum --> I
+    J -- Ya --> K[Tiket terbit]
+    K --> L[tickets.html]
+    L --> M[Selesai]
+```
 
 ### Admin
-- [x] `admin/dashboard.html` — Dashboard admin
-- [ ] `admin/movies.html` — Daftar film admin
-- [ ] `admin/movies-manage.html` — Tambah/edit film
-- [x] `admin/movie-created.html` — Detail film yang baru dibuat
-- [ ] `admin/categories.html` — Kelola kategori film
-- [ ] `admin/studios.html` — Kelola studio bioskop
-- [ ] `admin/showtimes.html` — Kelola jadwal tayang
-- [ ] `admin/promos.html` — Kelola kode promo
-- [ ] `admin/bookings.html` — Daftar pemesanan (List Booking)
-- [x] `admin/users.html` — Daftar pengguna (List Users)
+
+```mermaid
+flowchart LR
+    A[Dashboard] --> B{Modul}
+    B -- Katalog --> C[movies / manage / movie-created / categories]
+    B -- Operasional --> D[studios / showtimes / promos / bookings / users]
+```
+
+---
+
+## Pseudocode
+
+### User
+```text
+START
+  DISPLAY index.html OR movies.html
+  INPUT film_dipilih
+
+  IF film_dipilih.jadwal == KOSONG THEN
+    DISPLAY movie-detail-empty.html
+    GO TO movies.html
+  ELSE
+    DISPLAY movie-detail.html
+    INPUT jadwal_dipilih
+
+    IF user.sudah_login == FALSE THEN
+      DISPLAY login.html OR register.html
+      PROSES login sampai berhasil
+    ENDIF
+
+    DISPLAY user/seat-selection.html
+    INPUT daftar_kursi (minimal 1 kursi kosong)
+    subtotal = jumlah(daftar_kursi) * harga_tiket
+
+    INPUT kode_promo (opsional)
+    IF kode_promo != KOSONG AND cek_valid(kode_promo) == TRUE THEN
+      diskon = hitung_diskon(subtotal, kode_promo)
+      total = subtotal - diskon
+    ELSE
+      total = subtotal
+    ENDIF
+
+    DISPLAY user/payment.html
+    konfirmasi = FALSE
+    WHILE konfirmasi == FALSE
+      DISPLAY ringkasan_pesanan, total
+      INPUT metode_bayar
+      INPUT konfirmasi (TRUE / FALSE)
+    ENDWHILE
+
+    SIMPAN data_booking
+    UBAH status daftar_kursi menjadi "terisi"
+    BUAT tiket
+    DISPLAY user/tickets.html
+  ENDIF
+END
+```
+
+### Admin
+```text
+START
+  DISPLAY admin/dashboard.html
+  INPUT modul
+
+  IF modul == "katalog" THEN
+    DISPLAY admin/movies.html OR admin/categories.html
+    // tambah/edit: admin/movies-manage.html -> admin/movie-created.html
+  ELSE IF modul == "operasional" THEN
+    DISPLAY admin/studios.html OR admin/showtimes.html OR admin/promos.html OR admin/bookings.html OR admin/users.html
+  ENDIF
+END
+```
 
 ---
 
@@ -73,9 +166,40 @@ CinePop/
 │
 ├── assets/
 │   ├── images/                 # logo.png & poster film
-│   └── icon/                   # icon-user.png, icon-point.png, dll.
+│   └── icon/                   # icon-user.png
 │
 └── README.md
 ```
 
 ---
+
+## Fitur & Daftar Halaman
+
+### Public
+- [ ] `index.html` — Homepage (Hero, Three taps to showtime, Now Showing)
+- [ ] `movies.html` — Daftar semua film (All Movies)
+- [ ] `movie-detail.html` — Detail film dengan jadwal tayang (With Showtime)
+- [ ] `movie-detail-empty.html` — Detail film tanpa jadwal tayang (Without Showtime)
+
+### Auth
+- [ ] `login.html` — Halaman Login
+- [ ] `register.html` — Halaman Register
+
+### User
+- [ ] `user/seat-selection.html` — Pilih kursi & kode promo
+- [ ] `user/payment.html` — Alur pembayaran (Payment Flow)
+- [ ] `user/tickets.html` — Tiket yang dimiliki (Owned Tickets)
+- [ ] `user/profile.html` — Profil pengguna & dropdown navbar
+
+### Admin
+- [ ] `admin/dashboard.html` — Dashboard admin
+- [ ] `admin/movies.html` — Daftar film admin
+- [ ] `admin/movies-manage.html` — Tambah/edit film
+- [ ] `admin/movie-created.html` — Detail film yang baru dibuat
+- [ ] `admin/categories.html` — Kelola kategori film
+- [ ] `admin/studios.html` — Kelola studio bioskop
+- [ ] `admin/showtimes.html` — Kelola jadwal tayang
+- [ ] `admin/promos.html` — Kelola kode promo
+- [ ] `admin/bookings.html` — Daftar pemesanan (List Booking)
+- [ ] `admin/users.html` — Daftar pengguna (List Users)
+
