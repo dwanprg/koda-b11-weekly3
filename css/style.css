@@ -423,9 +423,15 @@ body {
   color: var(--text-subtle);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .navbar {
     padding: 14px 20px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .brand-name {
