@@ -20,34 +20,7 @@
   <div class="container">
 
     <!-- navbar -->
-    <header class="navbar">
-      <a href="../index.html" class="logo">
-        <div class="logo-box">
-          <img src="../assets/images/logo.png" alt="CinePop Logo">
-        </div>
-        <span class="brand-name">CinePop</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="../index.html#now-showing" class="nav-item">
-          <i class="fa-solid fa-film"></i> Now Showing
-        </a>
-        <a href="../movies.html" class="nav-item">
-          <i class="fa-solid fa-magnifying-glass"></i> Search movies
-        </a>
-        <a href="dashboard.html" class="nav-pill active">
-          <i class="fa-solid fa-gauge"></i> Admin panel
-        </a>
-        <div class="admin-user-pill">
-          <span class="admin-avatar">A</span>
-          <div class="admin-user-meta">
-            <span class="admin-user-name">Administrator</span>
-            <span class="admin-user-role">ADMIN</span>
-          </div>
-          <i class="fa-solid fa-chevron-down admin-chevron"></i>
-        </div>
-      </nav>
-    </header>
+    <header class="navbar"></header>
 
     <!-- admin layout -->
     <div class="admin-layout">
@@ -64,31 +37,31 @@
           </a>
           <a href="movies.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-film"></i> Movies</span>
-            <span class="sidebar-badge">50</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="categories.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-layer-group"></i> Categories</span>
-            <span class="sidebar-badge">10</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="studios.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-door-open"></i> Studios</span>
-            <span class="sidebar-badge">2</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="showtimes.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-regular fa-calendar"></i> Schedules</span>
-            <span class="sidebar-badge">42</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="promos.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-percent"></i> Promos</span>
-            <span class="sidebar-badge">5</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="bookings.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-ticket"></i> Bookings</span>
-            <span class="sidebar-badge">4</span>
+            <span class="sidebar-badge">0</span>
           </a>
           <a href="users.html" class="sidebar-link">
             <span class="sidebar-link-left"><i class="fa-solid fa-users"></i> Users</span>
-            <span class="sidebar-badge">2</span>
+            <span class="sidebar-badge">0</span>
           </a>
         </nav>
 
@@ -103,7 +76,7 @@
         <div class="admin-page-header">
           <div>
             <h1 class="admin-page-title">Dashboard</h1>
-            <p class="admin-page-sub">Welcome back, Administrator. Here is how CinePop is doing.</p>
+            <p class="admin-page-sub">Loading dashboard data...</p>
           </div>
           <div class="admin-header-actions">
             <a href="movies.html" class="btn-admin-outline">
@@ -119,32 +92,33 @@
         <section class="stats-grid">
           <article class="admin-stat-card">
             <span class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></span>
-            <p class="stat-value">Rp 362.000</p>
+            <p class="stat-value">Rp 0</p>
             <p class="stat-name">Confirmed revenue</p>
-            <p class="stat-meta"><i class="fa-regular fa-circle-check"></i> 4 confirmed bookings</p>
+            <p class="stat-meta"><i class="fa-regular fa-circle-check"></i> 0 confirmed bookings</p>
           </article>
 
           <article class="admin-stat-card">
             <span class="stat-icon"><i class="fa-solid fa-ticket"></i></span>
-            <p class="stat-value">9</p>
+            <p class="stat-value">0</p>
             <p class="stat-name">Tickets sold</p>
-            <p class="stat-meta"><i class="fa-solid fa-arrow-trend-up"></i> Across 3 movies</p>
+            <p class="stat-meta"><i class="fa-solid fa-arrow-trend-up"></i> Across 0 movies</p>
           </article>
 
           <article class="admin-stat-card">
             <span class="stat-icon"><i class="fa-regular fa-calendar"></i></span>
-            <p class="stat-value">38</p>
+            <p class="stat-value">0</p>
             <p class="stat-name">Upcoming showtimes</p>
-            <p class="stat-meta"><i class="fa-regular fa-clock"></i> 3 left today</p>
+            <p class="stat-meta"><i class="fa-regular fa-clock"></i> 0 left today</p>
           </article>
 
           <article class="admin-stat-card">
             <span class="stat-icon"><i class="fa-regular fa-user"></i></span>
-            <p class="stat-value">1</p>
+            <p class="stat-value">0</p>
             <p class="stat-name">Registered customers</p>
-            <p class="stat-meta"><i class="fa-solid fa-shield-halved"></i> 1 admin</p>
+            <p class="stat-meta"><i class="fa-solid fa-shield-halved"></i> 0 admin</p>
           </article>
         </section>
+
         <!-- middle grid -->
         <section class="dashboard-grid">
           <!-- upcoming showtimes -->
@@ -166,151 +140,7 @@
                     <th>OCCUPANCY</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-wildwood"></div>
-                        <div>
-                          <p class="cell-title">Wildwood</p>
-                          <p class="cell-sub">PG-13 &middot; 2h 12m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Today</p>
-                      <p class="cell-sub">16:00 &middot; Studio 1</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/96</span>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-recep"></div>
-                        <div>
-                          <p class="cell-title">Recep Ivedik 8 - Part 1: On Tab</p>
-                          <p class="cell-sub">R &middot; 1h 28m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Today</p>
-                      <p class="cell-sub">19:30 &middot; Studio 2</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/60</span>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-steps"></div>
-                        <div>
-                          <p class="cell-title">Steps</p>
-                          <p class="cell-sub">PG &middot; 1h 47m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Today</p>
-                      <p class="cell-sub">21:00 &middot; Studio 1</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/96</span>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-badday"></div>
-                        <div>
-                          <p class="cell-title">Bad Day</p>
-                          <p class="cell-sub">PG-13 &middot; 1h 43m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Tomorrow</p>
-                      <p class="cell-sub">11:00 &middot; Studio 1</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/96</span>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-kabul"></div>
-                        <div>
-                          <p class="cell-title">Operation Kabul</p>
-                          <p class="cell-sub">NR &middot; 1h 57m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Tomorrow</p>
-                      <p class="cell-sub">12:30 &middot; Studio 2</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/60</span>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <div class="movie-cell">
-                        <div class="mini-poster poster-proxies"></div>
-                        <div>
-                          <p class="cell-title">Proxies</p>
-                          <p class="cell-sub">R &middot; 2h 6m</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <p class="cell-title">Tomorrow</p>
-                      <p class="cell-sub">14:30 &middot; Studio 1</p>
-                    </td>
-                    <td>
-                      <div class="occupancy-wrap">
-                        <div class="occupancy-bar">
-                          <div class="occupancy-fill"></div>
-                        </div>
-                        <span class="occupancy-text">0/96</span>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody></tbody>
               </table>
             </div>
           </div>
@@ -324,39 +154,10 @@
               </div>
             </div>
 
-            <div class="top-movies-list">
-              <div class="top-movie-item">
-                <span class="rank-badge">1</span>
-                <div class="top-poster poster-avengers"></div>
-                <div class="top-movie-info">
-                  <p class="cell-title">Avengers: Doomsday</p>
-                  <p class="cell-sub">4 tickets sold</p>
-                </div>
-                <span class="top-movie-rev">Rp 152.000</span>
-              </div>
-
-              <div class="top-movie-item">
-                <span class="rank-badge">2</span>
-                <div class="top-poster poster-dune"></div>
-                <div class="top-movie-info">
-                  <p class="cell-title">Dune: Part Three</p>
-                  <p class="cell-sub">3 tickets sold</p>
-                </div>
-                <span class="top-movie-rev">Rp 120.000</span>
-              </div>
-
-              <div class="top-movie-item">
-                <span class="rank-badge">3</span>
-                <div class="top-poster poster-hailmary"></div>
-                <div class="top-movie-info">
-                  <p class="cell-title">Project Hail Mary</p>
-                  <p class="cell-sub">2 tickets sold</p>
-                </div>
-                <span class="top-movie-rev">Rp 90.000</span>
-              </div>
-            </div>
+            <div class="top-movies-list"></div>
           </div>
         </section>
+
         <!-- recent bookings -->
         <section class="admin-card">
           <div class="admin-card-header">
@@ -379,127 +180,23 @@
                   <th>STATUS</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td class="cell-mono">CP-DNKMN9</td>
-                  <td>
-                    <p class="cell-title">Bruce</p>
-                    <p class="cell-sub">bruce@cinepop.net</p>
-                  </td>
-                  <td>Avengers: Doomsday</td>
-                  <td>
-                    <p class="cell-title">2 seats</p>
-                    <p class="cell-sub">D4, D5</p>
-                  </td>
-                  <td class="cell-mono">Rp 72.000</td>
-                  <td>
-                    <span class="status-badge confirmed">
-                      <i class="fa-regular fa-circle-check"></i> Confirmed
-                    </span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-mono">CP-KDZPUK</td>
-                  <td>
-                    <p class="cell-title">Bruce</p>
-                    <p class="cell-sub">bruce@cinepop.net</p>
-                  </td>
-                  <td>Avengers: Doomsday</td>
-                  <td>
-                    <p class="cell-title">2 seats</p>
-                    <p class="cell-sub">A5, A6</p>
-                  </td>
-                  <td class="cell-mono">Rp 80.000</td>
-                  <td>
-                    <span class="status-badge confirmed">
-                      <i class="fa-regular fa-circle-check"></i> Confirmed
-                    </span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-mono">CP-69V36P</td>
-                  <td>
-                    <p class="cell-title">Bruce</p>
-                    <p class="cell-sub">bruce@cinepop.net</p>
-                  </td>
-                  <td>Dune: Part Three</td>
-                  <td>
-                    <p class="cell-title">3 seats</p>
-                    <p class="cell-sub">B4, B5, C4</p>
-                  </td>
-                  <td class="cell-mono">Rp 120.000</td>
-                  <td>
-                    <span class="status-badge confirmed">
-                      <i class="fa-regular fa-circle-check"></i> Confirmed
-                    </span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td class="cell-mono">CP-86EWNG</td>
-                  <td>
-                    <p class="cell-title">Bruce</p>
-                    <p class="cell-sub">bruce@cinepop.net</p>
-                  </td>
-                  <td>Project Hail Mary</td>
-                  <td>
-                    <p class="cell-title">2 seats</p>
-                    <p class="cell-sub">E7, E8</p>
-                  </td>
-                  <td class="cell-mono">Rp 90.000</td>
-                  <td>
-                    <span class="status-badge confirmed">
-                      <i class="fa-regular fa-circle-check"></i> Confirmed
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
         </section>
       </main>
     </div>
+
     <!-- footer -->
-    <footer class="footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../index.html" class="logo">
-            <div class="logo-box">
-              <img src="../assets/images/logo.png" alt="CinePop Logo">
-            </div>
-            <span class="brand-name">CinePop</span>
-          </a>
-          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
-        </div>
-
-        <div class="footer-links">
-          <div class="footer-col">
-            <h3>EXPLORE</h3>
-            <ul>
-              <li><a href="../index.html#now-showing">Now Showing</a></li>
-              <li><a href="../movies.html">Browse all movies</a></li>
-              <li><a href="dashboard.html">Admin dashboard</a></li>
-              <li><a href="bookings.html">Bookings</a></li>
-              <li><a href="../user/profile.html">Profile</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>BOX OFFICE</h3>
-            <ul>
-              <li><a href="dashboard.html">Admin panel</a></li>
-              <li><a href="showtimes.html">Schedules</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 CinePop.</p>
-      </div>
-    </footer>
+    <footer class="footer"></footer>
   </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/dashboard.js"></script>
 </body>
 
 </html>
