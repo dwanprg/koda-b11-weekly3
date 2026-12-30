@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedules — CinePop Admin</title>
+
+  <!-- icon & font -->
+  <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cascadia+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- variabel :root, navbar, dan footer -->
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- Tailwind CDN + config terpisah -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+</head>
+
+<body class="bg-dark text-cream font-body min-h-screen flex flex-col">
+  <!-- navbar diisi oleh layout.js -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- layout utama admin -->
+  <div
+    class="w-[92%] max-w-[1265px] mx-auto mt-7 mb-[72px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-6 items-start flex-1">
+    <!-- sidebar -->
+    <aside class="bg-panel border border-border-light rounded-[20px] px-3.5 py-5 flex flex-col gap-[18px]">
+      <div class="px-2.5 flex flex-col gap-0.5">
+        <span class="text-[10px] font-bold tracking-[0.8px] text-muted">BOX OFFICE</span>
+        <span class="font-display text-xl font-extrabold text-cream">CinePop</span>
+      </div>
+
+      <nav class="sidebar-nav flex flex-col gap-1">
+        <a href="dashboard.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-gauge w-4 text-center"></i>
+            Dashboard</span>
+        </a>
+        <a href="movies.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-film w-4 text-center"></i> Movies</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="categories.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-layer-group w-4 text-center"></i>
+            Categories</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="studios.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-door-open w-4 text-center"></i>
+            Studios</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="showtimes.html"
+          class="sidebar-link active flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-bold bg-accent text-footer transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-regular fa-calendar w-4 text-center"></i>
+            Schedules</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-footer font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="promos.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-percent w-4 text-center"></i>
+            Promos</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="bookings.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-ticket w-4 text-center"></i>
+            Bookings</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="users.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i> Users</span>
+          <span
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+      </nav>
+
+      <div class="pt-3 px-2.5 border-t border-border-light text-[11px] text-muted inline-flex items-center gap-2">
+        <i class="fa-solid fa-circle-dot text-sand text-[10px]"></i>
+        <span>Signed in as admin</span>
+      </div>
+    </aside>
+
+    <!-- konten utama -->
+    <main class="flex flex-col gap-5 min-w-0">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+        <div>
+          <h1 class="font-display text-[34px] font-extrabold text-cream leading-[1.1]">Schedules</h1>
+          <p class="text-[13px] text-muted mt-1">
+            Plan showtimes across studios. Overlapping slots in the same studio are blocked automatically.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="btnAddSchedule"
+            class="px-[18px] py-2.5 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream transition">
+            <i class="fa-solid fa-plus"></i> Add schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- card tabel & filter -->
+      <section class="bg-cream text-dark rounded-[20px] p-5 flex flex-col gap-4 min-w-0">
+        <!-- filter bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_auto] gap-3 items-end">
+          <div class="flex flex-col gap-1.5">
+            <label for="filterMovie" class="text-[11px] font-bold text-dark">Movie</label>
+            <select id="filterMovie"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent">
+              <option value="">All movies</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="filterStudio" class="text-[11px] font-bold text-dark">Studio</label>
+            <select id="filterStudio"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent">
+              <option value="">All studios</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="filterPeriod" class="text-[11px] font-bold text-dark">Period</label>
+            <select id="filterPeriod"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent">
+              <option value="upcoming">Upcoming only</option>
+              <option value="all">All schedules</option>
+              <option value="past">Past only</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="filterDate" class="text-[11px] font-bold text-dark">Exact date</label>
+            <input type="date" id="filterDate"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+          </div>
+          <button type="button" id="btnClearFilters"
+            class="h-[38px] px-3.5 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap hover:bg-sand transition">
+            <i class="fa-solid fa-rotate-left"></i> Clear
+          </button>
+        </div>
+
+        <!-- tabel jadwal -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse min-w-[540px]">
+            <thead>
+              <tr class="border-b border-border-dark text-left text-[10px] font-bold tracking-[0.6px] text-dark-muted">
+                <th class="pb-2.5 pr-2.5">MOVIE</th>
+                <th class="pb-2.5 pr-2.5">WHEN</th>
+                <th class="pb-2.5 pr-2.5">OCCUPANCY</th>
+                <th class="pb-2.5">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="showtimesBody"></tbody>
+          </table>
+        </div>
+
+        <!-- pagination -->
+        <div id="pagination" class="flex justify-center items-center gap-2 pt-1.5"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- modal tambah / edit jadwal -->
+  <div id="showtimeModal" class="hidden fixed inset-0 p-5 bg-backdrop flex justify-center items-center z-[100]">
+    <div class="w-full max-w-[520px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 id="modalTitle" class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-regular fa-calendar"></i> Add showtime
+        </h2>
+        <button type="button" id="btnCloseModal" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="showtimeForm" class="px-[22px] py-5 flex flex-col gap-3.5">
+        <!-- alert jika jadwal bentrok -->
+        <div id="overlapAlert"
+          class="hidden px-3.5 py-2.5 rounded-[10px] bg-danger/15 border border-danger/40 text-danger text-xs flex items-start gap-2">
+          <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+          <span id="overlapAlertText"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputMovie" class="text-[11px] font-bold text-dark">Movie</label>
+            <select id="inputMovie"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required></select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputStudio" class="text-[11px] font-bold text-dark">Studio</label>
+            <select id="inputStudio"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required></select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputDate" class="text-[11px] font-bold text-dark">Date</label>
+            <input type="date" id="inputDate"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputTime" class="text-[11px] font-bold text-dark">Start time</label>
+            <input type="time" id="inputTime"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="inputPrice" class="text-[11px] font-bold text-dark">Ticket price (Rp)</label>
+          <input type="number" id="inputPrice"
+            class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+            min="1000" step="1000" value="50000" required />
+        </div>
+
+        <p class="text-xs leading-relaxed text-dark-muted">
+          A showtime blocks its studio for the movie's full duration. Slots may run back-to-back, but may not overlap.
+        </p>
+
+        <div class="flex justify-end gap-2.5 mt-1">
+          <button type="button" id="btnCancelModal"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="submit" id="btnSaveShowtime"
+            class="px-[18px] py-2 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream disabled:opacity-50 disabled:cursor-not-allowed transition">
+            <i class="fa-regular fa-floppy-disk"></i> Add showtime
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal konfirmasi hapus -->
+  <div id="deleteModal" class="hidden fixed inset-0 p-5 bg-backdrop flex justify-center items-center z-[100]">
+    <div class="w-full max-w-[440px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-regular fa-trash-can"></i> Delete showtime?
+        </h2>
+        <button type="button" id="btnCloseDelete" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="px-[22px] py-5 flex flex-col gap-3.5">
+        <p id="deleteDesc" class="text-xs leading-relaxed text-dark-muted"></p>
+        <div class="flex justify-end gap-2.5 mt-1">
+          <button type="button" id="btnCancelDelete"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="button" id="btnConfirmDelete"
+            class="px-[18px] py-2 rounded-full bg-danger text-cream text-xs font-bold hover:bg-danger-hover transition">
+            Delete showtime
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast notifikasi -->
+  <div id="adminToast"
+    class="hidden fixed right-6 bottom-6 px-[18px] py-3 rounded-xl bg-cream-light border border-sand text-dark text-xs font-semibold shadow-cinepop inline-flex items-center gap-2 z-[120]">
+    <i class="fa-regular fa-circle-check text-panel"></i>
+    <span id="adminToastText"></span>
+  </div>
+
+  <!-- footer diisi oleh layout.js -->
+  <footer class="footer" id="footer"></footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/showtimes.js"></script>
+</body>
+
+</html>
