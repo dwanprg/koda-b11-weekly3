@@ -9,7 +9,27 @@ function el(tag, className, text) {
 }
 
 function formatRupiah(num) {
-  return "Rp " + num.toLocaleString("id-ID")
+  return "Rp " + Number(num || 0).toLocaleString("id-ID")
+}
+
+// encode payload tiket ke Base64 (btoa)
+function encodeTicketToken(booking) {
+  const payload = JSON.stringify({
+    code: booking.bookingCode || booking.code,
+    movie: booking.movieTitle,
+    seats: booking.seats,
+    date: booking.showDate || booking.date,
+  })
+  return btoa(payload)
+}
+
+// decode payload tiket dari Base64 (atob)
+function decodeTicketToken(token) {
+  try {
+    return JSON.parse(atob(token))
+  } catch {
+    return null
+  }
 }
 
 // cari jadwal terdekat dan harga paling murah dari showtimes
@@ -42,7 +62,6 @@ function createMovieCard(movie, genreMap, showtimes) {
   )
 
   const body = el("div", "movie-body")
-  // tampilkan max 2 genre, sisanya ditulis +n
   const genreList = el("div", "genre-list")
   const ids = movie.genre_ids || []
   ids.slice(0, 2).forEach((id) => genreList.append(el("span", "genre-pill", genreMap[id] || "Movie")))
@@ -58,7 +77,6 @@ function createMovieCard(movie, genreMap, showtimes) {
   const priceWrap = el("div", "movie-price")
   priceWrap.append(el("span", "price-label", "FROM"), el("span", "price-val", formatRupiah(price)))
 
-  // arahkan ke detail kosong kalau belum ada jadwal
   const link = el("a", "btn-ticket", "Get tickets →")
   link.href = `movie-detail.html?id=${movie.id}`
 
