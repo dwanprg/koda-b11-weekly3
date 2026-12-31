@@ -40,6 +40,7 @@ function showToast(message) {
 function updateSidebarBadges() {
   const map = {
     "badge-movies": STORAGE_KEYS.movies,
+    "badge-categories": STORAGE_KEYS.categories || "cinepop_categories",
     "badge-studios": STORAGE_KEYS.studios,
     "badge-schedules": STORAGE_KEYS.showtimes,
     "badge-promos": STORAGE_KEYS.promos,
@@ -262,4 +263,17 @@ confirmDeleteBtn.addEventListener("click", () => {
   showToast("Studio deleted.")
 })
 
-renderTable()
+function initStudios() {
+  const user = getCurrentUser()
+  if (!user) {
+    window.location.href = "../login.html"
+    return
+  }
+  if (user.role !== "admin") {
+    window.location.href = "../index.html"
+    return
+  }
+  renderTable()
+}
+
+initStudios()
