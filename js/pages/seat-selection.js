@@ -13,7 +13,6 @@ const orderRows = orderCard.querySelectorAll(".order-row")
 const totalVal = orderCard.querySelector(".total-val")
 const promoForm = orderCard.querySelector(".promo-form")
 const promoInput = orderCard.querySelector(".promo-input")
-const promoChips = orderCard.querySelectorAll(".promo-chip")
 const promoSuggestions = orderCard.querySelector(".promo-suggestions")
 const continueBtn = orderCard.querySelector(".btn-continue")
 
@@ -335,11 +334,6 @@ if (promoForm) {
     applyPromo(promoInput.value)
   })
 }
-
-// klik chip promo
-promoChips.forEach((chip) => {
-  chip.addEventListener("click", () => applyPromo(chip.textContent))
-})
 
 // lanjut ke payment.html sambil simpan draft booking ke localStorage
 if (continueBtn) {
