@@ -52,7 +52,7 @@ body {
 }
 
 .hidden {
-  display: none !important;
+  display: none;
 }
 
 /* poster backgrounds */
