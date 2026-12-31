@@ -64,3 +64,9 @@ async function initHomePage() {
 }
 
 initHomePage()
+
+if (typeof require === "function") {
+  require(["js/amd-helper"], (helper) => {
+    console.log(helper.getGreeting())
+  })
+}
