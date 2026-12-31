@@ -44,10 +44,10 @@ function getUserBookings() {
 function updateStats(bookings) {
   if (!ticketsStats) return
   const total = bookings.length
-  const confirmed = bookings.filter((b) => b.status !== "Cancelled").length
-  const cancelled = bookings.filter((b) => b.status === "Cancelled").length
+  const confirmed = bookings.filter((b) => !isCancelledStatus(b.status)).length
+  const cancelled = bookings.filter((b) => isCancelledStatus(b.status)).length
   const spent = bookings
-    .filter((b) => b.status !== "Cancelled")
+    .filter((b) => !isCancelledStatus(b.status))
     .reduce((sum, b) => sum + (b.total || 0), 0)
 
   ticketsStats.textContent = `${total} bookings · ${confirmed} confirmed · ${cancelled} cancelled · ${formatRupiah(spent)} spent`
@@ -121,8 +121,8 @@ function renderTickets() {
   updateStats(bookings)
 
   const filtered = bookings.filter((b) => {
-    if (activeFilter === "confirmed") return b.status !== "Cancelled"
-    if (activeFilter === "cancelled") return b.status === "Cancelled"
+    if (activeFilter === "confirmed") return !isCancelledStatus(b.status)
+    if (activeFilter === "cancelled") return isCancelledStatus(b.status)
     return true
   })
 
