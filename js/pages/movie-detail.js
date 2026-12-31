@@ -230,7 +230,7 @@ async function initMovieDetail() {
 
   const showtimes = getData(STORAGE_KEYS.showtimes)
   const studios = getData(STORAGE_KEYS.studios)
-  const movieShowtimes = showtimes.filter((s) => s.movieId === movieId)
+  const movieShowtimes = showtimes.filter((s) => String(s.movieId) === String(movieId))
 
   try {
     const [movie, nowPlayingRes] = await Promise.all([

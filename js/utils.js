@@ -14,7 +14,7 @@ function formatRupiah(num) {
 
 // cari jadwal terdekat dan harga paling murah dari showtimes
 function getShowtimeInfo(movieId, showtimes) {
-  const list = showtimes.filter((item) => item.movieId === movieId)
+  const list = showtimes.filter((item) => String(item.movieId) === String(movieId))
   if (list.length === 0) {
     return { hasShowtime: false, nextLabel: "No showtimes yet", minPrice: null }
   }

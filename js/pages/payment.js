@@ -269,7 +269,7 @@ if (confirmBtn) {
 
     // tandai kursi jadi booked
     const showtimes = getData(STORAGE_KEYS.showtimes) || []
-    const stIndex = showtimes.findIndex((s) => s.id === draftBooking.showtimeId)
+    const stIndex = showtimes.findIndex((s) => String(s.id) === String(draftBooking.showtimeId))
     if (stIndex !== -1) {
       const existing = showtimes[stIndex].bookedSeats || []
       showtimes[stIndex].bookedSeats = Array.from(new Set([...existing, ...draftBooking.seats]))
