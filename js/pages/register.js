@@ -101,6 +101,7 @@ registerForm.addEventListener("submit", (e) => {
     email,
     password,
     role: "user",
+    createdAt: new Date().toISOString(),
   })
 
   localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users))
