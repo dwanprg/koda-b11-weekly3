@@ -2,223 +2,146 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — CinePop Admin</title>
+
+  <!-- icon & font -->
   <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/admin.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Cascadia+Mono:ital,wght@0,200..700;1,200..700&family=Space+Grotesk:wght@300..700&display=swap"
-    rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cascadia+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- style global & Tailwind -->
+  <link rel="stylesheet" href="../css/style.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../js/tailwind-config.js"></script>
-  <title>CinePop - Users</title>
 </head>
 
-<body>
-  <div class="container">
+<body class="bg-dark text-cream font-body min-h-screen flex flex-col">
+  <!-- navbar diisi oleh layout.js -->
+  <header class="navbar" id="navbar"></header>
 
-    <!-- navbar -->
-    <header class="navbar">
-      <a href="../index.html" class="logo">
-        <div class="logo-box">
-          <img src="../assets/images/logo.png" alt="CinePop Logo">
-        </div>
-        <span class="brand-name">CinePop</span>
-      </a>
+  <!-- layout utama admin -->
+  <div
+    class="w-[92%] max-w-[1265px] mx-auto mt-7 mb-[72px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-6 items-start flex-1">
+    <!-- sidebar -->
+    <aside class="bg-panel border border-border-light rounded-[20px] px-3.5 py-5 flex flex-col gap-[18px]">
+      <div class="px-2.5 flex flex-col gap-0.5">
+        <span class="text-[10px] font-bold tracking-[0.8px] text-muted">BOX OFFICE</span>
+        <span class="font-display text-xl font-extrabold text-cream">CinePop</span>
+      </div>
 
-      <nav class="nav-links">
-        <a href="../index.html#now-showing" class="nav-item">
-          <i class="fa-solid fa-film"></i> Now Showing
+      <nav class="sidebar-nav flex flex-col gap-1">
+        <a href="dashboard.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-gauge w-4 text-center"></i>
+            Dashboard</span>
         </a>
-        <a href="../movies.html" class="nav-item">
-          <i class="fa-solid fa-magnifying-glass"></i> Search movies
+        <a href="movies.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-film w-4 text-center"></i> Movies</span>
+          <span id="badge-movies"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
         </a>
-        <a href="dashboard.html" class="nav-pill active">
-          <i class="fa-solid fa-gauge"></i> Admin panel
+        <a href="categories.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-layer-group w-4 text-center"></i>
+            Categories</span>
+          <span id="badge-categories"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
         </a>
-        <div class="admin-user-pill">
-          <span class="admin-avatar">A</span>
-          <div class="admin-user-meta">
-            <span class="admin-user-name">Administrator</span>
-            <span class="admin-user-role">ADMIN</span>
-          </div>
-          <i class="fa-solid fa-chevron-down admin-chevron"></i>
-        </div>
+        <a href="studios.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-door-open w-4 text-center"></i>
+            Studios</span>
+          <span id="badge-studios"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="showtimes.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-regular fa-calendar w-4 text-center"></i>
+            Schedules</span>
+          <span id="badge-showtimes"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="promos.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-percent w-4 text-center"></i>
+            Promos</span>
+          <span id="badge-promos"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="bookings.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-ticket w-4 text-center"></i>
+            Bookings</span>
+          <span id="badge-bookings"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="users.html"
+          class="sidebar-link active flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-bold bg-accent text-footer transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i> Users</span>
+          <span id="badge-users"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-footer font-mono text-[10px] font-bold text-center">0</span>
+        </a>
       </nav>
-    </header>
 
-    <!-- admin layout -->
-    <div class="admin-layout">
-      <!-- sidebar -->
-      <aside class="admin-sidebar">
-        <div class="sidebar-brand">
-          <span class="sidebar-eyebrow">BOX OFFICE</span>
-          <h2 class="sidebar-title">CinePop</h2>
-        </div>
+      <div class="pt-3 px-2.5 border-t border-border-light text-[11px] text-muted inline-flex items-center gap-2">
+        <i class="fa-solid fa-circle-dot text-sand text-[10px]"></i>
+        <span>Signed in as admin</span>
+      </div>
+    </aside>
 
-        <nav class="sidebar-nav" aria-label="Admin navigation">
-          <a href="dashboard.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-gauge"></i> Dashboard</span>
-          </a>
-          <a href="movies.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-film"></i> Movies</span>
-            <span class="sidebar-badge">51</span>
-          </a>
-          <a href="categories.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-layer-group"></i> Categories</span>
-            <span class="sidebar-badge">10</span>
-          </a>
-          <a href="studios.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-door-open"></i> Studios</span>
-            <span class="sidebar-badge">2</span>
-          </a>
-          <a href="showtimes.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-regular fa-calendar"></i> Schedules</span>
-            <span class="sidebar-badge">42</span>
-          </a>
-          <a href="promos.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-percent"></i> Promos</span>
-            <span class="sidebar-badge">3</span>
-          </a>
-          <a href="bookings.html" class="sidebar-link">
-            <span class="sidebar-link-left"><i class="fa-solid fa-ticket"></i> Bookings</span>
-            <span class="sidebar-badge">4</span>
-          </a>
-          <a href="users.html" class="sidebar-link active">
-            <span class="sidebar-link-left"><i class="fa-solid fa-users"></i> Users</span>
-            <span class="sidebar-badge">2</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-footer">
-          <i class="fa-solid fa-circle-dot"></i> Signed in as admin
-        </div>
-      </aside>
-
-      <!-- main content -->
-      <main class="admin-main">
-        <!-- header -->
-        <div class="admin-page-header">
-          <div>
-            <h1 class="admin-page-title">Users</h1>
-            <p class="admin-page-sub">Accounts registered in this browser. Passwords are stored as hashes and are never
-              shown
-              here.</p>
-          </div>
-        </div>
-
-        <!-- all accounts table -->
-        <section class="admin-card">
-          <div class="admin-card-header">
-            <div>
-              <h2 class="admin-card-title">All accounts</h2>
-              <p class="admin-card-sub">2 accounts &middot; 1 customer &middot; 1 admin</p>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>USER</th>
-                  <th>ROLE</th>
-                  <th>JOINED</th>
-                  <th>BOOKINGS</th>
-                  <th>CONFIRMED SPEND</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <div class="movie-cell">
-                      <span class="table-avatar admin">A</span>
-                      <div>
-                        <p class="cell-title">Administrator <span class="you-label">(you)</span></p>
-                        <p class="cell-sub">admin@cinepop.net</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <span class="role-badge admin">
-                      <i class="fa-solid fa-shield-halved"></i> Admin
-                    </span>
-                  </td>
-                  <td class="cell-title">Thu, 17 Dec 2026</td>
-                  <td class="cell-sub">No bookings yet</td>
-                  <td class="cell-mono">Rp 0</td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <div class="movie-cell">
-                      <span class="table-avatar customer">B</span>
-                      <div>
-                        <p class="cell-title">Bruce</p>
-                        <p class="cell-sub">bruce@cinepop.net</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <span class="role-badge customer">
-                      <i class="fa-regular fa-user"></i> Customer
-                    </span>
-                  </td>
-                  <td class="cell-title">Thu, 17 Dec 2026</td>
-                  <td>
-                    <p class="cell-title">4 bookings</p>
-                    <p class="cell-sub">4 confirmed &middot; 9 seats</p>
-                  </td>
-                  <td class="cell-mono">Rp 362.000</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-    </div>
-    <!-- footer -->
-    <footer class="footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../index.html" class="logo">
-            <div class="logo-box">
-              <img src="../assets/images/logo.png" alt="CinePop Logo">
-            </div>
-            <span class="brand-name">CinePop</span>
-          </a>
-          <p>Pick tonight’s movie, choose your seat, and walk in with a ticket already in your pocket.</p>
-        </div>
-
-        <div class="footer-links">
-          <div class="footer-col">
-            <h3>EXPLORE</h3>
-            <ul>
-              <li><a href="../index.html#now-showing">Now Showing</a></li>
-              <li><a href="../movies.html">Browse all movies</a></li>
-              <li><a href="dashboard.html">Admin dashboard</a></li>
-              <li><a href="bookings.html">Bookings</a></li>
-              <li><a href="../user/profile.html">Profile</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>BOX OFFICE</h3>
-            <ul>
-              <li><a href="dashboard.html">Admin panel</a></li>
-              <li><a href="showtimes.html">Schedules</a></li>
-            </ul>
-          </div>
-        </div>
+    <!-- konten utama -->
+    <main class="flex flex-col gap-5 min-w-0">
+      <div>
+        <h1 class="font-display text-[34px] font-extrabold text-cream leading-[1.1]">Users</h1>
+        <p class="text-[13px] text-muted mt-1">
+          Accounts registered in this browser. Passwords are stored as hashes and are never shown here.
+        </p>
       </div>
 
-      <div class="footer-bottom">
-        <p>&copy; 2026 CinePop.</p>
-      </div>
-    </footer>
+      <!-- card tabel akun -->
+      <section class="bg-cream text-dark rounded-[20px] p-5 flex flex-col gap-4 min-w-0">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-dark">All accounts</h2>
+          <p id="usersSummary" class="text-xs text-dark-muted">0 accounts · 0 customers · 0 admins</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-border-dark">
+          <table class="w-full border-collapse min-w-[700px]">
+            <thead>
+              <tr
+                class="bg-sand/70 border-b border-border-dark text-left text-[10px] font-bold tracking-[0.6px] text-dark-muted">
+                <th class="py-2.5 px-4">USER</th>
+                <th class="py-2.5 px-4">ROLE</th>
+                <th class="py-2.5 px-4">JOINED</th>
+                <th class="py-2.5 px-4">BOOKINGS</th>
+                <th class="py-2.5 px-4">CONFIRMED SPEND</th>
+              </tr>
+            </thead>
+            <!-- diisi oleh admin-users.js -->
+            <tbody id="usersBody" class="bg-cream-light/60"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <!-- footer diisi oleh layout.js -->
+  <footer class="footer" id="footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- library: jQuery & Moment.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+  <script src="../js/pages/admin-users.js"></script>
 </body>
 
 </html>
