@@ -172,17 +172,12 @@ async function loadMovies() {
     }
     const responses = await Promise.all(requests)
 
-    // gabungkan semua hasil dan buang film yang id-nya dobel
-    const seen = new Set()
-    const combined = []
-    responses.forEach((res) => {
-      ; (res.results || []).forEach((movie) => {
-        if (!seen.has(movie.id)) {
-          seen.add(movie.id)
-          combined.push(movie)
-        }
-      })
-    })
+    // gabungkan semua hasil dan buang film yang id-nya dobel (pakai Lodash _.uniqBy)
+    const flatMovies = responses.flatMap((res) => res.results || [])
+    const combined =
+      typeof _ !== "undefined"
+        ? _.uniqBy(flatMovies, "id")
+        : flatMovies.filter((movie, index, arr) => arr.findIndex((m) => m.id === movie.id) === index)
 
     rawMovies = await attachDetails(combined)
     applyFiltersAndRender(true)
@@ -218,6 +213,31 @@ async function initMoviesPage() {
     ;[ageRatingSelect, runtimeSelect, availabilitySelect, maxPriceSelect, sortBySelect].forEach((sel) => {
       sel?.addEventListener("change", () => applyFiltersAndRender(true))
     })
+
+  // tombol Clear filters: reset semua input & picu change lewat dispatchEvent
+  const clearBtn = document.querySelector(".movies-page-header .btn-outline")
+  clearBtn?.addEventListener("click", (e) => {
+    e.preventDefault()
+    currentQuery = ""
+    selectedGenres = []
+
+    if (searchInput) searchInput.value = ""
+    if (ageRatingSelect) ageRatingSelect.value = "all"
+    if (runtimeSelect) runtimeSelect.value = "any"
+    if (availabilitySelect) availabilitySelect.value = "any"
+    if (maxPriceSelect) maxPriceSelect.value = "any"
+    if (sortBySelect) {
+      sortBySelect.value = "featured"
+      sortBySelect.dispatchEvent(new Event("change"))
+    }
+
+    genreButtons.forEach((b) => {
+      const bLabel = b.textContent.trim().toLowerCase()
+      b.classList.toggle("active", bLabel === "all genres")
+    })
+
+    loadMovies()
+  })
 
   try {
     const { genres = [] } = await fetchGenres()
