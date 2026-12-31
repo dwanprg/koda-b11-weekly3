@@ -42,7 +42,7 @@ function updateSidebarBadges() {
     "badge-movies": STORAGE_KEYS.movies,
     "badge-categories": STORAGE_KEYS.categories || "cinepop_categories",
     "badge-studios": STORAGE_KEYS.studios,
-    "badge-schedules": STORAGE_KEYS.showtimes,
+    "badge-showtimes": STORAGE_KEYS.showtimes,
     "badge-promos": STORAGE_KEYS.promos,
     "badge-bookings": STORAGE_KEYS.bookings,
     "badge-users": STORAGE_KEYS.users,

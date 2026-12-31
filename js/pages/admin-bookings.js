@@ -422,10 +422,25 @@ $bookingsBody.on("click", ".btn-cancel", function () {
 // konfirmasi cancel booking
 $("#btnConfirmCancel").on("click", () => {
   if (cancellingId === null) return
-  const updated = getBookings().map((b) =>
-    String(b.id) === String(cancellingId) ? { ...b, status: "cancelled" } : b
+  const allBookings = getBookings()
+  const target = allBookings.find((b) => String(b.id) === String(cancellingId))
+
+  const updated = allBookings.map((b) =>
+    String(b.id) === String(cancellingId) ? { ...b, status: "Cancelled" } : b
   )
   saveData(BOOKINGS_KEY, updated)
+
+  // lepaskan kembali kursi di jadwal tayang terkait
+  if (target && target.showtimeId && Array.isArray(target.seats)) {
+    const showtimes = getData(STORAGE_KEYS.showtimes) || []
+    const stIndex = showtimes.findIndex((s) => String(s.id) === String(target.showtimeId))
+    if (stIndex !== -1) {
+      const existing = showtimes[stIndex].bookedSeats || []
+      showtimes[stIndex].bookedSeats = existing.filter((seat) => !target.seats.includes(seat))
+      saveData(STORAGE_KEYS.showtimes, showtimes)
+    }
+  }
+
   closeCancelModal()
   renderBookings()
   showToast("Booking cancelled.")

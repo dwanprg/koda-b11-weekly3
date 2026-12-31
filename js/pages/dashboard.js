@@ -15,6 +15,11 @@ const statCards = document.querySelectorAll(".stats-grid .admin-stat-card")
 const upcomingBody = document.querySelector(".dashboard-grid .admin-table tbody")
 const topMoviesList = document.querySelector(".top-movies-list")
 const allTables = document.querySelectorAll(".admin-main .admin-table tbody")
+
+function isCancelledStatus(status) {
+  return String(status || "").toLowerCase() === "cancelled"
+}
+
 const recentBody = allTables[allTables.length - 1]
 
 // cek hari ini
@@ -122,7 +127,7 @@ function renderStatCard(card, value, metaIcon, metaText) {
 
 // render 4 kartu statistik
 function renderStats(data) {
-  const confirmedBookings = data.bookings.filter((b) => b.status !== "Cancelled")
+  const confirmedBookings = data.bookings.filter((b) => !isCancelledStatus(b.status))
   const revenue = confirmedBookings.reduce((sum, b) => sum + (b.total || 0), 0)
   const ticketsSold = confirmedBookings.reduce((sum, b) => sum + (b.seats ? b.seats.length : 0), 0)
   const uniqueMovies = new Set(confirmedBookings.map((b) => b.movieTitle)).size
@@ -221,7 +226,7 @@ function renderTopMovies(bookings, movies) {
 
   const map = new Map()
   bookings
-    .filter((b) => b.status !== "Cancelled")
+    .filter((b) => !isCancelledStatus(b.status))
     .forEach((b) => {
       const title = b.movieTitle || "Untitled"
       const current = map.get(title) || {
@@ -287,8 +292,8 @@ function renderRecentBookings(bookings, users) {
   }
 
   latest.forEach((b) => {
-    const user = users.find((u) => (u.id && u.id === b.userId) || u.email === b.userId)
-    const isCancelled = b.status === "Cancelled"
+    const user = users.find((u) => (u.id && u.id === b.userId) || u.email === b.userId || u.email === b.customerEmail)
+    const isCancelled = isCancelledStatus(b.status)
     const seats = b.seats || []
 
     const tr = el("tr")
@@ -296,8 +301,8 @@ function renderRecentBookings(bookings, users) {
     // customer
     const tdCustomer = el("td")
     tdCustomer.append(
-      el("p", "cell-title", user?.fullname || user?.name || b.userName || "Customer"),
-      el("p", "cell-sub", user?.email || b.userEmail || b.userId || "-")
+      el("p", "cell-title", user?.fullname || user?.name || b.customerName || b.userName || "Customer"),
+      el("p", "cell-sub", user?.email || b.customerEmail || b.userEmail || b.userId || "-")
     )
 
     // kursi
@@ -317,7 +322,7 @@ function renderRecentBookings(bookings, users) {
     tdStatus.append(badge)
 
     tr.append(
-      el("td", "cell-mono", b.bookingCode || "-"),
+      el("td", "cell-mono", b.bookingCode || b.code || "-"),
       tdCustomer,
       el("td", "", b.movieTitle || "-"),
       tdSeats,
