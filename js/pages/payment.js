@@ -188,8 +188,14 @@ function renderConfirmedView(booking) {
   codeLabel.append(el("i", "fa-solid fa-tag"), " BOOKING CODE")
   codeGroup.append(codeLabel, el("p", "dt-code", booking.bookingCode))
 
+  // pakai cloneNode(true) dari 1 template tag kursi
   const seatTags = el("div", "selected-seats")
-  booking.seats.forEach((seat) => seatTags.append(el("span", "seat-tag", seat)))
+  const seatTemplate = el("span", "seat-tag")
+  booking.seats.forEach((seat) => {
+    const tag = seatTemplate.cloneNode(true)
+    tag.textContent = seat
+    seatTags.append(tag)
+  })
 
   const dtGrid = el("div", "dt-grid")
   dtGrid.append(
@@ -296,6 +302,8 @@ if (confirmBtn) {
       bookedAt: new Date().toISOString().slice(0, 10),
       createdAt: new Date().toISOString(),
     }
+
+    newBooking.ticketToken = encodeTicketToken(newBooking)
 
     const bookings = getData(BOOKINGS_KEY) || []
     bookings.unshift(newBooking)
