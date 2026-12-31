@@ -162,7 +162,7 @@ function renderUpcomingShowtimes(showtimes, studios, movies, bookings) {
 
   upcoming.forEach((st) => {
     const studio = studios.find((s) => s.id === st.studioId)
-    const capacity = st.totalSeats || studio?.capacity || 60
+    const capacity = Number(studio?.capacity) || (Number(studio?.rows) * Number(studio?.cols)) || 60
     const booked = st.bookedSeats ? st.bookedSeats.length : 0
     const pct = Math.min(100, Math.round((booked / capacity) * 100))
 
