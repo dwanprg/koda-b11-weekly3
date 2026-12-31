@@ -20,9 +20,30 @@ const continueBtn = orderCard.querySelector(".btn-continue")
 const MAX_SEATS = 8
 
 // daftar kode promo yang tersedia
-const PROMOS = {
-  POPCORN10: { type: "percent", value: 10 },
-  HEMAT15: { type: "flat", value: 15000 },
+function getActivePromos() {
+  const list = getData(STORAGE_KEYS.promos) || []
+  return list.filter((p) => p.active !== false && p.code)
+}
+
+function findPromo(code) {
+  return getActivePromos().find((p) => p.code.toUpperCase() === code) || null
+}
+
+function renderPromoChips() {
+  if (!promoSuggestions) return
+  promoSuggestions.textContent = ""
+  const promos = getActivePromos()
+  if (!promos.length) return
+
+  promoSuggestions.append(el("span", "promo-label", "Try:"))
+  promos.slice(0, 3).forEach((p) => {
+    const chip = el("button", "promo-chip")
+    chip.type = "button"
+    const icon = p.discountPercent ? "fa-solid fa-percent" : "fa-solid fa-tag"
+    chip.append(el("i", icon), ` ${p.code.toUpperCase()}`)
+    chip.addEventListener("click", () => applyPromo(p.code))
+    promoSuggestions.append(chip)
+  })
 }
 
 // state halaman
@@ -48,9 +69,13 @@ function showToast(message) {
 
 // hitung diskon berdasarkan tipe promo (persen atau nominal tetap)
 function calculateDiscount(subtotal) {
-  if (!appliedPromoCode || !PROMOS[appliedPromoCode]) return 0
-  const promo = PROMOS[appliedPromoCode]
-  const raw = promo.type === "percent" ? Math.round((subtotal * promo.value) / 100) : promo.value
+  if (!appliedPromoCode) return 0
+  const promo = findPromo(appliedPromoCode)
+  if (!promo) return 0
+
+  const raw = promo.discountPercent
+    ? Math.round((subtotal * Number(promo.discountPercent)) / 100)
+    : Number(promo.discountAmount) || 0
   return Math.min(subtotal, raw)
 }
 
@@ -127,30 +152,45 @@ function updateMovieSummary() {
 function syncSeatMap() {
   if (!seatGrid) return
   const booked = currentShowtime.bookedSeats || []
+  const rows = Number(currentStudio?.rows) || 6
+  const cols = Number(currentStudio?.cols) || 10
+  const aisleAfter = Number(currentStudio?.aisleAfter) || 0
 
-  seatGrid.querySelectorAll(".seat-row").forEach((rowEl) => {
-    const rowLabel = rowEl.querySelector(".row-label")?.textContent.trim()
-    const buttons = rowEl.querySelectorAll(".seat-btn")
+  seatGrid.replaceChildren()
 
-    buttons.forEach((btn, idx) => {
-      const col = idx + 1
-      const seatId = `${rowLabel}${col}`
-      btn.dataset.seat = seatId
+  for (let r = 0; r < rows; r++) {
+    const rowLabel = String.fromCharCode(65 + r)
+    const rowEl = el("div", "seat-row")
+    rowEl.append(el("span", "row-label", rowLabel))
 
-      // reset status bawaan dari HTML statis (misal A5 & A6)
-      btn.classList.remove("taken", "selected")
-      btn.disabled = false
-      btn.textContent = ""
+    const hasAisle = aisleAfter > 0 && aisleAfter < cols
+    const splitAt = hasAisle ? aisleAfter : cols
 
-      if (booked.includes(seatId)) {
-        btn.classList.add("taken")
-        btn.disabled = true
-        btn.append(el("i", "fa-solid fa-xmark"))
-      } else {
-        btn.textContent = String(col)
+    const makeGroup = (startCol, endCol) => {
+      const group = el("div", "seat-group")
+      for (let c = startCol; c <= endCol; c++) {
+        const seatId = `${rowLabel}${c}`
+        const btn = el("button", "seat-btn")
+        btn.type = "button"
+        btn.dataset.seat = seatId
+
+        if (booked.includes(seatId)) {
+          btn.classList.add("taken")
+          btn.disabled = true
+          btn.append(el("i", "fa-solid fa-xmark"))
+        } else {
+          btn.textContent = String(c)
+        }
+        group.append(btn)
       }
-    })
-  })
+      return group
+    }
+
+    rowEl.append(makeGroup(1, splitAt))
+    if (hasAisle) rowEl.append(makeGroup(splitAt + 1, cols))
+
+    seatGrid.append(rowEl)
+  }
 }
 
 // update sidebar order & tambahkan elemen dinamis (.selected-seats dan .promo-applied)
@@ -242,8 +282,8 @@ function applyPromo(rawCode) {
   const code = (rawCode || "").trim().toUpperCase()
   if (!code) return
 
-  if (!PROMOS[code]) {
-    showToast(`Promo "${code}" is invalid.`)
+  if (!findPromo(code)) {
+    showToast(`Promo "${code}" is invalid or inactive.`)
     return
   }
 
@@ -330,21 +370,22 @@ async function initSeatSelection() {
     return
   }
 
-  const showtimeId = Number(new URLSearchParams(window.location.search).get("showtimeId"))
+  const showtimeId = new URLSearchParams(window.location.search).get("showtimeId")
   const showtimes = getData(STORAGE_KEYS.showtimes)
   const studios = getData(STORAGE_KEYS.studios)
 
-  currentShowtime = showtimes.find((s) => s.id === showtimeId)
+  currentShowtime = showtimes.find((s) => String(s.id) === String(showtimeId))
   if (!currentShowtime) {
     if (summaryTitle) summaryTitle.textContent = "Showtime not found."
     return
   }
 
-  currentStudio = studios.find((st) => st.id === currentShowtime.studioId)
+  currentStudio = studios.find((st) => String(st.id) === String(currentShowtime.studioId))
 
   try {
     currentMovie = await fetchMovieDetail(currentShowtime.movieId)
     document.title = `CinePop - Select Seats (${currentMovie.title})`
+    renderPromoChips()
     updateMovieSummary()
     syncSeatMap()
     updateOrderSidebar()
