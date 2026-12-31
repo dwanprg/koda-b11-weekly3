@@ -100,7 +100,7 @@ function renderNavbar() {
 
   const nav = el(
     "nav",
-    "nav-links hidden md:flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3 absolute md:static top-full left-0 right-0 p-4 md:p-0 bg-panel md:bg-transparent border-b border-border-light md:border-none z-50"
+    "nav-links hidden md:flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-4 absolute md:static top-full left-0 right-0 p-4 md:p-0 bg-[var(--bg-panel)] md:bg-transparent border-b border-[var(--border-light)] md:border-none z-50 shadow-lg md:shadow-none"
   )
   const isNowShowingActive =
     pageName === "index.html" || pageName === "seat-selection.html"
@@ -135,7 +135,7 @@ function renderNavbar() {
   // tombol hamburger khusus mobile (Tailwind)
   const toggleBtn = el(
     "button",
-    "inline-flex md:hidden w-[38px] h-[38px] rounded-[10px] border border-border-light bg-panel text-cream text-base items-center justify-center cursor-pointer"
+    "inline-flex md:hidden w-[38px] h-[38px] rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-panel)] text-[var(--cream)] text-base items-center justify-center cursor-pointer"
   )
   toggleBtn.type = "button"
   toggleBtn.setAttribute("aria-label", "Toggle menu")
