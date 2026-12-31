@@ -165,6 +165,7 @@ CinePop/
 │   ├── config.js               # Konfigurasi API TMDb (diabaikan oleh git)
 │   ├── storage.js              # Helper localStorage & seed data
 │   ├── api.js                  # Semua fungsi fetch TMDb
+│   ├── amd-helper.js           # Modul AMD untuk penerapan RequireJS
 │   ├── tailwind-config.js      # Konfigurasi tema Tailwind CSS
 │   ├── utils.js                # Helper bersama (el, formatRupiah, getShowtimeInfo, createMovieCard)
 │   ├── layout.js               # Render navbar & footer dinamis
