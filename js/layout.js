@@ -85,8 +85,7 @@ function renderNavbar() {
   const navbar = document.querySelector(".navbar")
   if (!navbar) return
 
-  navbar.textContent = ""
-  navbar.append(createLogo())
+  navbar.replaceChildren(createLogo())
 
   // di halaman login/register cuma tampil tombol back
   if (pageName === "login.html" || pageName === "register.html") {
@@ -100,6 +99,7 @@ function renderNavbar() {
   const nav = el("nav", "nav-links")
   const isNowShowingActive =
     pageName === "index.html" || pageName === "seat-selection.html"
+  const isAdminPage = window.location.pathname.includes("/admin/")
 
   nav.append(
     createNavLink(`${base}index.html#now-showing`, "fa-solid fa-film", "Now Showing", isNowShowingActive),
@@ -107,10 +107,17 @@ function renderNavbar() {
   )
 
   if (currentUser) {
-    nav.append(
-      createNavLink(`${base}user/tickets.html`, "fa-solid fa-ticket", "My Tickets", pageName === "tickets.html"),
-      createUserBadge(currentUser)
-    )
+    if (currentUser.role === "admin") {
+      nav.append(
+        createNavLink(`${base}admin/dashboard.html`, "fa-solid fa-table-columns", "Admin panel", isAdminPage)
+      )
+    } else {
+      nav.append(
+        createNavLink(`${base}user/tickets.html`, "fa-solid fa-ticket", "My Tickets", pageName === "tickets.html")
+      )
+    }
+
+    nav.append(createUserBadge(currentUser))
   } else {
     nav.append(createNavLink(`${base}login.html`, "fa-solid fa-right-to-bracket", "Log in", false))
 
