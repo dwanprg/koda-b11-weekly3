@@ -7,6 +7,7 @@ const STORAGE_KEYS = {
   users: "cinepop_users",
   bookings: "cinepop_bookings",
   currentUser: "cinepop_current_user",
+  categories: "cinepop_categories",
 }
 
 // data dummy awal saat pertama dibuka
