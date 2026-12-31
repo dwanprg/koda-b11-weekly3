@@ -13,8 +13,8 @@ const STORAGE_KEYS = {
 const SEED_DATA = {
   movies: [],
   studios: [
-    { id: 1, name: "Studio 1", rows: 5, cols: 8 },
-    { id: 2, name: "Studio 2", rows: 4, cols: 6 },
+    { id: 1, name: "Studio 1 - Popcorn Hall", rows: 8, cols: 12, aisleAfter: 6 },
+    { id: 2, name: "Studio 2 - Velvet Room", rows: 6, cols: 10, aisleAfter: 5 },
   ],
   // movieId di sesuaikan sama id film dari tmdb
   showtimes: [
