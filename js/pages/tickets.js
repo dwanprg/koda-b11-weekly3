@@ -299,12 +299,6 @@ if (modalBackdrop) {
     if (e.target === modalBackdrop) closeTicketModal()
   })
 }
-// tutup modal pakai tombol Escape
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modalBackdrop && !modalBackdrop.classList.contains("hidden")) {
-    closeTicketModal()
-  }
-})
 
 function initTickets() {
   activeUser = getCurrentUser()
