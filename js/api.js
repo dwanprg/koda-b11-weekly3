@@ -23,5 +23,8 @@ const fetchGenres = () =>
   fetchTmdb("/genre/movie/list", "Failed to capture the genre")
 
 // pakai gambar lokal kalau poster dari tmdb kosong
-const getPosterUrl = (path) =>
-  path ? `${API_CONFIG.imageUrl}${path}` : "assets/images/no-poster.jpeg"
+const getPosterUrl = (path) => {
+  if (path) return `${API_CONFIG.imageUrl}${path}`
+  const inSubfolder = /\/(user|admin)\//.test(window.location.pathname)
+  return inSubfolder ? "../assets/images/no-poster.jpeg" : "assets/images/no-poster.jpeg"
+}
