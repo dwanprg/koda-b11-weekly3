@@ -85,6 +85,8 @@ function renderNavbar() {
   const navbar = document.querySelector(".navbar")
   if (!navbar) return
 
+  // pastikan navbar bisa jadi acuan posisi dropdown mobile
+  navbar.classList.add("relative")
   navbar.replaceChildren(createLogo())
 
   // di halaman login/register cuma tampil tombol back
@@ -96,7 +98,10 @@ function renderNavbar() {
     return
   }
 
-  const nav = el("nav", "nav-links")
+  const nav = el(
+    "nav",
+    "nav-links hidden md:flex flex-col md:flex-row items-stretch md:items-center gap-2 md:gap-3 absolute md:static top-full left-0 right-0 p-4 md:p-0 bg-panel md:bg-transparent border-b border-border-light md:border-none z-50"
+  )
   const isNowShowingActive =
     pageName === "index.html" || pageName === "seat-selection.html"
   const isAdminPage = window.location.pathname.includes("/admin/")
@@ -127,7 +132,33 @@ function renderNavbar() {
     nav.append(registerLink)
   }
 
-  navbar.append(nav)
+  // tombol hamburger khusus mobile (Tailwind)
+  const toggleBtn = el(
+    "button",
+    "inline-flex md:hidden w-[38px] h-[38px] rounded-[10px] border border-border-light bg-panel text-cream text-base items-center justify-center cursor-pointer"
+  )
+  toggleBtn.type = "button"
+  toggleBtn.setAttribute("aria-label", "Toggle menu")
+  const toggleIcon = el("i", "fa-solid fa-bars")
+  toggleBtn.append(toggleIcon)
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation()
+    const isHidden = nav.classList.toggle("hidden")
+    nav.classList.toggle("flex", !isHidden)
+    toggleIcon.className = isHidden ? "fa-solid fa-bars" : "fa-solid fa-xmark"
+  })
+
+  // tutup menu kalau klik di luar navbar
+  document.addEventListener("click", (e) => {
+    if (!navbar.contains(e.target) && !nav.classList.contains("hidden")) {
+      nav.classList.add("hidden")
+      nav.classList.remove("flex")
+      toggleIcon.className = "fa-solid fa-bars"
+    }
+  })
+
+  navbar.append(toggleBtn, nav)
 }
 
 function createFooterCol(title, items) {
