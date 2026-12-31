@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promos — CinePop Admin</title>
+
+  <!-- icon & font -->
+  <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cascadia+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- style global & Tailwind -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind-config.js"></script>
+</head>
+
+<body class="bg-dark text-cream font-body min-h-screen flex flex-col">
+  <!-- navbar diisi oleh layout.js -->
+  <header class="navbar" id="navbar"></header>
+
+  <!-- layout utama admin -->
+  <div
+    class="w-[92%] max-w-[1265px] mx-auto mt-7 mb-[72px] grid grid-cols-1 md:grid-cols-[230px_1fr] gap-6 items-start flex-1">
+    <!-- sidebar -->
+    <aside class="bg-panel border border-border-light rounded-[20px] px-3.5 py-5 flex flex-col gap-[18px]">
+      <div class="px-2.5 flex flex-col gap-0.5">
+        <span class="text-[10px] font-bold tracking-[0.8px] text-muted">BOX OFFICE</span>
+        <span class="font-display text-xl font-extrabold text-cream">CinePop</span>
+      </div>
+
+      <nav class="sidebar-nav flex flex-col gap-1">
+        <a href="dashboard.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-gauge w-4 text-center"></i>
+            Dashboard</span>
+        </a>
+        <a href="movies.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-film w-4 text-center"></i> Movies</span>
+          <span id="badge-movies"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="categories.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-layer-group w-4 text-center"></i>
+            Categories</span>
+          <span id="badge-categories"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="studios.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-door-open w-4 text-center"></i>
+            Studios</span>
+          <span id="badge-studios"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="showtimes.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-regular fa-calendar w-4 text-center"></i>
+            Schedules</span>
+          <span id="badge-showtimes"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="promos.html"
+          class="sidebar-link active flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-bold bg-accent text-footer transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-percent w-4 text-center"></i>
+            Promos</span>
+          <span id="badge-promos"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-footer font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="bookings.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-ticket w-4 text-center"></i>
+            Bookings</span>
+          <span id="badge-bookings"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+        <a href="users.html"
+          class="sidebar-link flex justify-between items-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-muted hover:bg-dark hover:text-cream transition">
+          <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i> Users</span>
+          <span id="badge-users"
+            class="sidebar-badge min-w-[24px] px-2 py-0.5 rounded-full bg-glass text-cream font-mono text-[10px] font-bold text-center">0</span>
+        </a>
+      </nav>
+
+      <div class="pt-3 px-2.5 border-t border-border-light text-[11px] text-muted inline-flex items-center gap-2">
+        <i class="fa-solid fa-circle-dot text-sand text-[10px]"></i>
+        <span>Signed in as admin</span>
+      </div>
+    </aside>
+
+    <!-- konten utama -->
+    <main class="flex flex-col gap-5 min-w-0">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
+        <div>
+          <h1 class="font-display text-[34px] font-extrabold text-cream leading-[1.1]">Promos</h1>
+          <p class="text-[13px] text-muted mt-1">
+            Create discount codes, cap their value, and control when they can be redeemed.
+          </p>
+        </div>
+        <button type="button" id="btnAddPromo"
+          class="px-[18px] py-2.5 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream transition shrink-0">
+          <i class="fa-solid fa-plus"></i> Add promo
+        </button>
+      </div>
+
+      <!-- card tabel promo -->
+      <section class="bg-cream text-dark rounded-[20px] p-5 flex flex-col gap-4 min-w-0">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-dark">All promos</h2>
+          <p id="promoCount" class="text-xs text-dark-muted">0 codes configured</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-border-dark">
+          <table class="w-full border-collapse min-w-[760px]">
+            <thead>
+              <tr
+                class="bg-sand/70 border-b border-border-dark text-left text-[10px] font-bold tracking-[0.6px] text-dark-muted">
+                <th class="py-2.5 px-4">PROMO</th>
+                <th class="py-2.5 px-4">DISCOUNT</th>
+                <th class="py-2.5 px-4">VALIDITY</th>
+                <th class="py-2.5 px-4">USAGE</th>
+                <th class="py-2.5 px-4">ACTIONS</th>
+              </tr>
+            </thead>
+            <!-- diisi oleh admin-promos.js -->
+            <tbody id="promosBody" class="bg-cream-light/60"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- modal tambah / edit promo -->
+  <div id="promoModal" class="hidden fixed inset-0 p-5 bg-backdrop justify-center items-center z-[100]">
+    <div class="w-full max-w-[560px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 id="modalTitle" class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-solid fa-percent"></i> Add promo
+        </h2>
+        <button type="button" id="btnCloseModal" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="promoForm" class="px-[22px] py-5 flex flex-col gap-3.5 max-h-[82vh] overflow-y-auto">
+        <!-- Promo code & Discount type -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputCode" class="text-[11px] font-bold text-dark">Promo code</label>
+            <input type="text" id="inputCode" name="code" placeholder="E.G. POPCORN10" maxlength="20"
+              pattern="[A-Za-z0-9_-]{3,20}"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs uppercase placeholder:text-placeholder focus:outline-none focus:border-accent"
+              required />
+            <span class="text-[10px] text-dark-muted leading-tight">
+              3-20 characters: letters, numbers, dashes, underscores.
+            </span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputType" class="text-[11px] font-bold text-dark">Discount type</label>
+            <select id="inputType" name="type"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent">
+              <option value="percent">Percentage (%)</option>
+              <option value="fixed">Fixed amount (Rp)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-1.5">
+          <label for="inputDesc" class="text-[11px] font-bold text-dark">
+            Description <span class="font-normal text-dark-muted">optional, shown on promo chips</span>
+          </label>
+          <input type="text" id="inputDesc" name="description" placeholder="Leave blank to auto-generate"
+            class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs placeholder:text-placeholder focus:outline-none focus:border-accent" />
+        </div>
+
+        <!-- Discount value & Max cap -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputValue" id="labelValue" class="text-[11px] font-bold text-dark">Discount (%)</label>
+            <input type="number" id="inputValue" name="value" min="1" value="10"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent"
+              required />
+          </div>
+          <div id="maxCapWrap" class="flex flex-col gap-1.5">
+            <label for="inputMaxDiscount" class="text-[11px] font-bold text-dark">
+              Max discount cap (Rp) <span class="font-normal text-dark-muted">optional</span>
+            </label>
+            <input type="number" id="inputMaxDiscount" name="maxDiscount" min="0" value="20000" placeholder="No cap"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs placeholder:text-placeholder focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <!-- Minimum spend & Usage limit -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputMinSpend" class="text-[11px] font-bold text-dark">Minimum spend (Rp)</label>
+            <input type="number" id="inputMinSpend" name="minSpend" min="0" value="50000"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+            <span class="text-[10px] text-dark-muted">0 = no minimum.</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputUsageLimit" class="text-[11px] font-bold text-dark">
+              Usage limit <span class="font-normal text-dark-muted">optional</span>
+            </label>
+            <input type="number" id="inputUsageLimit" name="usageLimit" min="1" placeholder="Unlimited"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs placeholder:text-placeholder focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <!-- Valid from & Valid until -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="inputValidFrom" class="text-[11px] font-bold text-dark">
+              Valid from <span class="font-normal text-dark-muted">optional</span>
+            </label>
+            <input type="date" id="inputValidFrom" name="validFrom"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inputValidUntil" class="text-[11px] font-bold text-dark">
+              Valid until <span class="font-normal text-dark-muted">optional</span>
+            </label>
+            <input type="date" id="inputValidUntil" name="validUntil"
+              class="w-full h-[38px] px-3 rounded-[10px] border border-sand bg-cream-light text-dark text-xs focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <!-- live preview contoh potongan -->
+        <div
+          class="p-3 rounded-xl bg-success-bg/70 border-l-4 border-panel text-[11px] text-dark flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-panel mt-0.5 shrink-0"></i>
+          <p id="promoExampleText" class="leading-snug"></p>
+        </div>
+
+        <!-- tombol aksi -->
+        <div class="flex justify-end gap-2.5 pt-2 border-t border-border-dark">
+          <button type="button" id="btnCancelModal"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="submit" id="btnSavePromo"
+            class="px-[18px] py-2 rounded-full bg-accent text-footer text-xs font-bold inline-flex items-center gap-2 hover:bg-accent-hover hover:text-cream transition">
+            <i class="fa-regular fa-floppy-disk"></i> Create promo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal konfirmasi hapus -->
+  <div id="deleteModal" class="hidden fixed inset-0 p-5 bg-backdrop justify-center items-center z-[100]">
+    <div class="w-full max-w-[440px] rounded-[20px] bg-cream text-dark shadow-cinepop overflow-hidden">
+      <div class="px-[22px] py-4 border-b border-border-dark flex justify-between items-center">
+        <h2 class="font-display text-lg font-extrabold text-dark inline-flex items-center gap-2">
+          <i class="fa-regular fa-trash-can"></i> Delete promo?
+        </h2>
+        <button type="button" id="btnCloseDelete" aria-label="Close"
+          class="w-[30px] h-[30px] rounded-full bg-sand text-dark flex justify-center items-center hover:bg-sand-hover transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="px-[22px] py-5 flex flex-col gap-4">
+        <p id="deleteDesc" class="text-xs leading-relaxed text-dark-muted"></p>
+        <div class="flex justify-end gap-2.5">
+          <button type="button" id="btnCancelDelete"
+            class="px-[18px] py-2 rounded-full border border-sand bg-cream-light text-dark text-xs font-bold hover:bg-sand transition">
+            Cancel
+          </button>
+          <button type="button" id="btnConfirmDelete"
+            class="px-[18px] py-2 rounded-full bg-danger text-cream text-xs font-bold hover:bg-danger-hover transition">
+            Delete promo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast notifikasi -->
+  <div id="adminToast"
+    class="hidden fixed right-6 bottom-6 px-[18px] py-3 rounded-xl bg-cream-light border border-sand text-dark text-xs font-semibold shadow-cinepop items-center gap-2 z-[120]">
+    <i class="fa-regular fa-circle-check text-panel"></i>
+    <span id="adminToastText"></span>
+  </div>
+
+  <!-- footer diisi oleh layout.js -->
+  <footer class="footer" id="footer"></footer>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- library: jQuery & Moment.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+  <script src="../js/pages/admin-promos.js"></script>
+</body>
+
+</html>
