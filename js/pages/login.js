@@ -84,12 +84,13 @@ loginForm.addEventListener("submit", (e) => {
     STORAGE_KEYS.currentUser,
     JSON.stringify({
       id: foundUser.id,
-      fullname: foundUser.fullname,
+      fullname: foundUser.fullname || foundUser.name || "User",
       email: foundUser.email,
       role: foundUser.role || "user",
     })
   )
 
-  alert(`Welcome back, ${foundUser.fullname}!`)
+  const displayName = foundUser.fullname || foundUser.name || "User"
+  alert(`Welcome back, ${displayName}!`)
   window.location.href = foundUser.role === "admin" ? "admin/dashboard.html" : "index.html"
 })
