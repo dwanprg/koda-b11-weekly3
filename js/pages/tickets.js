@@ -14,6 +14,10 @@ const BOOKINGS_KEY = STORAGE_KEYS.bookings || "cinepop_bookings"
 let activeUser = null
 let activeFilter = "all"
 
+function isCancelledStatus(status) {
+  return String(status || "").toLowerCase() === "cancelled"
+}
+
 function formatShortDate(dateStr) {
   const d = new Date(`${dateStr}T00:00:00`)
   return d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short", year: "numeric" })

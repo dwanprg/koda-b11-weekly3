@@ -39,7 +39,8 @@ function renderPromoChips() {
   promos.slice(0, 3).forEach((p) => {
     const chip = el("button", "promo-chip")
     chip.type = "button"
-    const icon = p.discountPercent ? "fa-solid fa-percent" : "fa-solid fa-tag"
+    const isPercent = p.type === "percent" || Boolean(p.discountPercent)
+    const icon = isPercent ? "fa-solid fa-percent" : "fa-solid fa-tag"
     chip.append(el("i", icon), ` ${p.code.toUpperCase()}`)
     chip.addEventListener("click", () => applyPromo(p.code))
     promoSuggestions.append(chip)
@@ -67,15 +68,22 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.remove(), 3000)
 }
 
-// hitung diskon berdasarkan tipe promo (persen atau nominal tetap)
+// hitung diskon (type, value, maxDiscount, minSpend)
 function calculateDiscount(subtotal) {
   if (!appliedPromoCode) return 0
   const promo = findPromo(appliedPromoCode)
   if (!promo) return 0
 
-  const raw = promo.discountPercent
-    ? Math.round((subtotal * Number(promo.discountPercent)) / 100)
-    : Number(promo.discountAmount) || 0
+  const minSpend = Number(promo.minSpend) || 0
+  if (subtotal < minSpend) return 0
+
+  const isPercent = promo.type === "percent" || Boolean(promo.discountPercent)
+  const value = Number(promo.value ?? promo.discountPercent ?? promo.discountAmount) || 0
+  let raw = isPercent ? Math.round((subtotal * value) / 100) : value
+
+  if (isPercent && Number(promo.maxDiscount) > 0) {
+    raw = Math.min(raw, Number(promo.maxDiscount))
+  }
   return Math.min(subtotal, raw)
 }
 

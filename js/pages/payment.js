@@ -277,20 +277,40 @@ if (confirmBtn) {
     }
 
     const bookingCode = generateBookingCode()
+    const displayName = user.fullname || user.name || "Customer"
     const newBooking = {
       ...draftBooking,
+      id: Date.now(),
+      code: bookingCode,
       bookingCode,
       userId: user.id || user.email,
-      userName: user.fullname || user.name || "Customer",
-      paymentMethod: selectedMethod,
+      userName: displayName,
+      customerName: displayName,
+      customerEmail: user.email || "",
+      showDate: draftBooking.date,
+      showTime: draftBooking.time,
+      pricePerSeat: draftBooking.price,
+      paymentMethod: PAYMENT_LABELS[selectedMethod] || "Card",
       paymentLabel: PAYMENT_LABELS[selectedMethod] || "Card",
       status: "Confirmed",
+      bookedAt: new Date().toISOString().slice(0, 10),
       createdAt: new Date().toISOString(),
     }
 
     const bookings = getData(BOOKINGS_KEY) || []
     bookings.unshift(newBooking)
     localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings))
+
+    if (draftBooking.promoCode && draftBooking.discount > 0) {
+      const promos = getData(STORAGE_KEYS.promos) || []
+      const updatedPromos = promos.map((p) =>
+        p.code.toUpperCase() === draftBooking.promoCode.toUpperCase()
+          ? { ...p, used: (Number(p.used) || 0) + 1 }
+          : p
+      )
+      localStorage.setItem(STORAGE_KEYS.promos, JSON.stringify(updatedPromos))
+    }
+
     localStorage.removeItem("cinepop_draft_booking")
 
     // update URL biar aman waktu di-refresh
