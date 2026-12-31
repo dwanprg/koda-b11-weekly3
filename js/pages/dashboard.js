@@ -241,9 +241,13 @@ function renderTopMovies(bookings, movies) {
       map.set(title, current)
     })
 
-  const ranked = Array.from(map.values())
-    .sort((a, b) => b.tickets - a.tickets || b.revenue - a.revenue)
-    .slice(0, 3)
+  // urutkan film terlaris dengan Lodash _.orderBy (fallback ke .sort() bawaan)
+  const values = Array.from(map.values())
+  const ranked = (
+    typeof _ !== "undefined"
+      ? _.orderBy(values, ["tickets", "revenue"], ["desc", "desc"])
+      : values.sort((a, b) => b.tickets - a.tickets || b.revenue - a.revenue)
+  ).slice(0, 3)
 
   if (ranked.length === 0) {
     topMoviesList.append(el("p", "cell-sub", "No ticket sales yet."))
