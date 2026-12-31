@@ -53,6 +53,12 @@ const btnConfirmDelete = document.getElementById("btnConfirmDelete")
 const toastEl = document.getElementById("adminToast")
 const toastTextEl = document.getElementById("adminToastText")
 
+// hitung kapasitas studio (dukung rows*cols maupun field capacity)
+function getStudioCapacity(studio) {
+  if (!studio) return 60
+  return Number(studio.capacity) || (Number(studio.rows) * Number(studio.cols)) || 60
+}
+
 // simpan jadwal ke localStorage
 function saveShowtimes() {
   localStorage.setItem(SHOWTIMES_KEY, JSON.stringify(showtimes))
@@ -62,8 +68,12 @@ function saveShowtimes() {
 function showToast(msg) {
   toastTextEl.textContent = msg
   toastEl.classList.remove("hidden")
+  toastEl.classList.add("inline-flex")
   clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500)
+  toastTimer = setTimeout(() => {
+    toastEl.classList.add("hidden")
+    toastEl.classList.remove("inline-flex")
+  }, 2500)
 }
 
 // format hari relatif dengan Moment.js
@@ -169,7 +179,7 @@ function populateOptions() {
     optF.value = String(s.id)
     filterStudioEl.append(optF)
 
-    const optS = el("option", "", `${s.name || "Studio"} (${s.capacity || 60} seats)`)
+    const optS = el("option", "", `${s.name || "Studio"} (${getStudioCapacity(s)} seats)`)
     optS.value = String(s.id)
     inputStudio.append(optS)
   })
@@ -181,6 +191,7 @@ function checkOverlap() {
 
   if (!movieId || !studioId || !date || !time) {
     overlapAlert.classList.add("hidden")
+    overlapAlert.classList.remove("flex")
     btnSaveShowtime.disabled = false
     return false
   }
@@ -203,11 +214,13 @@ function checkOverlap() {
       "another movie"
     overlapAlertText.textContent = `Overlaps with ${title} at ${conflict.time} (${formatDayLabel(conflict.date)}) in this studio. Pick another time or studio.`
     overlapAlert.classList.remove("hidden")
+    overlapAlert.classList.add("flex")
     btnSaveShowtime.disabled = true
     return true
   }
 
   overlapAlert.classList.add("hidden")
+  overlapAlert.classList.remove("flex")
   btnSaveShowtime.disabled = false
   return false
 }
@@ -304,7 +317,7 @@ function renderTable() {
     const title = st.movieTitle || movie?.title || booking?.movieTitle || "Untitled"
     const studioName = st.studioName || studio?.name || `Studio ${st.studioId}`
     const duration = formatDuration(getMovieDuration(st.movieId, st.duration))
-    const capacity = st.totalSeats || studio?.capacity || 60
+    const capacity = st.totalSeats || getStudioCapacity(studio)
     const booked = Array.isArray(st.bookedSeats) ? st.bookedSeats.length : 0
     const pct = Math.min(100, Math.round((booked / capacity) * 100))
 
@@ -389,11 +402,13 @@ function openFormModal(item = null) {
 
   checkOverlap()
   showtimeModal.classList.remove("hidden")
+  showtimeModal.classList.add("flex")
 }
 
 // tutup modal form
 function closeFormModal() {
   showtimeModal.classList.add("hidden")
+  showtimeModal.classList.remove("flex")
   editingId = null
 }
 
@@ -402,11 +417,13 @@ function openDeleteModal(item, title, studioName) {
   deletingId = item.id
   deleteDesc.textContent = `Delete ${title} at ${item.time} on ${formatFullDate(item.date)} (${studioName})? This cannot be undone.`
   deleteModal.classList.remove("hidden")
+  deleteModal.classList.add("flex")
 }
 
 // tutup modal hapus
 function closeDeleteModal() {
   deleteModal.classList.add("hidden")
+  deleteModal.classList.remove("flex")
   deletingId = null
 }
 
@@ -426,7 +443,7 @@ showtimeForm.addEventListener("submit", (e) => {
     duration: Number(movie?.duration || movie?.runtime) || 120,
     studioId: Number(data.studioId) || data.studioId,
     studioName: studio?.name || `Studio ${data.studioId}`,
-    totalSeats: studio?.capacity || 60,
+    totalSeats: getStudioCapacity(studio),
     date: data.date,
     time: data.time,
     price: Number(data.price) || 50000,
