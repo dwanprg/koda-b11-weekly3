@@ -24,6 +24,12 @@ function formatLongDate(dateStr) {
   return d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
 }
 
+function isUpcoming(booking) {
+  if (!booking.date) return false
+  const showTs = new Date(`${booking.date}T${booking.time || "00:00"}:00`).getTime()
+  return showTs >= Date.now()
+}
+
 // ambil booking milik user yang lagi login
 function getUserBookings() {
   const all = getData(BOOKINGS_KEY) || []
@@ -90,7 +96,7 @@ function createTicketCard(booking) {
   actions.append(viewBtn)
 
   // tombol cancel cuma muncul kalau belum dibatalkan
-  if (!isCancelled) {
+  if (!isCancelled && isUpcoming(booking)) {
     const cancelBtn = el("button", "btn-ti-cancel")
     cancelBtn.type = "button"
     cancelBtn.dataset.action = "cancel"
@@ -208,20 +214,24 @@ function closeTicketModal() {
 }
 
 function cancelBooking(bookingCode) {
-  const ok = window.confirm(`Cancel booking ${bookingCode}? The seats will be released.`)
-  if (!ok) return
-
   const allBookings = getData(BOOKINGS_KEY) || []
   const idx = allBookings.findIndex((b) => b.bookingCode === bookingCode)
   if (idx === -1) return
 
   const target = allBookings[idx]
+  if (!isUpcoming(target)) {
+    window.alert("Past showtimes can no longer be cancelled.")
+    return
+  }
+
+  const ok = window.confirm(`Cancel booking ${bookingCode}? The seats will be released.`)
+  if (!ok) return
+
   target.status = "Cancelled"
   localStorage.setItem(BOOKINGS_KEY, JSON.stringify(allBookings))
 
-  // kembalikan kursi ke status tersedia
   const showtimes = getData(STORAGE_KEYS.showtimes) || []
-  const stIndex = showtimes.findIndex((s) => s.id === target.showtimeId)
+  const stIndex = showtimes.findIndex((s) => String(s.id) === String(target.showtimeId))
   if (stIndex !== -1) {
     const existing = showtimes[stIndex].bookedSeats || []
     showtimes[stIndex].bookedSeats = existing.filter((seat) => !target.seats.includes(seat))
