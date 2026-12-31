@@ -144,9 +144,13 @@ function createModalField(iconClass, labelText, valueNode, extraClass = "") {
 }
 
 // isi modal tiket digital lalu tampilkan
+function handleEscClose(e) {
+  if (e.key === "Escape") closeTicketModal()
+}
+
 function openTicketModal(booking) {
   if (!modalBackdrop || !modalBody) return
-  const isCancelled = booking.status === "Cancelled"
+  const isCancelled = isCancelledStatus(booking.status)
   modalBody.textContent = ""
 
   const ticket = el("article", "digital-ticket")
@@ -177,8 +181,20 @@ function openTicketModal(booking) {
   codeLabel.append(el("i", "fa-solid fa-tag"), " BOOKING CODE")
   codeGroup.append(codeLabel, el("p", "dt-code", booking.bookingCode))
 
+  // pakai cloneNode(true) dari 1 template tag kursi
   const seatTags = el("div", "selected-seats")
-  booking.seats.forEach((seat) => seatTags.append(el("span", "seat-tag", seat)))
+  const seatTemplate = el("span", "seat-tag")
+  booking.seats.forEach((seat) => {
+    const tag = seatTemplate.cloneNode(true)
+    tag.textContent = seat
+    seatTags.append(tag)
+  })
+
+  // decode token Base64 jika tersedia
+  if (booking.ticketToken) {
+    const decoded = decodeTicketToken(booking.ticketToken)
+    if (decoded) console.log("Verified Ticket Token:", decoded)
+  }
 
   const dtGrid = el("div", "dt-grid")
   dtGrid.append(
@@ -211,10 +227,12 @@ function openTicketModal(booking) {
   modalBody.append(ticket)
 
   modalBackdrop.classList.remove("hidden")
+  document.addEventListener("keydown", handleEscClose)
 }
 
 function closeTicketModal() {
   if (modalBackdrop) modalBackdrop.classList.add("hidden")
+  document.removeEventListener("keydown", handleEscClose)
 }
 
 function cancelBooking(bookingCode) {
